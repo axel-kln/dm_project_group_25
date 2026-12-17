@@ -17,4 +17,3 @@ for (f in fichiers) {
 table_communes <- read_xlsx(here("data", "raw", "table-appartenance-geo-communes-2026.xlsx"), skip = 5)
 write_csv(table_communes, here("data", "derived", "table-appartenance-geo-communes-2026.csv"))
 rm(x, f, fichiers, table_communes)
-

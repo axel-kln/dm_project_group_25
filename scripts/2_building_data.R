@@ -1,9 +1,7 @@
 library(here)
 library(vroom)
-library(readxl)
 library(readr)
 library(dplyr)
-library(tidyr)
 
 table_communes <- vroom(here("data", "derived", "table-appartenance-geo-communes-2026.csv"), 
                         col_types = cols(.default = col_character()))
@@ -94,6 +92,14 @@ data <- data |>
   relocate(DROM_COM, .before = CODEPCI)
 
 write_csv(data, here("data", "derived", "communes_c2s.csv"))
+
+
+communes_perdues <- taux_c2s |> 
+  anti_join(data, by = join_by(CODGEO)) |> 
+  select(CODGEO)|> 
+  mutate(arrondissement = substr(CODGEO, 1, 3) %in% c("751", "132") | substr(CODGEO, 1, 4) == "6938")
+
+write_csv(communes_perdues, here("data", "derived", "communes_perdues.csv"))
 
 rm(data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8, data_9, data_COM, data_EPCI,
    revenus_communes, table_communes, taux_c2s, type_COM, type_EPCI)
