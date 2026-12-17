@@ -4,8 +4,6 @@ author: "Axel Klenne"
 format: 
   html: default
   typst: default
-  revealjs: 
-    echo: true
 lightbox: true
 df-print: kable
 ---
@@ -218,8 +216,16 @@ Now, all the data are in a unique dataset.
 As you can see, we have lost some observations : there is three main reasons I can think about. Two of them are linked to the fact that Insee's data are from 2023 when the data of "Observatoire des Territoires" are from 2026. 1. The name of the city (or its geographical code) changed or the city disappeared ; 2. The name of the ECPI (or its geographical code) changed or the EPCI disappeared ; 3. The districts of Paris, Lyon and Marseille are included in the Insee's data but not in the "Observatoire des Territoires.
 
 ```{r}
-taux_c2s |> 
-  anti_join(data, by = join_by(CODGEO))
+communes_perdues <- taux_c2s |> 
+  anti_join(data, by = join_by(CODGEO)) |> 
+  select(CODGEO) |> 
+  mutate(arrondissement = substr(CODGEO, 1, 3) %in% c("751", "132") | substr(CODGEO, 1, 4) == "6938")
+
+communes_perdues |> 
+  count(arrondissement)
+
+communes_perdues |> 
+  filter(!arrondissement)
 ```
 
 ```{r}
@@ -240,7 +246,7 @@ We know from the Drees (French Minister of Health) that at the national scale, t
 
 First, I would like to create an econometric model explaining the take-up rate of the C2S with on one side, the explaining variables for needs (poverty, low income, unemployment, family situation, etc) and on the other side, the explaining variables for access (France Travail, APL for physicians, level of education, etc). The model will allow us to control for needs and to have the ceteris paribus effect of the access variables on take-up but also non take-up.
 
-Then, I want to make, for the 1868 cities that we have in `data`, an approximation of the non take-up rate for C2S. When it is done, I would like to find out what are the socials, demographics and economics reasons why there is non take-up. The goal will be to confirm that we have the same results and explanations than before.
+Then, I want to make, for the `{r} nrow(data)` cities that we have in `data`, an approximation of the non take-up rate for C2S. When it is done, I would like to find out what are the socials, demographics and economics reasons why there is non take-up. The goal will be to confirm that we have the same results and explanations than before.
 
 # Data analysis
 
@@ -268,7 +274,7 @@ data |>
   nrow()
 ```
 
-Only 4 missing values (`NA`) for the variable `C_C2SP`.
+Only `{r} sum(is.na(data$C_C2SP))` missing values (`NA`) for the variable `C_C2SP`.
 
 ```{r}
 #| message: false
@@ -294,7 +300,7 @@ data |>
   labs(title = "Distribution de la part de la population \ncouverte par la C2S au sein des communes irisées", y = "Nombre de communes", caption = "Notes : \nP_C2SNP = part de bénéficiaires de la C2S non-participative \nP_C2SP = part de bénéficiaires de la C2S participative")
 ```
 
-This histogram show the distribution of the percentage of the recipients in the population of the 1 868 cities (1 864 for `P_C2SP`) which have at least one Iris in `taux_c2s`. We can see that the non-free C2S is present in many cities but it covers only a small portion of the population. On the other hand, for the free C2S, the distribution shows that, it covers more important parts of population.
+This histogram show the distribution of the percentage of the recipients in the population of the `{r} nrow(data)` cities (`{r} nrow(!is.na(data$P_C2SP))` for `P_C2SP`) which have at least one Iris in `taux_c2s`. We can see that the non-free C2S is present in many cities but it covers only a small portion of the population. On the other hand, for the free C2S, the distribution shows that, it covers more important parts of population.
 
 Now, the question is : which covers the higher part of the population ? Free or non-free C2S ?
 
@@ -417,30 +423,30 @@ I don't really know how to class `DROM_COM` because it is both needs and access 
 5.  `Part des ménages dont la famille principale est une famille monoparentale 2023_COM` ;
 6.  `Part des étrangers dans la population 2023_COM` ;
 7.  `Part des immigrés dans la population 2023_COM` ;
-8.  `Part des "agriculteurs exploitants" chez les 15-64 ans 2023_x000d_ Ensemble_COM` ;
-9.  `Part des "ouvriers" chez les 15-64 ans 2023_x000d_ Ensemble_COM` ;
-10. `Part des "employés" chez les 15-64 ans 2023_x000d_ Ensemble_COM` ;
-11. `Part des "autres sans activité professionnelle" dans la population 2023_x000d_ Ensemble_COM` ;
-12. `Part des actifs de 15-24 ans en emploi à temps partiel 2023_x000d_ Ensemble_COM` ;
-13. `Part des actifs de 55-64 ans en emploi à temps partiel 2023_x000d_ Ensemble_COM` ;
-14. `Part des salariés de 15-24 ans en emploi précaire 2023_x000d_ Ensemble_COM` ;
-15. `Part des salariés de 55-64 ans en emploi précaire 2023_x000d_ Ensemble_COM` ;
-16. `Taux de chômage des 15-24 ans (RP) 2023_x000d_ Ensemble_COM` ;
-17. `Taux de chômage des 55-64 ans (RP) 2023_x000d_ Ensemble_COM` ;
+8.  `Part des "agriculteurs exploitants" chez les 15-64 ans 2023 Ensemble_COM` ;
+9.  `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM` ;
+10. `Part des "employés" chez les 15-64 ans 2023 Ensemble_COM` ;
+11. `Part des "autres sans activité professionnelle" dans la population 2023 Ensemble_COM` ;
+12. `Part des actifs de 15-24 ans en emploi à temps partiel 2023 Ensemble_COM` ;
+13. `Part des actifs de 55-64 ans en emploi à temps partiel 2023 Ensemble_COM` ;
+14. `Part des salariés de 15-24 ans en emploi précaire 2023 Ensemble_COM` ;
+15. `Part des salariés de 55-64 ans en emploi précaire 2023 Ensemble_COM` ;
+16. `Taux de chômage des 15-24 ans (RP) 2023 Ensemble_COM` ;
+17. `Taux de chômage des 55-64 ans (RP) 2023 Ensemble_COM` ;
 18. `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM` ;
 19. `Part d'allocataires du RSA (pour 1 000 habitants de 15-64 ans) 2024_COM` ;
 20. `Part de bénéficiaires d'une aide au logement 2024_COM` ;
 21. `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM` ;
-22. `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023_x000d_ Ensemble_COM` ;
-23. `Niveau d'occupation des logements 2023_x000d_ Sur-occupation accentuée` ;
+22. `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM` ;
+23. `Niveau d'occupation des logements 2023 Sur-occupation accentuée` ;
 24. `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM` ;
 25. `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM` ;
 26. `Part de la population municipale résidant en QPV_COM`.
 
 ## Variables of access :
 
-1.  `Taux de réussite au DNB 2024-2025_x000d_ Public_COM` ;
-2.  `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023_x000d_ Ensemble_COM` ;
+1.  `Taux de réussite au DNB 2024-2025 Public_COM` ;
+2.  `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM` ;
 3.  `Part des personnes de 75 ans et plus vivant seules 2023_COM` ;
 4.  `Typologie communale de l'accessibilité aux soins de premier recours en France 2021` ;
 5.  `APL aux médecins généralistes de moins de 65 ans 2024_COM` ;
@@ -448,76 +454,18 @@ I don't really know how to class `DROM_COM` because it is both needs and access 
 7.  `APL aux masseurs-kinésithérapeutes 2024_COM` ;
 8.  `APL aux infirmiers 2024_COM` ;
 9.  `APL aux chirurgiens-dentistes 2024_COM` ;
-10. `Présidentielles - Taux d'abstention 2022_x000d_ 1er tour_COM`.
+10. `Présidentielles - Taux d'abstention 2022 1er tour_COM`.
 
 # Identification of variables of needs and access at the EPCI level
 
 ## Variables of needs :
 
-1.  `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026_x000d_ Risque industriel` ;
-2.  `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026_x000d_ Radon` ;
-3.  `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026_x000d_ Phénomène atmosphérique` ;
-4.  `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026_x000d_ Pollution des eaux`.
+1.  `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026 Risque industriel` ;
+2.  `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026 Radon` ;
+3.  `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026 Phénomène atmosphérique` ;
+4.  `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026 Pollution des eaux`.
 
 ## Variable of access :
 
 1.  `rural_EPCI`.
 
-# The complete model
-
-## Installation of the libraries
-
-```{r}
-#| message: false
-library(car)
-library(lmtest)
-library(broom)
-library(performance)
-```
-
-## First try on `P_C2SNP`
-
-```{r}
-#| eval: false
-model_complet <- lm(data = data, P_C2SNP ~ `Part des 15-29 ans 2023_COM` + 
-                      `Part des 60-74 ans 2023_COM` + 
-                      `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM` + 
-                      `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM` + 
-                      `Part des ménages dont la famille principale est une famille monoparentale 2023_COM` + 
-                      `Part des étrangers dans la population 2023_COM` + `Part des immigrés dans la population 2023_COM` + 
-                      `Part des "agriculteurs exploitants" chez les 15-64 ans 2023_x000d_ Ensemble_COM` + 
-                      `Part des "ouvriers" chez les 15-64 ans 2023_x000d_ Ensemble_COM` + 
-                      `Part des "employés" chez les 15-64 ans 2023_x000d_ Ensemble_COM` + 
-                      `Part des "autres sans activité professionnelle" dans la population 2023_x000d_ Ensemble_COM` + 
-                      `Part des actifs de 15-24 ans en emploi à temps partiel 2023_x000d_ Ensemble_COM` + 
-                      `Part des actifs de 55-64 ans en emploi à temps partiel 2023_x000d_ Ensemble_COM` + 
-                      `Part des salariés de 15-24 ans en emploi précaire 2023_x000d_ Ensemble_COM` + 
-                      `Part des salariés de 55-64 ans en emploi précaire 2023_x000d_ Ensemble_COM` + 
-                      `Taux de chômage des 15-24 ans (RP) 2023_x000d_ Ensemble_COM` + 
-                      `Taux de chômage des 55-64 ans (RP) 2023_x000d_ Ensemble_COM` + 
-                      `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM` + 
-                      `Part d'allocataires du RSA (pour 1 000 habitants de 15-64 ans) 2024_COM` + 
-                      `Part de bénéficiaires d'une aide au logement 2024_COM` + 
-                      `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM` + 
-                      `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023_x000d_ Ensemble_COM` + 
-                      `Niveau d'occupation des logements 2023_x000d_ Sur-occupation accentuée` + 
-                      `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM` + 
-                      `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM` + 
-                      `Part de la population municipale résidant en QPV_COM` + `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026_x000d_ Risque industriel` + 
-                      `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026_x000d_ Radon` + 
-                      `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026_x000d_ Phénomène atmosphérique` + 
-                      `Part des communes soumises à un aléa ou un risque naturel ou technologique 2026_x000d_ Pollution des eaux` + 
-                      `Taux de réussite au DNB 2024-2025_x000d_ Public_COM` + 
-                      `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023_x000d_ Ensemble_COM` + 
-                      `Part des personnes de 75 ans et plus vivant seules 2023_COM` + 
-                      `Typologie communale de l'accessibilité aux soins de premier recours en France 2021` + 
-                      `APL aux médecins généralistes de moins de 65 ans 2024_COM` + `APL aux sages-femmes 2024_COM` + 
-                      `APL aux masseurs-kinésithérapeutes 2024_COM` + 
-                      `APL aux infirmiers 2024_COM` + 
-                      `APL aux chirurgiens-dentistes 2024_COM` + 
-                      `Présidentielles - Taux d'abstention 2022_x000d_ 1er tour_COM` + 
-                      `rural_EPCI` + `DROM_COM`)
-
-```
-
-Doesn't work when it runs from `Part des "agriculteurs exploitants" chez les 15-64 ans 2023_x000d_ Ensemble_COM` --\> probably a problem with `_x000d_`
