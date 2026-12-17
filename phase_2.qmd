@@ -30,7 +30,7 @@ In reality, these datas come from different institutions but they are all access
 
 Here is the link : <https://www.observatoire-des-territoires.gouv.fr/outils/cartographie-interactive/#view=map80&c=indicator>
 
-Sadly, the benefit of this website can also be a drawback because to have the same datasets as me, you need to remake the whole selection of the observations and the datas. But, at the scale of the city (there is more than 30,000 in France), you can only select a few variables at a time because if you try to load more than 15/20 variables at a time then the website reload and you have to do the whole process again (I had some ... traumatizing experiences ...).
+Sadly, the benefit of this website can also be a drawback because to have the same datasets as me, you need to remake the whole selection of the observations and the data. But, at the scale of the city (there is more than 30,000 in France), you can only select a few variables at a time because if you try to load more than 15/20 variables at a time then the website reload and you have to do the whole process again (I had some ... traumatizing experiences ...).
 
 ## datagouv
 
@@ -38,16 +38,16 @@ The link is the following : <https://www.data.gouv.fr/datasets/revenu-des-franca
 
 # Description of the sources
 
-With the first link to the website of Insee, we have access, for each city in France, to the codename of their "EPCI" (Etablissement Public de Coopération Intercommunale). It allows us to go from the scale of the city to the scale of multiple-ones when it seems more convenient (or logical) like for example if we want to see if people in one city have access to a family physician : we know that people, at least in France, are able to go relatively far away to see a physician (which is totally legitimate). Insee also provided me with informations about the pourcentage of population covered by the C2S (the free one and the contributing one) in each city that has more than 10,000 inhabitants (and most of cities of more than 5,000 inhabitants).
+With the first link to the website of Insee, we have access, for each city in France, to the codename of their "EPCI" (Etablissement Public de Coopération Intercommunale). It allows us to go from the scale of the city to the scale of multiple-ones when it seems more convenient (or logical) like for example if we want to see if people in one city have access to a family physician : we know that people, at least in France, are able to go relatively far away to see a physician (which is totally legitimate). Insee also provided me with informations about the percentage of population covered by the C2S (the free one and the contributing one) in each city that has more than 10,000 inhabitants (and most of cities of more than 5,000 inhabitants).
 
 For the website of the "Observatoire des Territoires", I had access to informations about all French cities and EPCI on the following topics :
 
 - demography (density, oldness, gender, etc) ;
 - family matters (size of families, only one parent families, etc) ;
-- work (legal statues, precarity, unemployement rate, etc) ;
+- work (legal statues, work conditions, unemployment rate, etc) ;
 - wages and wealth (poverty rate, median income, etc) ;
 - education ;
-- housing (housing prices, housing precarity, etc) ;
+- housing (housing prices, housing quality, etc) ;
 - healthcare providers ;
 - general public services access ;
 - social matters (RSA, APL, etc).
@@ -300,7 +300,7 @@ data |>
   labs(title = "Distribution de la part de la population \ncouverte par la C2S au sein des communes irisées", y = "Nombre de communes", caption = "Notes : \nP_C2SNP = part de bénéficiaires de la C2S non-participative \nP_C2SP = part de bénéficiaires de la C2S participative")
 ```
 
-This histogram show the distribution of the percentage of the recipients in the population of the `{r} nrow(data)` cities (`{r} nrow(!is.na(data$P_C2SP))` for `P_C2SP`) which have at least one Iris in `taux_c2s`. We can see that the non-free C2S is present in many cities but it covers only a small portion of the population. On the other hand, for the free C2S, the distribution shows that, it covers more important parts of population.
+This histogram show the distribution of the percentage of the recipients in the population of the `{r} nrow(data)` cities (`{r} sum(!is.na(data$P_C2SP))` for `P_C2SP`) which have at least one Iris in `taux_c2s`. We can see that the non-free C2S is present in many cities but it covers only a small portion of the population. On the other hand, for the free C2S, the distribution shows that, it covers more important parts of population.
 
 Now, the question is : which covers the higher part of the population ? Free or non-free C2S ?
 
