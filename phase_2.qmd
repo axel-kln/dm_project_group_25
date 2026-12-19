@@ -79,18 +79,17 @@ theme_set(theme_bw())
 table_communes <- vroom(here("data", "derived", "table-appartenance-geo-communes-2026.csv"), col_types = cols(.default = col_character()))
 ```
 
-I needed to skip the 5 firsts rows of the dataset because they were empty.
 
 ```{r}
 #| message: false
 taux_c2s <- vroom(here("data", "raw", "beneficiaires_CNAM_01-01-2023_Iris_csv", "data_CNAM2023_COM.csv"))
 ```
 
-This dataset is good, I don't need to do modifications at this moment.
 
 ```{r}
 #| message: false
-revenus_communes <- vroom(here("data", "raw", "revenu-des-francais-a-la-commune-1765372688826.csv"))
+revenus_communes <- vroom(here("data", "raw", "revenu-des-francais-a-la-commune-1765372688826.csv")) |> 
+  select(-`[DEC] Rapport interdécile D9/D1`)
 ```
 
 This dataset is not good. There seems to be a problem with the title of some columns and rows. It seems that every "nd" is erased (example : "\[DISP\] Iice de Gini", "\[DISP\] dont part des iemnités de chômage (%)"). I think, the names of cities are also touched so I will have to be careful with the merging.
@@ -113,27 +112,28 @@ type_EPCI <- vroom(here("data", "raw", "type_epci.csv"), skip = 2, col_types = c
 ))
 ```
 
-This dataset is good, I don't need to do modifications at this moment.
 
 ### The "fragmented" datasets
 
 ```{r}
 #| message: false
-data_1 <- vroom(here("data", "derived", "data-1.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_2 <- vroom(here("data", "derived", "data-2.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_3 <- vroom(here("data", "derived", "data-3.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_4 <- vroom(here("data", "derived", "data-4.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_5 <- vroom(here("data", "derived", "data-5.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_6 <- vroom(here("data", "derived", "data-6.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_7 <- vroom(here("data", "derived", "data-7.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_8 <- vroom(here("data", "derived", "data-8.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_9 <- vroom(here("data", "derived", "data-9.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_EPCI <- vroom(here("data", "derived", "data_EPCI.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
+data_1 <- vroom(here("data", "derived", "data-1.csv"))
+data_2 <- vroom(here("data", "derived", "data-2.csv"))
+data_3 <- vroom(here("data", "derived", "data-3.csv"))
+data_4 <- vroom(here("data", "derived", "data-4.csv"))
+data_5 <- vroom(here("data", "derived", "data-5.csv"))
+data_6 <- vroom(here("data", "derived", "data-6.csv"))
+data_7 <- vroom(here("data", "derived", "data-7.csv"))
+data_8 <- vroom(here("data", "derived", "data-8.csv"))
+data_9 <- vroom(here("data", "derived", "data-9.csv"))
+data_EPCI <- vroom(here("data", "derived", "data_EPCI.csv"), col_types = cols(Code = col_character()))
 ```
 
-Sadly, I had to import datasets in the XLSX format and not in CSV format because because the sub-categories ("Femme", "Homme", "Ensemble") disappeared in the CSV format which make it almost unusable. For an unknown reason, it seems that these sub-categories appear in the XLSX format.
+Sadly, I had to import datasets in the XLSX format and not in CSV format because because the sub-categories ("Femme", "Homme", "Ensemble") disappeared in the CSV format which make it almost unusable. For an unknown reason, it seems that these sub-categories appear in the XLSX format. The XLSX data are in the 'raw' sub-file (in the 'data' file). 
 
-I will need to merge datasets from `data_1` to `data_9` but first, I need to address the problem of importation : the first, second and third lines of the datasets are wrong. The second problem was the fact that the variables where recognized as characters and not doubles.
+I will need to merge datasets from `data_1` to `data_9`. 
+
+
 
 **DISCLAIMER : to resolve the problem of the the recognition of variables, I used AI Gemini --\> I asked it why my variables were not recognized as numbers and it said to me that it was because of the "N/A - division par 0" and the "N/A - résultat non disponible". It said it made R thinks that the variables are character and that I need to make clear that these observations are missing values.**
 
@@ -157,10 +157,21 @@ We have successfully merged `data_1` to `data_9` in a new dataset called `data_C
 
 | Dataset          | Number of rows               | Number of columns            |
 |------------------------|------------------------|------------------------|
+| data-1           | `{r} nrow(data_1)`           | `{r} ncol(data_1)`           |
+| data-2           | `{r} nrow(data_2)`           | `{r} ncol(data_2)`           |
+| data-3           | `{r} nrow(data_3)`           | `{r} ncol(data_3)`           |
+| data-4           | `{r} nrow(data_4)`           | `{r} ncol(data_4)`           |
+| data-5           | `{r} nrow(data_5)`           | `{r} ncol(data_5)`           |
+| data-6           | `{r} nrow(data_6)`           | `{r} ncol(data_6)`           |
+| data-7           | `{r} nrow(data_7)`           | `{r} ncol(data_7)`           |
+| data-8           | `{r} nrow(data_8)`           | `{r} ncol(data_8)`           |
+| data-9           | `{r} nrow(data_9)`           | `{r} ncol(data_9)`           |
 | data_COM         | `{r} nrow(data_COM)`         | `{r} ncol(data_COM)`         |
-| data_EPCI        | `{r} nrow(data_EPCI)`        | `{r} ncol(data_EPCI)`        |
+| type_COM         | `{r} nrow(type_COM)`         | `{r} ncol(type_COM)`         |
 | revenus_communes | `{r} nrow(revenus_communes)` | `{r} ncol(revenus_communes)` |
 | table_communes   | `{r} nrow(table_communes)`   | `{r} ncol(table_communes)`   |
+| data_EPCI        | `{r} nrow(data_EPCI)`        | `{r} ncol(data_EPCI)`        |
+| type_EPCI        | `{r} nrow(type_EPCI)`        | `{r} ncol(type_EPCI)`        |
 | taux_c2s         | `{r} nrow(taux_c2s)`         | `{r} ncol(taux_c2s)`         |
 
 At this point, I think the more important variables are (for each Iris city) the number of people covered by the free C2S (`C_C2SNP` in `taux_c2s`) and the non-free one (`C_C2SP` in `taux_c2s`). Since we have the total covered population of these cities, we can calculate the rate of C2S take-up.
@@ -468,4 +479,3 @@ I don't really know how to class `DROM_COM` because it is both needs and access 
 ## Variable of access :
 
 1.  `rural_EPCI`.
-
