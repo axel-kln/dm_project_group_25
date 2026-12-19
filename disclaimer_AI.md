@@ -1,16 +1,70 @@
 # Disclaimer : use of AI
 
-## Tools
+## Phase 1
 
+### Tools
 
+Claude Sonnet 5.5 Moyen (gratuit)
 
-## What AI was used for
+### What AI was used for
 
+Pour donner le détails sur les données (façon dont elles ont été récoltées, 
+institutions, etc)
 
+### How the results were checked
 
-## How the results were checked
+En regardant, de façon rapide, les détails des fichiers Excel (qui contiennent 
+des feuilles avec les informations sur les données)
 
+### Representative prompts
 
+Exemple : "Peux-tu me fournir pour chacun des fichiers Excel une description 
+détaillée des données ?"
 
-## Representative prompts
+--------------------------------------------------------------------------------
 
+## 1_convert_xlsx
+
+### Tools
+
+Claude Opus 5.5 Moyen (payant - abonnement Pro)
+
+### What AI was used for
+
+L'IA a écrit la boucle pour convertir les fichiers Excel en CSV (à la suite du 
+feedback)
+
+### How the results were checked
+
+Grâce aux objets A à J (avec Z qui remplace F), j'ai ouvert dans RStudio les 
+fichiers CSV pour m'assurer que leur contenu était inchangé
+
+### Representative prompts
+
+Exemple : "J'ai déjà le script pour ouvrir les bases de données (phase_2), 
+j'aimerais que tu en crées un pour enregistrer au format CSV ces bases dans un 
+sous-dossier du dossier 'data'"
+
+--------------------------------------------------------------------------------
+
+## 2_building_data
+
+### Tools
+
+Claude Opus 5.5 Moyen (payant - abonnement Pro)
+
+### What AI was used for
+
+L'IA m'a fourni de l'aide pour deux choses : la fonction `substr()` pour la 
+création de l'indicatrice `DROM_COM` et la fonction `write_csv()` pour enregistrer 
+les modifications des bases de données
+
+### How the results were checked
+
+J'ai vérifié visuellement l'indicatrice `DROM_COM` ainsi que les fichiers CSV 
+créés via les objets K et L
+
+### Representative prompts
+
+Exemple : "Je veux créée une indicatrice pour les DROM, comment faire pour ne
+sélectionner que ces communes ?"

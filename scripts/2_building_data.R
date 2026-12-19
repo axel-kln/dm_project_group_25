@@ -8,33 +8,32 @@ table_communes <- vroom(here("data", "derived", "table-appartenance-geo-communes
 
 taux_c2s <- vroom(here("data", "raw", "beneficiaires_CNAM_01-01-2023_Iris_csv", "data_CNAM2023_COM.csv"))
 
-revenus_communes <- vroom(here("data", "raw", "revenu-des-francais-a-la-commune-1765372688826.csv"))
+revenus_communes <- vroom(here("data", "raw", "revenu-des-francais-a-la-commune-1765372688826.csv")) |> 
+  select(-`[DEC] Rapport interdécile D9/D1`)
 
 type_COM <- vroom(here("data", "raw", "type_com.csv"), skip = 2, col_types = cols(
   Code = col_character(),
   Libellé = col_character(),
   `Typologie diversité des ruralités (Commune)` = col_double(),
-  `Grille communale de densité en 7 niveaux` = col_double(),
-  .delim = ";"
+  `Grille communale de densité en 7 niveaux` = col_double()
 ))
 type_EPCI <- vroom(here("data", "raw", "type_epci.csv"), skip = 2, col_types = cols(
   Code = col_character(),
   Libellé = col_character(),
   `Typologie diversité des ruralités (EPCI)` = col_double(),
-  `Grille intercommunale de densité en 3 niveaux` = col_character(),
-  .delim = ";"
+  `Grille intercommunale de densité en 3 niveaux` = col_character()
 ))
 
-data_1 <- vroom(here("data", "derived", "data-1.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_2 <- vroom(here("data", "derived", "data-2.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_3 <- vroom(here("data", "derived", "data-3.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_4 <- vroom(here("data", "derived", "data-4.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_5 <- vroom(here("data", "derived", "data-5.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_6 <- vroom(here("data", "derived", "data-6.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_7 <- vroom(here("data", "derived", "data-7.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_8 <- vroom(here("data", "derived", "data-8.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_9 <- vroom(here("data", "derived", "data-9.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
-data_EPCI <- vroom(here("data", "derived", "data_EPCI.csv"), col_types = cols(Code = col_character()), guess_max = 40000)
+data_1 <- vroom(here("data", "derived", "data-1.csv"))
+data_2 <- vroom(here("data", "derived", "data-2.csv"))
+data_3 <- vroom(here("data", "derived", "data-3.csv"))
+data_4 <- vroom(here("data", "derived", "data-4.csv"))
+data_5 <- vroom(here("data", "derived", "data-5.csv"))
+data_6 <- vroom(here("data", "derived", "data-6.csv"))
+data_7 <- vroom(here("data", "derived", "data-7.csv"))
+data_8 <- vroom(here("data", "derived", "data-8.csv"))
+data_9 <- vroom(here("data", "derived", "data-9.csv"))
+data_EPCI <- vroom(here("data", "derived", "data_EPCI.csv"), col_types = cols(Code = col_character()))
 
 data_COM <- data_1 |> 
   inner_join(select(data_2, -Libellé), by = join_by(Code)) |> 
@@ -92,15 +91,19 @@ data <- data |>
   relocate(DROM_COM, .before = CODEPCI)
 
 write_csv(data, here("data", "derived", "communes_c2s.csv"))
+# enregistrement dans le DOSSIER 'data' du fichier 'communes_c2s' qui correpond au FICHIER 'data' dans ma 'phase_2'
 
 
 communes_perdues <- taux_c2s |> 
   anti_join(data, by = join_by(CODGEO)) |> 
   select(CODGEO)|> 
-  mutate(arrondissement = substr(CODGEO, 1, 3) %in% c("751", "132") | substr(CODGEO, 1, 4) == "6938")
+  mutate(arrondissement = substr(CODGEO, 1, 3) %in% c("751", "132", "693"))
 
 write_csv(communes_perdues, here("data", "derived", "communes_perdues.csv"))
 
+K <- vroom(here("data", "derived", "communes_perdues.csv"))
+L <- vroom(here("data", "derived", "communes_c2s.csv"))
+
 rm(data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8, data_9, data_COM, data_EPCI,
-   revenus_communes, table_communes, taux_c2s, type_COM, type_EPCI)
+   revenus_communes, table_communes, taux_c2s, type_COM, type_EPCI, communes_perdues, K, L)
 

@@ -100,15 +100,13 @@ type_COM <- vroom(here("data", "raw", "type_com.csv"), skip = 2, col_types = col
   Code = col_character(),
   Libellé = col_character(),
   `Typologie diversité des ruralités (Commune)` = col_double(),
-  `Grille communale de densité en 7 niveaux` = col_double(),
-  .delim = ";"
+  `Grille communale de densité en 7 niveaux` = col_double()
 ))
 type_EPCI <- vroom(here("data", "raw", "type_epci.csv"), skip = 2, col_types = cols(
   Code = col_character(),
   Libellé = col_character(),
   `Typologie diversité des ruralités (EPCI)` = col_double(),
-  `Grille intercommunale de densité en 3 niveaux` = col_character(),
-  .delim = ";"
+  `Grille intercommunale de densité en 3 niveaux` = col_character()
 ))
 ```
 
@@ -133,9 +131,6 @@ Sadly, I had to import datasets in the XLSX format and not in CSV format because
 
 I will need to merge datasets from `data_1` to `data_9`. 
 
-
-
-**DISCLAIMER : to resolve the problem of the the recognition of variables, I used AI Gemini --\> I asked it why my variables were not recognized as numbers and it said to me that it was because of the "N/A - division par 0" and the "N/A - résultat non disponible". It said it made R thinks that the variables are character and that I need to make clear that these observations are missing values.**
 
 ## Merging of `data_1` to `data_9`
 
