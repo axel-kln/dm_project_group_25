@@ -21,20 +21,25 @@ The link to the GitHub Project is : <https://github.com/axel-kln/dm_project_grou
 
 Here are the two links for the datasets that come from Insee :
 
-- <https://www.insee.fr/fr/information/7672015> ;
-- <https://www.insee.fr/fr/statistiques/8736938>.
+- [Table d'appartenance géographique des communes](https://www.insee.fr/fr/information/7672015)
+To access it you go on 'Geographie administrative' then on 'La table d’appartenance géographique des communes' and then you can download the ZIP file 'Table d’appartenance géographique des communes au 1ᵉʳ janvier 2026'.
+
+- [Bénéficiaires du régime général de l'assurance maladie en 2023](https://www.insee.fr/fr/statistiques/7733904)
+To access it you have to click on the CSV file and download the ZIP file.
 
 ## Observatoire des Territoires
 
 In reality, these datas come from different institutions but they are all accessible from the website of the "Observatoire des Territoires".
 
-Here is the link : <https://www.observatoire-des-territoires.gouv.fr/outils/cartographie-interactive/#view=map80&c=indicator>
+Here is the link : [Observatoire des Territoires](https://www.observatoire-des-territoires.gouv.fr/outils/cartographie-interactive/#view=map80&c=indicator)
 
-Sadly, the benefit of this website can also be a drawback because to have the same datasets as me, you need to remake the whole selection of the observations and the data. But, at the scale of the city (there is more than 30,000 in France), you can only select a few variables at a time because if you try to load more than 15/20 variables at a time then the website reload and you have to do the whole process again (I had some ... traumatizing experiences ...).
+Sadly, the benefit of this website can also be a drawback because to have the same datasets as me, you need to remake the whole selection of the observations and the data. But, at the scale of the city (there is more than 30,000 in France), you can only select a few variables at a time because if you try to load more than 15/20 variables at a time then the website reload and you have to do the whole process again (I had some ... traumatizing experiences ...). Since the list of indicators of the data-1 to data-9 files is quite big, I will use a fonction to create a table with all the variables (I will ask AI for help and will put more informations on the 'AI disclaimer' file).
+
+For the reproducibility, instead of telling you how to charge each variable one by one, I have saved the data selection on AST format on the website. You can click on the link, go on the little face at the top right of the website and click on 'Favoris' then click on the drop-down menu and select 'Études' and use the AST files in the './data/reproducibility' of the repository. When it is done, you can go on the 'Tableau' menu at the top of the screen then go on 'ACTIONS' at the top right of the screen, click on 'Exporter' and select the format of exportation.
 
 ## datagouv
 
-The link is the following : <https://www.data.gouv.fr/datasets/revenu-des-francais-a-la-commune/reuses_and_dataservices>
+The link is the following : [Revenu des français à la commune](https://www.data.gouv.fr/datasets/revenu-des-francais-a-la-commune/reuses_and_dataservices). The data are given by Geoptis which is part of the French company La Poste. So we can think that it is a trustworthy source.
 
 # Description of the sources
 
@@ -79,12 +84,10 @@ theme_set(theme_bw())
 table_communes <- vroom(here("data", "derived", "table-appartenance-geo-communes-2026.csv"), col_types = cols(.default = col_character()))
 ```
 
-
 ```{r}
 #| message: false
 taux_c2s <- vroom(here("data", "raw", "beneficiaires_CNAM_01-01-2023_Iris_csv", "data_CNAM2023_COM.csv"))
 ```
-
 
 ```{r}
 #| message: false
@@ -110,7 +113,6 @@ type_EPCI <- vroom(here("data", "raw", "type_epci.csv"), skip = 2, col_types = c
 ))
 ```
 
-
 ### The "fragmented" datasets
 
 ```{r}
@@ -127,10 +129,9 @@ data_9 <- vroom(here("data", "derived", "data-9.csv"))
 data_EPCI <- vroom(here("data", "derived", "data_EPCI.csv"), col_types = cols(Code = col_character()))
 ```
 
-Sadly, I had to import datasets in the XLSX format and not in CSV format because because the sub-categories ("Femme", "Homme", "Ensemble") disappeared in the CSV format which make it almost unusable. For an unknown reason, it seems that these sub-categories appear in the XLSX format. The XLSX data are in the 'raw' sub-file (in the 'data' file). 
+Sadly, I had to import datasets in the XLSX format and not in CSV format because because the sub-categories ("Femme", "Homme", "Ensemble") disappeared in the CSV format which make it almost unusable. For an unknown reason, it seems that these sub-categories appear in the XLSX format. The XLSX data are in the 'raw' sub-file (in the 'data' file).
 
-I will need to merge datasets from `data_1` to `data_9`. 
-
+I will need to merge datasets from `data_1` to `data_9`.
 
 ## Merging of `data_1` to `data_9`
 
@@ -252,7 +253,7 @@ We know from the Drees (French Minister of Health) that at the national scale, t
 
 First, I would like to create an econometric model explaining the take-up rate of the C2S with on one side, the explaining variables for needs (poverty, low income, unemployment, family situation, etc) and on the other side, the explaining variables for access (France Travail, APL for physicians, level of education, etc). The model will allow us to control for needs and to have the ceteris paribus effect of the access variables on take-up but also non take-up.
 
-Then, I want to make, for the `{r} nrow(data)` cities that we have in `data`, an approximation of the non take-up rate for C2S. When it is done, I would like to find out what are the socials, demographics and economics reasons why there is non take-up. The goal will be to confirm that we have the same results and explanations than before.
+Then, I want to make, for the `{r} nrow(data)` cities that we have in `data`, an approximation of the non take-up rate for C2S. When it is done, I would like to find out what are the socials, demographics and economics reasons why there is non take-up. The goal will be to confirm that we have the same results and explanations than before. I will be able to do that only if I have enough time.
 
 # Data analysis
 
@@ -403,7 +404,7 @@ data |>
 
 ```{r}
 data <- data |> 
-  mutate(rural_EPCI = if_else(`Grille intercommunale de densité en 3 niveaux` == "3- Rural - Rural", 1, 0))
+  mutate(rural_EPCI = if_else(`Grille intercommunale de densité en 3 niveaux` == "3- Rural", 1, 0))
 ```
 
 Creation of a dummy variable to compare between urban and rural EPCI.

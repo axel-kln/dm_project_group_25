@@ -84,7 +84,7 @@ data <- data |>
   relocate(P_C2SP, .after = C_C2SP)
 
 data <- data |> 
-  mutate(rural_EPCI = if_else(`Grille intercommunale de densité en 3 niveaux` == "3- Rural - Rural", 1, 0))
+  mutate(rural_EPCI = if_else(`Grille intercommunale de densité en 3 niveaux` == "3- Rural", 1, 0))
 
 data <- data |> 
   mutate(DROM_COM = if_else(substr(CODGEO, 1, 2) == "97", 1, 0)) |> 
