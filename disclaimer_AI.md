@@ -68,3 +68,30 @@ créés via les objets K et L
 
 Exemple : "Je veux créée une indicatrice pour les DROM, comment faire pour ne
 sélectionner que ces communes ?"
+
+--------------------------------------------------------------------------------
+
+## 3_indicators_table
+
+### Tools
+
+Claude Opus 5.5 Moyen (payant - abonnement Pro)
+
+### What AI was used for
+
+L'IA a rédigé la boucle en totalité, pour écrire la source des variables de 
+l'Observatoire des Territoires à partir des fichiers AST que j'ai créé pour la 
+reproductibilité des données.
+
+### How the results were checked
+
+J'ai vérifié pour une vingtaine de variables dans le tableau en comparant avec 
+les feuilles 'Indic...' présentes dans les bases sous format Excel.
+
+### Representative prompts
+
+Exemples : 
+- "Puisque les fichiers AST contiennent les infos sur les bases de données, 
+est-ce qu'il est possible d'automatiser de rendu des détails ?"
+- "Dans ce cas, je préfère mettre la boucle dans un script R séparé pour créer 
+directement une base contenant les détails de chaque variables"

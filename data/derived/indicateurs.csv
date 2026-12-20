@@ -1,0 +1,446 @@
+file,lib_indicateur,f1lib,source,serie
+data_1,Nombre d'hommes,NA,"Insee, Recensement de population",2023
+data_1,Nombre de femmes,NA,"Insee, Recensement de population",2023
+data_1,Population au dernier recensement,NA,"Insee, Recensement de population",2023
+data_1,Densité de population,NA,"Insee, Recensement de population",2017-2023
+data_1,Taux de mortalité,NA,"Insee, Recensement de population",2017-2023
+data_1,Taux de natalité,NA,"Insee, Recensement de population",2017-2023
+data_1,Part des moins de 15 ans,NA,"Insee, Recensement de population",2023
+data_1,Part des 15-29 ans,NA,"Insee, Recensement de population",2023
+data_1,Part des 30-44 ans,NA,"Insee, Recensement de population",2023
+data_1,Part des 45-59 ans,NA,"Insee, Recensement de population",2023
+data_1,Part des 60-74 ans,NA,"Insee, Recensement de population",2023
+data_1,Part des 75-79 ans,NA,"Insee, Recensement de population",2023
+data_1,Part des 80-84 ans,NA,"Insee, Recensement de population",2023
+data_1,Part des 90-94 ans,NA,"Insee, Recensement de population",2023
+data_1,Part des 95 ans et plus,NA,"Insee, Recensement de population",2023
+data_1,Taille moyenne des ménages des résidences principales occupées par des propriétaires,NA,"Insee, Recensement de population",2023
+data_1,Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre,NA,"Insee, Recensement de population",2023
+data_1,Taille moyenne des ménages des résidences principales HLM louées vides,NA,"Insee, Recensement de population",2023
+data_1,Part des ménages d'une seule personne,NA,"Insee, Recensement de population",2023
+data_1,Part des ménages dont la famille principale est formée d'un couple sans enfant,NA,"Insee, Recensement de population",2023
+data_1,Part des ménages dont la famille principale est formée d'un couple avec enfant(s),NA,"Insee, Recensement de population",2023
+data_1,Part des ménages dont la famille principale est une famille monoparentale,NA,"Insee, Recensement de population",2023
+data_1,Part des étrangers dans la population,NA,"Insee, Recensement de population",2023
+data_1,Part des immigrés dans la population,NA,"Insee, Recensement de population",2023
+data_1,Part des 85-89 ans,NA,"Insee, Recensement de population",2023
+data_1,Taille moyenne des ménages,NA,"Insee, Recensement de population",2023
+data_2,"Part des ""agriculteurs exploitants"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_2,"Part des ""agriculteurs exploitants"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_2,"Part des ""agriculteurs exploitants"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_2,"Part des ""artisans, commerçants, chefs d'entreprise"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_2,"Part des ""artisans, commerçants, chefs d'entreprise"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_2,"Part des ""artisans, commerçants, chefs d'entreprise"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_2,"Part des ""ouvriers"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_2,"Part des ""ouvriers"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_2,"Part des ""ouvriers"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_2,"Part des ""employés"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_2,"Part des ""employés"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_2,"Part des ""employés"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_2,"Part des ""professions intermédiaires"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_2,"Part des ""professions intermédiaires"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_2,"Part des ""professions intermédiaires"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_2,"Part des ""cadres et professions intellectuelles supérieures"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_2,"Part des ""cadres et professions intellectuelles supérieures"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_2,"Part des ""cadres et professions intellectuelles supérieures"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_2,"Part des ""retraités"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_2,"Part des ""retraités"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_2,"Part des ""retraités"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_2,"Part des ""autres sans activité professionnelle"" dans la population",Hommes,"Insee, Recensement de population",2023
+data_2,"Part des ""autres sans activité professionnelle"" dans la population",Femmes,"Insee, Recensement de population",2023
+data_2,"Part des ""autres sans activité professionnelle"" dans la population",Ensemble,"Insee, Recensement de population",2023
+data_2,Taux d'activité des 15-24 ans,Hommes,"Insee, Recensement de population",2023
+data_2,Taux d'activité des 15-24 ans,Femmes,"Insee, Recensement de population",2023
+data_2,Taux d'activité des 15-24 ans,Ensemble,"Insee, Recensement de population",2023
+data_2,Taux d'activité des 15-64 ans,Hommes,"Insee, Recensement de population",2023
+data_2,Taux d'activité des 15-64 ans,Femmes,"Insee, Recensement de population",2023
+data_2,Taux d'activité des 15-64 ans,Ensemble,"Insee, Recensement de population",2023
+data_2,Taux d'activité des 55-64 ans,Hommes,"Insee, Recensement de population",2023
+data_2,Taux d'activité des 55-64 ans,Femmes,"Insee, Recensement de population",2023
+data_2,Taux d'activité des 55-64 ans,Ensemble,"Insee, Recensement de population",2023
+data_3,Taux d'emploi des 15-24 ans,Hommes,"Insee, Recensement de population",2023
+data_3,Taux d'emploi des 15-24 ans,Femmes,"Insee, Recensement de population",2023
+data_3,Taux d'emploi des 15-24 ans,Ensemble,"Insee, Recensement de population",2023
+data_3,Taux d'emploi des 15-64 ans,Hommes,"Insee, Recensement de population",2023
+data_3,Taux d'emploi des 15-64 ans,Femmes,"Insee, Recensement de population",2023
+data_3,Taux d'emploi des 15-64 ans,Ensemble,"Insee, Recensement de population",2023
+data_3,Taux d'emploi des 55-64 ans,Hommes,"Insee, Recensement de population",2023
+data_3,Taux d'emploi des 55-64 ans,Femmes,"Insee, Recensement de population",2023
+data_3,Taux d'emploi des 55-64 ans,Ensemble,"Insee, Recensement de population",2023
+data_3,Part des actifs de 15-24 ans en emploi à temps partiel,Hommes,"Insee, Recensement de population",2023
+data_3,Part des actifs de 15-24 ans en emploi à temps partiel,Femmes,"Insee, Recensement de population",2023
+data_3,Part des actifs de 15-24 ans en emploi à temps partiel,Ensemble,"Insee, Recensement de population",2023
+data_3,Part des actifs de 15-64 ans en emploi à temps partiel,Hommes,"Insee, Recensement de population",2023
+data_3,Part des actifs de 15-64 ans en emploi à temps partiel,Femmes,"Insee, Recensement de population",2023
+data_3,Part des actifs de 15-64 ans en emploi à temps partiel,Ensemble,"Insee, Recensement de population",2023
+data_3,Part des actifs de 55-64 ans en emploi à temps partiel,Hommes,"Insee, Recensement de population",2023
+data_3,Part des actifs de 55-64 ans en emploi à temps partiel,Femmes,"Insee, Recensement de population",2023
+data_3,Part des actifs de 55-64 ans en emploi à temps partiel,Ensemble,"Insee, Recensement de population",2023
+data_3,Part des salariés de 15-24 ans en emploi précaire,Hommes,"Insee, Recensement de population",2023
+data_3,Part des salariés de 15-24 ans en emploi précaire,Femmes,"Insee, Recensement de population",2023
+data_3,Part des salariés de 15-24 ans en emploi précaire,Ensemble,"Insee, Recensement de population",2023
+data_3,Part des salariés de 15-64 ans en emploi précaire,Hommes,"Insee, Recensement de population",2023
+data_3,Part des salariés de 15-64 ans en emploi précaire,Femmes,"Insee, Recensement de population",2023
+data_3,Part des salariés de 15-64 ans en emploi précaire,Ensemble,"Insee, Recensement de population",2023
+data_3,Part des salariés de 55-64 ans en emploi précaire,Hommes,"Insee, Recensement de population",2023
+data_3,Part des salariés de 55-64 ans en emploi précaire,Femmes,"Insee, Recensement de population",2023
+data_3,Part des salariés de 55-64 ans en emploi précaire,Ensemble,"Insee, Recensement de population",2023
+data_4,Taux de chômage des 15-24 ans (RP),Hommes,"Insee, Recensement de population",2023
+data_4,Taux de chômage des 15-24 ans (RP),Femmes,"Insee, Recensement de population",2023
+data_4,Taux de chômage des 15-24 ans (RP),Ensemble,"Insee, Recensement de population",2023
+data_4,Taux de chômage des 15-64 ans (RP),Hommes,"Insee, Recensement de population",2023
+data_4,Taux de chômage des 15-64 ans (RP),Femmes,"Insee, Recensement de population",2023
+data_4,Taux de chômage des 15-64 ans (RP),Ensemble,"Insee, Recensement de population",2023
+data_4,Taux de chômage des 55-64 ans (RP),Hommes,"Insee, Recensement de population",2023
+data_4,Taux de chômage des 55-64 ans (RP),Femmes,"Insee, Recensement de population",2023
+data_4,Taux de chômage des 55-64 ans (RP),Ensemble,"Insee, Recensement de population",2023
+data_4,Médiane du revenu disponible par UC 2023,NA,Fichier localisé social et fiscal (Filosofi),2023
+data_4,1er décile du revenu disponible par UC,NA,"Insee-DGFIP-Cnaf-Cnav-CCMSA, Fichier localisé social et fiscal (Filosofi)",2021
+data_4,9e décile du revenu disponible par UC,NA,"Insee-DGFIP-Cnaf-Cnav-CCMSA, Fichier localisé social et fiscal (Filosofi)",2021
+data_4,Rapport interdécile du revenu disponible par UC,NA,"Insee-DGFIP-Cnaf-Cnav-CCMSA, Fichier localisé social et fiscal (Filosofi)",2021
+data_4,Part des revenus d'activité,NA,"Insee-DGFIP-Cnaf-Cnav-CCMSA, Fichier localisé social et fiscal (Filosofi)",2021
+data_4,Part des ménages fiscaux imposés,NA,"Insee-DGFIP-Cnaf-Cnav-CCMSA, Fichier localisé social et fiscal (Filosofi)",2021
+data_4,Taux de pauvreté (seuil à 60% du revenu médian) 2023,NA,Fichier localisé social et fiscal (Filosofi),2023
+data_4,Taux de pauvreté des ménages dont le référent fiscal a moins de 30 ans (%),NA,"Insee-DGFIP-Cnaf-Cnav-CCMSA, Fichier localisé social et fiscal (Filosofi)",2021
+data_4,Taux de pauvreté des ménages dont le référent fiscal a 75 ans ou plus (%),NA,"Insee-DGFIP-Cnaf-Cnav-CCMSA, Fichier localisé social et fiscal (Filosofi)",2021
+data_5,Bénéficiaires de la complémentaire santé solidaire (C2S),NA,"CNAM, Insee - 2025",2025
+data_5,Nombre d'allocataires du RSA,NA,"CNAF-DSER, FILEAS Base Communale Allocataires (BCA), données au 31 décembre",2024
+data_5,Bénéficiaires d'une aide au logement,NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_5,Bénéficiaires de l'Allocation de Logement Familiale (ALF),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_5,Bénéficiaires de l'Allocation de Logement Sociale (ALS),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_5,Bénéficiaires de l'Aide Personnalisée au Logement (APL),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_5,Part de la population couverte par la C2S,NA,"CNAM, 2025",2025
+data_5,Part d'allocataires du RSA (pour 1 000 habitants de 15-64 ans),NA,"CNAF-DSER, FILEAS Base Communale Allocataires (BCA), données au 31 décembre",2024
+data_5,Part de bénéficiaires d'une aide au logement,NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_5,Part de bénéficiaires de l'Allocation de Logement Familiale (ALF),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_5,Part de bénéficiaires de l'Allocation de Logement Sociale (ALS),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_5,Part de bénéficiaires de l'Aide Personnalisée au Logement (APL),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_5,Taux de réussite au DNB,Privé,DEPP,2024-2025
+data_5,Taux de réussite au DNB,Public,DEPP,2024-2025
+data_5,Taux de réussite au DNB,Ensemble,DEPP,2024-2025
+data_5,IPS des élèves scolarisés - écoles,Privé,DEPP,2024-2025
+data_5,IPS des élèves scolarisés - écoles,Public,DEPP,2024-2025
+data_5,IPS des élèves scolarisés - écoles,Ensemble,DEPP,2024-2025
+data_5,IPS des élèves scolarisés - collèges,Privé,DEPP,2024-2025
+data_5,IPS des élèves scolarisés - collèges,Public,DEPP,2024-2025
+data_5,IPS des élèves scolarisés - lycées,Privé,DEPP,2024-2025
+data_5,IPS des élèves scolarisés - lycées,Public,DEPP,2024-2025
+data_5,IPS des élèves scolarisés - lycées,Ensemble,DEPP,2024-2025
+data_6,"Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET)",NA,"Insee, Recensement de population",2023
+data_6,Part des non diplomés parmi les 15 ans et plus non scolarisés,Hommes,"Insee, Recensement de population",2023
+data_6,Part des non diplomés parmi les 15 ans et plus non scolarisés,Femmes,"Insee, Recensement de population",2023
+data_6,Part des non diplomés parmi les 15 ans et plus non scolarisés,Ensemble,"Insee, Recensement de population",2023
+data_6,Part des titulaires d'un CAP ou d'un BEP parmi les 15 ans et plus non scolarisés,Hommes,"Insee, Recensement de population",2023
+data_6,Part des titulaires d'un CAP ou d'un BEP parmi les 15 ans et plus non scolarisés,Femmes,"Insee, Recensement de population",2023
+data_6,Part des titulaires d'un CAP ou d'un BEP parmi les 15 ans et plus non scolarisés,Ensemble,"Insee, Recensement de population",2023
+data_6,Part des diplomés de niveau BAC parmi les 15 ans et plus non scolarisés,Hommes,"Insee, Recensement de population",2023
+data_6,Part des diplomés de niveau BAC parmi les 15 ans et plus non scolarisés,Femmes,"Insee, Recensement de population",2023
+data_6,Part des diplomés de niveau BAC parmi les 15 ans et plus non scolarisés,Ensemble,"Insee, Recensement de population",2023
+data_6,Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés,Hommes,"Insee, Recensement de population",2023
+data_6,Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés,Femmes,"Insee, Recensement de population",2023
+data_6,Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés,Ensemble,"Insee, Recensement de population",2023
+data_6,Part des appartements dans l'ensemble des logements,NA,"Insee, Recensements de la population",2023
+data_6,Part des maisons dans l'ensemble des logements,NA,"Insee, Recensements de la population",2023
+data_6,Part des résidences principales,NA,"Insee, Recensements de la population",2023
+data_6,Part des résidences secondaires et logements occasionnels,NA,"Insee, Recensements de la population",2023
+data_6,Niveau d'occupation des logements,Occupation dans la norme,"Insee, Recensements de la population",2023
+data_6,Niveau d'occupation des logements,Sur-occupation,"Insee, Recensements de la population",2023
+data_6,Niveau d'occupation des logements,Sur-occupation-modéré,"Insee, Recensements de la population",2023
+data_6,Niveau d'occupation des logements,Sur-occupation accentuée,"Insee, Recensements de la population",2023
+data_6,Part des logements sur-occupés hors studios d'une seule personne,NA,"Insee, Recensement de la population 2021",2021
+data_6,Part de résidences principales occupées par des propriétaires,NA,"Insee, Recensements de la population",2023
+data_6,Part de résidences principales occupées par des locataires du secteur libre,NA,"Insee, Recensements de la population",2023
+data_6,Part de résidences principales HLM louées vides,NA,"Insee, Recensements de la population",2023
+data_7,Nombre de France services,NA,Agence Nationale de la Cohésion des Territoires – ANCT,2026
+data_7,Nombre de structures France travail,NA,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_7,"Nombre de commerces, services et équipements",Urgences,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_7,"Nombre de commerces, services et équipements",Centre de santé,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_7,"Nombre de commerces, services et équipements",Maison de santé pluridisciplinaire,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_7,"Nombre de commerces, services et équipements",Médecin généraliste,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_7,"Nombre de commerces, services et équipements",Chirurgien dentiste,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_7,"Nombre de commerces, services et équipements",Infirmier,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_7,"Nombre de commerces, services et équipements",Pharmacie,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_7,Part des ménages de moins de 25 ans propriétaires de leur résidence principale,NA,"Insee, Recensements de la population",2023
+data_7,Part des ménages de moins de 25 ans locataires de leur résidence principale,NA,"Insee, Recensements de la population",2023
+data_7,Part des ménages de 65 ans et plus propriétaires de leur résidence principale,NA,"Insee, Recensements de la population",2023
+data_7,Part des ménages de 65 ans et plus locataires de leur résidence principale,NA,"Insee, Recensements de la population",2023
+data_7,Part des personnes de 75 ans et plus vivant seules,NA,"Insee, Recensement de population",2023
+data_7,Part des ménages en précarité énergétique logement par niveau de vie,NA,"Géodip (ONPE, RARE), 2026 ; Insee, RP, 2022",2022
+data_7,Loyer d'annonce par m² charges comprises pour une maison type du parc privé locatif,NA,"Estimations ANIL, à partir des données du Groupe SeLoger et de leboncoin, T3 2025",2025
+data_7,Loyer d'annonce par m² charges comprises pour un appartement type du parc privé locatif,NA,"Estimations ANIL, à partir des données du Groupe SeLoger et de leboncoin, T3 2025",2025
+data_7,Typologie communale de l'accessibilité aux soins de premier recours en France,NA,IRDES - EHESP,2021
+data_7,Part de la population éloignée de plus de 20 minutes d'au moins un des services de santé de proximité,NA,"Insee, Base permanente des équipements (BPE) 2024, distancier Metric - OSRM",2024
+data_7,APL aux médecins généralistes,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_7,APL aux médecins généralistes de moins de 65 ans,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_7,APL aux sages-femmes,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_7,APL aux masseurs-kinésithérapeutes,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_7,APL aux infirmiers,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_7,APL aux chirurgiens-dentistes,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_8,Offre de santé par professionnel,Médecin généraliste,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Offre de santé par professionnel,Infirmier,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Offre de santé par professionnel,Masseur kinésithérapeute,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Offre de santé par professionnel,Chirurgien-dentiste,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Offre de santé par professionnel,Sage-femme,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Offre de santé par professionnel,Psychiatre,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Offre de santé par professionnel,Pédiatre,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Offre de santé par professionnel,Ophtamologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Offre de santé par professionnel,Dermatologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Offre de santé par professionnel,Radiologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Offre de santé par professionnel,Gynécologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Densité de l'offre de santé par professionnel,Médecin généraliste,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Densité de l'offre de santé par professionnel,Infirmier,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Densité de l'offre de santé par professionnel,Masseur kinésithérapeute,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Densité de l'offre de santé par professionnel,Chirurgien-dentiste,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Densité de l'offre de santé par professionnel,Sage-femme,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Densité de l'offre de santé par professionnel,Psychiatre,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Densité de l'offre de santé par professionnel,Pédiatre,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Densité de l'offre de santé par professionnel,Ophtamologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Densité de l'offre de santé par professionnel,Dermatologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Densité de l'offre de santé par professionnel,Radiologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_8,Densité de l'offre de santé par professionnel,Gynécologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_9,"Emissions de gaz à effet de serre hors puits (PRG), par secteur",Total,"Citepa 2021, Inventaire territorialisé des émissions de GES",2021
+data_9,Nombre d'Arrêtés de Catastrophes Naturelles publiés au J.O.,Total,"Base Gaspar, Cat-Nat, 1982 - août 2026",NA
+data_9,Communes soumises à un aléa ou un risque naturel ou technologique,Nucléaire,"Base Gaspar - DDRM, août 2026",2026
+data_9,Communes soumises à un aléa ou un risque naturel ou technologique,Risque industriel,"Base Gaspar - DDRM, août 2026",2026
+data_9,Communes soumises à un aléa ou un risque naturel ou technologique,Émission en surface de gaz de mine,"Base Gaspar - DDRM, août 2026",2026
+data_9,Communes soumises à un aléa ou un risque naturel ou technologique,Radon,"Base Gaspar - DDRM, août 2026",2026
+data_9,Communes soumises à un aléa ou un risque naturel ou technologique,Phénomène atmosphérique,"Base Gaspar - DDRM, août 2026",2026
+data_9,Communes soumises à un aléa ou un risque naturel ou technologique,Pollution des eaux,"Base Gaspar - DDRM, août 2026",2026
+data_9,Communes soumises à un aléa ou un risque naturel ou technologique,Feu de forêt,"Base Gaspar - DDRM, août 2026",2026
+data_9,Part des surfaces selon l’occupation du sol,Territoires artificialisés,"CORINE Land Cover - CGDD-SDES, 2018",2018
+data_9,Part des surfaces selon l’occupation du sol,Territoires agricoles,"CORINE Land Cover - CGDD-SDES, 2018",2018
+data_9,Part des surfaces selon l’occupation du sol,Forêt et milieux semi-naturels,"CORINE Land Cover - CGDD-SDES, 2018",2018
+data_9,Part des surfaces selon l’occupation du sol,Zones humides,"CORINE Land Cover - CGDD-SDES, 2018",2018
+data_9,Part des surfaces selon l’occupation du sol,Surfaces en eau,"CORINE Land Cover - CGDD-SDES, 2018",2018
+data_9,"Emissions de gaz à effet de serre hors puits (PRG) par habitant, par secteur",Total,"Citepa 2021, Inventaire territorialisé des émissions de GES - RP 2020 Insee",2021
+data_9,Part de la superficie en zone Natura 2000 dans la superficie du territoire,Site Natura 2000,"MNHN, INPN Inventaire National du Patrimoine Naturel, 2025",NA
+data_9,Part de la superficie en zone Natura 2000 dans la superficie du territoire,Zone de protection spéciale,"MNHN, INPN Inventaire National du Patrimoine Naturel, 2025",NA
+data_9,Part de la superficie en zone Natura 2000 dans la superficie du territoire,Site d'intérêt communautaire,"MNHN, INPN Inventaire National du Patrimoine Naturel, 2025",NA
+data_9,Présidentielles - Taux d'abstention,1er tour,Ministère de l'Intérieur,2022
+data_9,Présidentielles - Taux d'abstention,2ème tour,Ministère de l'Intérieur,2022
+data_9,QPV - Quartiers prioritaires de la politique de la ville 2024 : Part de la population municipale résidant en QPV,NA,INSEE - Recensement de population 2020,NA
+data_EPCI,Communes soumises à un aléa ou un risque naturel ou technologique,Feu de forêt,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Offre de santé par professionnel,Gynécologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,"Emissions de gaz à effet de serre hors puits (PRG), par secteur",Total,"Citepa 2021, Inventaire territorialisé des émissions de GES",2021
+data_EPCI,Nombre d'Arrêtés de Catastrophes Naturelles publiés au J.O.,Total,"Base Gaspar, Cat-Nat, 1982 - août 2026",NA
+data_EPCI,Communes soumises à un aléa ou un risque naturel ou technologique,Nucléaire,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Communes soumises à un aléa ou un risque naturel ou technologique,Risque industriel,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Communes soumises à un aléa ou un risque naturel ou technologique,Radon,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Communes soumises à un aléa ou un risque naturel ou technologique,Phénomène atmosphérique,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Communes soumises à un aléa ou un risque naturel ou technologique,Pollution des eaux,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Nombre d'hommes,NA,"Insee, Recensement de population",2023
+data_EPCI,Nombre de femmes,NA,"Insee, Recensement de population",2023
+data_EPCI,Population au dernier recensement,NA,"Insee, Recensement de population",2023
+data_EPCI,Bénéficiaires de la complémentaire santé solidaire (C2S),NA,"CNAM, Insee - 2025",2025
+data_EPCI,Nombre d'allocataires du RSA,NA,"CNAF-DSER, FILEAS Base Communale Allocataires (BCA), données au 31 décembre",2024
+data_EPCI,Bénéficiaires d'une aide au logement,NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_EPCI,Bénéficiaires de l'Allocation de Logement Familiale (ALF),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_EPCI,Bénéficiaires de l'Allocation de Logement Sociale (ALS),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_EPCI,Bénéficiaires de l'Aide Personnalisée au Logement (APL),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_EPCI,Nombre de femmes de 75 ans et plus vivant seules,NA,"Insee, Recensement de population",2023
+data_EPCI,Nombre de personnes de 75 ans et plus vivant seules,NA,"Insee, Recensement de population",2023
+data_EPCI,Nombre de structures France travail,NA,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_EPCI,Nombre de France services,NA,Agence Nationale de la Cohésion des Territoires – ANCT,2026
+data_EPCI,"Nombre de commerces, services et équipements",Centre de santé,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_EPCI,"Nombre de commerces, services et équipements",Maison de santé pluridisciplinaire,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_EPCI,"Nombre de commerces, services et équipements",Médecin généraliste,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_EPCI,"Nombre de commerces, services et équipements",Chirurgien dentiste,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_EPCI,"Nombre de commerces, services et équipements",Infirmier,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_EPCI,"Nombre de commerces, services et équipements",Pharmacie,"Insee, Base permanente des équipements (BPE) 2025",2025
+data_EPCI,Offre de santé par professionnel,Médecin généraliste,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Offre de santé par professionnel,Infirmier,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Offre de santé par professionnel,Masseur kinésithérapeute,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Offre de santé par professionnel,Chirurgien-dentiste,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Offre de santé par professionnel,Sage-femme,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Offre de santé par professionnel,Psychologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Offre de santé par professionnel,Psychiatre,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Offre de santé par professionnel,Pédiatre,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Offre de santé par professionnel,Ophtamologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Offre de santé par professionnel,Dermatologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Offre de santé par professionnel,Radiologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,IPS des élèves scolarisés - collèges,Public,DEPP,2024-2025
+data_EPCI,Part des surfaces selon l’occupation du sol,Surfaces en eau,"CORINE Land Cover - CGDD-SDES, 2018",2018
+data_EPCI,"Emissions de gaz à effet de serre hors puits (PRG) par habitant, par secteur",Total,"Citepa 2021, Inventaire territorialisé des émissions de GES - RP 2020 Insee",2021
+data_EPCI,Part des communes soumises à un aléa ou un risque naturel ou technologique,Nucléaire,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Part des communes soumises à un aléa ou un risque naturel ou technologique,Risque industriel,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Part des communes soumises à un aléa ou un risque naturel ou technologique,Radon,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Part des communes soumises à un aléa ou un risque naturel ou technologique,Phénomène atmosphérique,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Part des communes soumises à un aléa ou un risque naturel ou technologique,Pollution des eaux,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Part des communes soumises à un aléa ou un risque naturel ou technologique,Feu de forêt,"Base Gaspar - DDRM, août 2026",2026
+data_EPCI,Part de la superficie en zone Natura 2000 dans la superficie du territoire,Site Natura 2000,"MNHN, INPN Inventaire National du Patrimoine Naturel, 2025",NA
+data_EPCI,Part de la superficie en zone Natura 2000 dans la superficie du territoire,Zone de protection spéciale,"MNHN, INPN Inventaire National du Patrimoine Naturel, 2025",NA
+data_EPCI,Part de la superficie en zone Natura 2000 dans la superficie du territoire,Site d'intérêt communautaire,"MNHN, INPN Inventaire National du Patrimoine Naturel, 2025",NA
+data_EPCI,Présidentielles - Taux d'abstention,1er tour,Ministère de l'Intérieur,2022
+data_EPCI,Présidentielles - Taux d'abstention,2ème tour,Ministère de l'Intérieur,2022
+data_EPCI,Montant 2025 d'encours de dette par habitant de l'EPCI (BP + BA consolidés),NA,Observatoire des finances et de la gestion publique locales,2025
+data_EPCI,Délai de désendettement 2025 de l'EPCI (BP + BA consolidés),NA,Observatoire des finances et de la gestion publique locales,2025
+data_EPCI,QPV - Quartiers prioritaires de la politique de la ville 2024 : Part de la population municipale résidant en QPV,NA,INSEE - Recensement de population 2020,NA
+data_EPCI,Densité de population,NA,"Insee, Recensement de population",2017-2023
+data_EPCI,Taux de mortalité,NA,"Insee, Recensement de population",2017-2023
+data_EPCI,Taux de natalité,NA,"Insee, Recensement de population",2017-2023
+data_EPCI,Part des moins de 15 ans,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des 15-29 ans,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des 30-44 ans,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des 45-59 ans,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des 60-74 ans,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des 75-79 ans,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des 80-84 ans,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des 85-89 ans,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des 90-94 ans,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des 95 ans et plus,NA,"Insee, Recensement de population",2023
+data_EPCI,Taille moyenne des ménages des résidences principales occupées par des propriétaires,NA,"Insee, Recensement de population",2023
+data_EPCI,Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre,NA,"Insee, Recensement de population",2023
+data_EPCI,Taille moyenne des ménages des résidences principales HLM louées vides,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des ménages dont la famille principale est formée d'un couple avec enfant(s),NA,"Insee, Recensement de population",2023
+data_EPCI,Part des ménages dont la famille principale est formée d'un couple sans enfant,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des ménages dont la famille principale est une famille monoparentale,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des ménages d'une seule personne,NA,"Insee, Recensement de population",2023
+data_EPCI,Taille moyenne des ménages,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des familles monoparentales au sein des familles avec enfant(s),NA,"Insee, Recensement de population",2023
+data_EPCI,Part des familles avec 1 enfant de moins de 25 ans au sein des familles avec enfant(s),NA,"Insee, Recensement de population",2023
+data_EPCI,Part des familles avec 2 enfants de moins de 25 ans au sein des familles avec enfant(s),NA,"Insee, Recensement de population",2023
+data_EPCI,Part des familles avec 3 enfants et plus de moins de 25 ans au sein des familles avec enfant(s),NA,"Insee, Recensement de population",2023
+data_EPCI,Part des étrangers dans la population,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des immigrés dans la population,NA,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""retraités"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""retraités"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""retraités"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""ouvriers"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""ouvriers"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""ouvriers"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""professions intermédiaires"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""professions intermédiaires"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""professions intermédiaires"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""autres sans activité professionnelle"" dans la population",Hommes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""autres sans activité professionnelle"" dans la population",Femmes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""autres sans activité professionnelle"" dans la population",Ensemble,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""employés"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""employés"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""employés"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""cadres et professions intellectuelles supérieures"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""cadres et professions intellectuelles supérieures"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""cadres et professions intellectuelles supérieures"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""artisans, commerçants, chefs d'entreprise"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""artisans, commerçants, chefs d'entreprise"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""artisans, commerçants, chefs d'entreprise"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""agriculteurs exploitants"" chez les 15-64 ans",Hommes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""agriculteurs exploitants"" chez les 15-64 ans",Femmes,"Insee, Recensement de population",2023
+data_EPCI,"Part des ""agriculteurs exploitants"" chez les 15-64 ans",Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Taux d'activité des 15-24 ans,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'activité des 15-24 ans,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'activité des 15-24 ans,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Taux d'activité des 15-64 ans,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'activité des 15-64 ans,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'activité des 15-64 ans,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Taux d'activité des 55-64 ans,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'activité des 55-64 ans,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'activité des 55-64 ans,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Part des emplois dans des secteurs à dominante masculine 2023,NA,"Insee, RP 2023, traitements de l'Observatoire des territoires, 2024",NA
+data_EPCI,Part des emplois dans des secteurs à dominante féminine 2023,NA,"Insee, RP 2023, traitements de l'Observatoire des territoires, 2024",NA
+data_EPCI,Indice de ségrégation femmes / hommes de l'offre d'emploi 2023,NA,"Insee, RP 2023, traitements de l'Observatoire des territoires, 2024",NA
+data_EPCI,Taux d'emploi des 15-24 ans,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'emploi des 15-24 ans,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'emploi des 15-24 ans,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Taux d'emploi des 15-64 ans,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'emploi des 15-64 ans,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'emploi des 15-64 ans,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Taux d'emploi des 55-64 ans,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'emploi des 55-64 ans,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Taux d'emploi des 55-64 ans,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Part des actifs de 55-64 ans en emploi à temps partiel,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Part des actifs de 55-64 ans en emploi à temps partiel,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Part des actifs de 55-64 ans en emploi à temps partiel,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Part des actifs de 15-64 ans en emploi à temps partiel,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Part des actifs de 15-64 ans en emploi à temps partiel,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Part des actifs de 15-64 ans en emploi à temps partiel,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Part des actifs de 15-24 ans en emploi à temps partiel,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Part des actifs de 15-24 ans en emploi à temps partiel,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Part des actifs de 15-24 ans en emploi à temps partiel,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Part des salariés de 15-24 ans en emploi précaire,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Part des salariés de 15-24 ans en emploi précaire,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Part des salariés de 15-24 ans en emploi précaire,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Part des salariés de 15-64 ans en emploi précaire,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Part des salariés de 15-64 ans en emploi précaire,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Part des salariés de 15-64 ans en emploi précaire,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Part des salariés de 55-64 ans en emploi précaire,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Part des salariés de 55-64 ans en emploi précaire,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Part des salariés de 55-64 ans en emploi précaire,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Taux de chômage des 15-24 ans (RP),Hommes,"Insee, Recensement de population",2023
+data_EPCI,Taux de chômage des 15-24 ans (RP),Femmes,"Insee, Recensement de population",2023
+data_EPCI,Taux de chômage des 15-24 ans (RP),Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Taux de chômage des 15-64 ans (RP),Hommes,"Insee, Recensement de population",2023
+data_EPCI,Taux de chômage des 15-64 ans (RP),Femmes,"Insee, Recensement de population",2023
+data_EPCI,Taux de chômage des 15-64 ans (RP),Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Taux de chômage des 55-64 ans (RP),Hommes,"Insee, Recensement de population",2023
+data_EPCI,Taux de chômage des 55-64 ans (RP),Femmes,"Insee, Recensement de population",2023
+data_EPCI,Taux de chômage des 55-64 ans (RP),Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Médiane du revenu disponible par UC 2023,NA,Fichier localisé social et fiscal (Filosofi),2023
+data_EPCI,Taux de pauvreté (seuil à 60% du revenu médian) 2023,NA,Fichier localisé social et fiscal (Filosofi),2023
+data_EPCI,Part de la population couverte par la C2S,NA,"CNAM, 2025",2025
+data_EPCI,Part d'allocataires du RSA (pour 1 000 habitants de 15-64 ans),NA,"CNAF-DSER, FILEAS Base Communale Allocataires (BCA), données au 31 décembre",2024
+data_EPCI,Part de bénéficiaires d'une aide au logement,NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_EPCI,Part de bénéficiaires de l'Allocation de Logement Familiale (ALF),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_EPCI,Part de bénéficiaires de l'Allocation de Logement Sociale (ALS),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_EPCI,Part de bénéficiaires de l'Aide Personnalisée au Logement (APL),NA,"Caisse nationale d'allocations familiales, Répartition des allocataires selon la prestation, 2020-2024",2024
+data_EPCI,Taux de réussite au DNB,Privé,DEPP,2024-2025
+data_EPCI,Taux de réussite au DNB,Public,DEPP,2024-2025
+data_EPCI,Taux de réussite au DNB,Ensemble,DEPP,2024-2025
+data_EPCI,IPS des élèves scolarisés - collèges,Privé,DEPP,2024-2025
+data_EPCI,IPS des élèves scolarisés - écoles,Privé,DEPP,2024-2025
+data_EPCI,IPS des élèves scolarisés - écoles,Public,DEPP,2024-2025
+data_EPCI,IPS des élèves scolarisés - écoles,Ensemble,DEPP,2024-2025
+data_EPCI,IPS des élèves scolarisés - lycées,Privé,DEPP,2024-2025
+data_EPCI,IPS des élèves scolarisés - lycées,Public,DEPP,2024-2025
+data_EPCI,IPS des élèves scolarisés - lycées,Ensemble,DEPP,2024-2025
+data_EPCI,"Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET)",NA,"Insee, Recensement de population",2023
+data_EPCI,Part des diplomés de niveau BAC parmi les 15 ans et plus non scolarisés,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Part des diplomés de niveau BAC parmi les 15 ans et plus non scolarisés,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Part des diplomés de niveau BAC parmi les 15 ans et plus non scolarisés,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Part des non diplomés parmi les 15 ans et plus non scolarisés,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Part des non diplomés parmi les 15 ans et plus non scolarisés,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Part des non diplomés parmi les 15 ans et plus non scolarisés,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Part des titulaires d'un CAP ou d'un BEP parmi les 15 ans et plus non scolarisés,Hommes,"Insee, Recensement de population",2023
+data_EPCI,Part des titulaires d'un CAP ou d'un BEP parmi les 15 ans et plus non scolarisés,Femmes,"Insee, Recensement de population",2023
+data_EPCI,Part des titulaires d'un CAP ou d'un BEP parmi les 15 ans et plus non scolarisés,Ensemble,"Insee, Recensement de population",2023
+data_EPCI,Part des appartements dans l'ensemble des logements,NA,"Insee, Recensements de la population",2023
+data_EPCI,Part des maisons dans l'ensemble des logements,NA,"Insee, Recensements de la population",2023
+data_EPCI,Part des résidences principales,NA,"Insee, Recensements de la population",2023
+data_EPCI,Part des résidences secondaires et logements occasionnels,NA,"Insee, Recensements de la population",2023
+data_EPCI,Part des logements sur-occupés hors studios d'une seule personne,NA,"Insee, Recensement de la population 2021",2021
+data_EPCI,Part de résidences principales HLM louées vides,NA,"Insee, Recensements de la population",2023
+data_EPCI,Part des ménages de moins de 25 ans propriétaires de leur résidence principale,NA,"Insee, Recensements de la population",2023
+data_EPCI,Part des ménages de moins de 25 ans locataires de leur résidence principale,NA,"Insee, Recensements de la population",2023
+data_EPCI,Part des ménages de 65 ans et plus propriétaires de leur résidence principale,NA,"Insee, Recensements de la population",2023
+data_EPCI,Part des ménages de 65 ans et plus locataires de leur résidence principale,NA,"Insee, Recensements de la population",2023
+data_EPCI,Part des personnes de 75 ans et plus vivant seules,NA,"Insee, Recensement de population",2023
+data_EPCI,Part des ménages en précarité énergétique logement par niveau de vie,NA,"Géodip (ONPE, RARE), 2026 ; Insee, RP, 2022",2022
+data_EPCI,Part de la population éloignée de plus de 20 minutes d'au moins un des services de santé de proximité,NA,"Insee, Base permanente des équipements (BPE) 2024, distancier Metric - OSRM",2024
+data_EPCI,Densité de l'offre de santé par professionnel,Médecin généraliste,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Densité de l'offre de santé par professionnel,Infirmier,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Densité de l'offre de santé par professionnel,Masseur kinésithérapeute,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Densité de l'offre de santé par professionnel,Chirurgien-dentiste,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Densité de l'offre de santé par professionnel,Sage-femme,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Densité de l'offre de santé par professionnel,Psychologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Densité de l'offre de santé par professionnel,Psychiatre,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Densité de l'offre de santé par professionnel,Pédiatre,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Densité de l'offre de santé par professionnel,Ophtamologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Densité de l'offre de santé par professionnel,Dermatologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Densité de l'offre de santé par professionnel,Radiologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,Densité de l'offre de santé par professionnel,Gynécologue,"RPPS (Répertoire partagé des professionnels de santé) ; ADELI (Automatisation des listes) ;Insee, Base permanente des équipements 2025 et RP 2023",2025
+data_EPCI,APL aux chirurgiens-dentistes,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_EPCI,APL aux infirmiers,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_EPCI,APL aux masseurs-kinésithérapeutes,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_EPCI,APL aux médecins généralistes de moins de 65 ans,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_EPCI,APL aux sages-femmes,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_EPCI,APL aux médecins généralistes,NA,"SNIIR-AM 2024, SNIIR-AM 2022, Cnam ;  Populations par sexe et âge 2022, distancier Metric, Insee ; Traitement DREES",2024
+data_EPCI,Part des surfaces selon l’occupation du sol,Territoires artificialisés,"CORINE Land Cover - CGDD-SDES, 2018",2018
+data_EPCI,Part des surfaces selon l’occupation du sol,Territoires agricoles,"CORINE Land Cover - CGDD-SDES, 2018",2018
+data_EPCI,Part des surfaces selon l’occupation du sol,Forêt et milieux semi-naturels,"CORINE Land Cover - CGDD-SDES, 2018",2018
+data_EPCI,Part des surfaces selon l’occupation du sol,Zones humides,"CORINE Land Cover - CGDD-SDES, 2018",2018
+type_COM,Typologie diversité des ruralités (Commune),NA,Acadie-Magali Talandier,NA
+type_COM,Grille communale de densité en 7 niveaux,NA,Insee,NA
+type_EPCI,Typologie diversité des ruralités (EPCI),NA,Acadie-Magali Talandier,NA
+type_EPCI,Grille intercommunale de densité en 3 niveaux,NA,Insee,NA
