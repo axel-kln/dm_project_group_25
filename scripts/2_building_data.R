@@ -90,6 +90,14 @@ data <- data |>
   mutate(DROM_COM = if_else(substr(CODGEO, 1, 2) == "97", 1, 0)) |> 
   relocate(DROM_COM, .before = CODEPCI)
 
+data <- data |> 
+  mutate(P_0_24ans = ((C_17 + C_1824)/C)*100) |> 
+  relocate(P_0_24ans, .after = C) |> 
+  mutate(P_25_59ans = ((C_2549 + C_5059)/C)*100) |> 
+  relocate(P_25_59ans, .after = P_0_24ans) |>
+  mutate(P_60_etplus = ((C_6074 + C_75)/C)*100) |> 
+  relocate(P_60_etplus, .after = P_25_59ans)
+
 write_csv(data, here("data", "derived", "communes_c2s.csv"))
 # enregistrement dans le DOSSIER 'data' du fichier 'communes_c2s' qui correpond au FICHIER 'data' dans ma 'phase_2'
 

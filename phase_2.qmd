@@ -417,6 +417,18 @@ data <- data |>
 
 Creation of a dummy variable to compare between "France métropolitaine" and "DROM".
 
+```{r}
+data <- data |> 
+  mutate(P_0_24ans = ((C_17 + C_1824)/C)*100) |> 
+  relocate(P_0_24ans, .after = C) |> 
+  mutate(P_25_59ans = ((C_2549 + C_5059)/C)*100) |> 
+  relocate(P_25_59ans, .after = P_0_24ans) |>
+  mutate(P_60_etplus = ((C_6074 + C_75)/C)*100) |> 
+  relocate(P_60_etplus, .after = P_25_59ans)
+```
+
+I create 3 variables to give the distribution of the population by age.
+
 # Identification of variables of needs and access at the city level
 
 I don't really know how to class `DROM_COM` because it is both needs and access variables. Hence, it will be in the model but its interpretation will be subject to future discussions.
