@@ -4,3 +4,4 @@
 
 `disclaimer_AI.md` : il s'agit de la déclaration sur l'usage de l'IA (uniquement pour le code et la correction de la langue) tout au long du projet
 
+test 
