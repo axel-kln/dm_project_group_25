@@ -1,14 +1,9 @@
 .Rproj.user
 .Rhistory
-.RData
 .Ruserdata
 .DS_Store
-quarto_doc.pdf
-quarto_doc_files
-quarto_doc.html
-.RDataTmp
 .quarto
 infos
 phase_2.html
+phase_2.pdf
 phase_2_files
-.RDataTmp1
