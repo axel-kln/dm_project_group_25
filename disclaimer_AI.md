@@ -95,3 +95,25 @@ Exemples :
 est-ce qu'il est possible d'automatiser de rendu des détails ?"
 - "Dans ce cas, je préfère mettre la boucle dans un script R séparé pour créer 
 directement une base contenant les détails de chaque variables"
+
+--------------------------------------------------------------------------------
+
+## Phase 2
+
+### Tools
+
+Claude Opus 5.5 Moyen (payant - abonnement Pro)
+
+### What AI was used for
+
+Correction orthographique (pas de modifications, que ce soit ajout ou retrait 
+d'informations par rapport à ce que j'avais écrit conformément aux consignes)
+
+### How the results were checked
+
+Re-lecture du document HTML
+
+### Representative prompts
+
+Exemple : "Corrige mes fautes d'orthographes dans phase_2 SANS RIEN MODIFIER DE 
+CE QUE J'AI ECRIS"
