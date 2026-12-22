@@ -15,7 +15,7 @@ df-print: kable
 here::i_am("dm_project_group_25.Rproj")
 ```
 
-The link to the GitHub project is: [GitHub](https://github.com/axel-kln/dm_project_group_25.git)
+The link to the GitHub project is : [GitHub link](https://github.com/axel-kln/dm_project_group_25.git)
 
 # The sources
 
@@ -23,10 +23,12 @@ The link to the GitHub project is: [GitHub](https://github.com/axel-kln/dm_proje
 
 Here are the two links for the datasets that come from Insee:
 
-- [Table d'appartenance géographique des communes](https://www.insee.fr/fr/information/7672015)
+- [Link to : Table d'appartenance géographique des communes](https://www.insee.fr/fr/information/7672015)
+
 To access it, go to 'Géographie administrative', then to 'La table d’appartenance géographique des communes', and download the ZIP file 'Table d’appartenance géographique des communes au 1ᵉʳ janvier 2026'.
 
-- [Bénéficiaires du régime général de l'assurance maladie en 2023](https://www.insee.fr/fr/statistiques/7733904)
+- [Link to : Bénéficiaires du régime général de l'assurance maladie en 2023](https://www.insee.fr/fr/statistiques/7733904)
+
 To access it, you have to click on the CSV file and download the ZIP file.
 
 ## Observatoire des Territoires
@@ -41,7 +43,9 @@ For reproducibility, instead of telling you how to load each variable one by one
 
 ## datagouv
 
-The link is the following: [Revenu des français à la commune](https://www.data.gouv.fr/datasets/revenu-des-francais-a-la-commune/reuses_and_dataservices). The data are provided by Geoptis, which is part of the French company La Poste, so we can consider it a trustworthy source.
+The link is the following: [Revenu des français à la commune](https://www.data.gouv.fr/datasets/revenu-des-francais-a-la-commune/reuses_and_dataservices).
+
+The data are provided by Geoptis, which is part of the French company La Poste, so we can consider it a trustworthy source.
 
 # Description of the sources
 
