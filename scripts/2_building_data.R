@@ -98,6 +98,28 @@ data <- data |>
   mutate(P_60_etplus = ((C_6074 + C_75)/C)*100) |> 
   relocate(P_60_etplus, .after = P_25_59ans)
 
+data <- data |> 
+  mutate(risque = if_else(
+    `Communes soumises à un aléa ou un risque naturel ou technologique 2026 Nucléaire_COM` == 1 |
+      `Communes soumises à un aléa ou un risque naturel ou technologique 2026 Risque industriel_COM` == 1 | 
+      `Communes soumises à un aléa ou un risque naturel ou technologique 2026 Émission en surface de gaz de mine` == 1 |
+      `Communes soumises à un aléa ou un risque naturel ou technologique 2026 Radon_COM` == 1 | 
+      `Communes soumises à un aléa ou un risque naturel ou technologique 2026 Phénomène atmosphérique_COM` == 1 | 
+      `Communes soumises à un aléa ou un risque naturel ou technologique 2026 Pollution des eaux_COM` == 1 | 
+      `Communes soumises à un aléa ou un risque naturel ou technologique 2026 Feu de forêt_COM` == 1,
+    1, 0)) |> 
+  relocate(risque, .after = `Nombre d'Arrêtés de Catastrophes Naturelles publiés au J.O. Total_COM`)
+
+data <- data |> 
+  mutate(acces_soins = as.numeric(substr(`Typologie communale de l'accessibilité aux soins de premier recours en France 2021`, 1, 1))) |> 
+  mutate(acces_eleve = if_else(acces_soins %in% c(6, 7), 1, 0),
+         acces_moyen = if_else(acces_soins %in% c(4, 5), 1, 0),
+         acces_faible = if_else(acces_soins %in% c(1, 2, 3), 1, 0)) |> 
+  relocate(acces_faible, .after = `Typologie communale de l'accessibilité aux soins de premier recours en France 2021`) |> 
+  relocate(acces_moyen, .after = acces_faible) |> 
+  relocate(acces_eleve, .after = acces_moyen) |> 
+  select(!acces_soins)
+
 write_csv(data, here("data", "derived", "communes_c2s.csv"))
 # enregistrement dans le DOSSIER 'data' du fichier 'communes_c2s' qui correpond au FICHIER 'data' dans ma 'phase_2'
 

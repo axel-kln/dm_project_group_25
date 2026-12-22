@@ -9,12 +9,12 @@ Claude Sonnet 5.5 Moyen (gratuit)
 ### What AI was used for
 
 Pour donner le détails sur les données (façon dont elles ont été récoltées, 
-institutions, etc)
+institutions, etc).
 
 ### How the results were checked
 
 En regardant, de façon rapide, les détails des fichiers Excel (qui contiennent 
-des feuilles avec les informations sur les données)
+des feuilles avec les informations sur les données).
 
 ### Representative prompts
 
@@ -32,12 +32,12 @@ Claude Opus 5.5 Moyen (payant - abonnement Pro)
 ### What AI was used for
 
 L'IA a écrit la boucle pour convertir les fichiers Excel en CSV (à la suite du 
-feedback)
+feedback).
 
 ### How the results were checked
 
 Grâce aux objets A à J (avec Z qui remplace F), j'ai ouvert dans RStudio les 
-fichiers CSV pour m'assurer que leur contenu était inchangé
+fichiers CSV pour m'assurer que leur contenu était inchangé.
 
 ### Representative prompts
 
@@ -56,13 +56,13 @@ Claude Opus 5.5 Moyen (payant - abonnement Pro)
 ### What AI was used for
 
 L'IA m'a fourni de l'aide pour deux choses : la fonction `substr()` pour la 
-création de l'indicatrice `DROM_COM` et la fonction `write_csv()` pour enregistrer 
-les modifications des bases de données
+création de l'indicatrice `DROM_COM` et la fonction `write_csv()` pour 
+enregistrer les modifications des bases de données.
 
 ### How the results were checked
 
 J'ai vérifié visuellement l'indicatrice `DROM_COM` ainsi que les fichiers CSV 
-créés via les objets K et L
+créés via les objets K et L.
 
 ### Representative prompts
 
@@ -91,8 +91,10 @@ les feuilles 'Indic...' présentes dans les bases sous format Excel.
 ### Representative prompts
 
 Exemples : 
+
 - "Puisque les fichiers AST contiennent les infos sur les bases de données, 
 est-ce qu'il est possible d'automatiser de rendu des détails ?"
+
 - "Dans ce cas, je préfère mettre la boucle dans un script R séparé pour créer 
 directement une base contenant les détails de chaque variables"
 
@@ -107,11 +109,24 @@ Claude Opus 5.5 Moyen (payant - abonnement Pro)
 ### What AI was used for
 
 Correction orthographique (pas de modifications, que ce soit ajout ou retrait 
-d'informations par rapport à ce que j'avais écrit conformément aux consignes)
+d'informations par rapport à ce que j'avais écrit conformément aux consignes).
+
+L'IA m'a permis de créer la variable `acces_soins` notamment grâce à 
+`as.numeric` (la variable `Typologie communale de l'accessibilité aux soins de 
+premier recours en France 2021` étant du texte, quand je récupérais le premier 
+terme, il apparaissait dans `acces_soins` au format texte également).
+
+Pour 'Appendix 1' : le chunk `typst` a été écrit par l'IA car la mise en page de 
+l'annexe 1 n'était pas belle donc il a fallu diminuer la taille d'écriture ainsi 
+qu'annuler la justification du texte. Pour cette annexe, l'IA a également été 
+utilisée sur le paramètre `tbl-colwidths` qui a permis d'adapter la largeur des 
+colonnes du tableau.
 
 ### How the results were checked
 
-Re-lecture du document HTML
+Re-lecture du document HTML.
+
+Pour l'annexe 1, la vérification s'est faite en observant le rendering `typst`.
 
 ### Representative prompts
 
