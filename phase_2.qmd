@@ -71,9 +71,9 @@ The data in the first INSEE file are purely administrative (table of geographica
 
 The second INSEE file contains data collected by the National Health Insurance Fund (CNAM), it corresponds to the year 2023. These data concern only those covered by the general health insurance scheme. (excluded are officials affiliated with MGEN, Interiale and MGP as well as individuals affiliated to the MSA and other special regimes such as that of agents of the SNCF, RATP, etc.). The general scheme covers 90% of the population in 2023. The CNAM data have several limitations: for example, in rural municipalities with a high proportion of farmers (MSA), the population `C` in the CNAM file does not match the municipality’s population; there is also statistical secrecy, "Indicators are bleached when they provide information directly or indirectly on a population of less than 10 individuals."
 
-The Observatoire des Territoires does not collect data; it merely gathers them. The list of data providers is presented in Appendix 1. The main provider of data is the INSEE thanks to the population census. The data presented in the Observatory’s files range from 2017 to 2026. However, the geographical breakdown does indeed correspond to 2026.
+The Observatoire des Territoires does not collect data ; it merely gathers them. The list of data providers is presented in Appendix 1. The main provider of data is the INSEE thanks to the population census. The data presented in the Observatory’s files range from 2017 to 2026. However, the geographical breakdown does indeed correspond to 2026.
 
-The datagouv file was provided by Geoptis, it is actually the 2021 Filosofi database. It is a database on reported income (before redistribution) but also available income (after redistribution). This file is created by the INSEE.
+The datagouv file was republished by Geoptis ; it is actually the 2021 Filosofi database. This is a database on reported income (before redistribution) but also on disposable income (after redistribution). This Filosofi file is published by INSEE. The main limitation of this file is that unfortunately, the data are from 2021. It can however be assumed that incomes at the level of communes vary relatively little over a period of a few years.
 
 # Loading the data
 
