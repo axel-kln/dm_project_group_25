@@ -136,7 +136,7 @@ write_csv(data, here("data", "derived", "communes_c2s.csv"))
 
 communes_perdues <- taux_c2s |> 
   anti_join(data, by = join_by(CODGEO)) |> 
-  select(CODGEO)|> 
+  select(CODGEO) |> 
   mutate(arrondissement = substr(CODGEO, 1, 3) %in% c("751", "132", "693"))
 
 write_csv(communes_perdues, here("data", "derived", "communes_perdues.csv"))

@@ -8,7 +8,7 @@ lightbox: true
 df-print: kable
 ---
 
-**For the use of AI**: all the information is available in the file `disclaimer_AI.md`.
+**For the use of AI :** all the information is available in the file `disclaimer_AI.md`.
 
 ```{r}
 #| message: false
@@ -49,7 +49,7 @@ The data are provided by Geoptis, which is part of the French company La Poste, 
 
 # Description of the sources
 
-With the first link to the Insee website, we have access, for each city in France, to the code of its "EPCI" (Établissement Public de Coopération Intercommunale). It allows us to go from the scale of the city to the scale of several cities when it seems more convenient (or logical), for example if we want to see whether people in one city have access to a family physician : we know that people, at least in France, are able to travel relatively far to see a physician (which is totally legitimate). Insee also provided me with information about the percentage of the population covered by the C2S (the free one and the contributory one) in each city that has more than 10,000 inhabitants (and most cities of more than 5,000 inhabitants).
+With the first link to the Insee website, we have access, for each city in France, to the code of its "EPCI" (Établissement Public de Coopération Intercommunale). It allows us to go from the scale of the city to the scale of several cities when it seems more convenient (or logical), for example if we want to see whether people in one city have access to a family physician : we know that people, at least in France, are able to travel relatively far to see a physician (which is totally legitimate). Insee also provided me with information about the number of people covered by the C2S (the free one and the contributory one) in each city that has more than 10,000 inhabitants (and most cities of more than 5,000 inhabitants).
 
 For the website of the "Observatoire des Territoires", I had access to information about all French cities and EPCI on the following topics :
 
@@ -63,13 +63,13 @@ For the website of the "Observatoire des Territoires", I had access to informati
 - access to general public services ;
 - social matters (RSA, APL, etc).
 
-Lastly, the data from datagouv give us the wages and wealth of people in each city (Iris) in France.
+Lastly, the data from datagouv give us the wages and wealth of people in each city in France.
 
 # Data production (after feedback)
 
-The data in the first INSEE file are purely administrative (table of geographical membership of municipalities); they correspond to the year 2026.
+The data in the first INSEE file are purely administrative (table of geographical membership of municipalities) ; they correspond to the year 2026.
 
-The second INSEE file contains data collected by the National Health Insurance Fund (CNAM), it corresponds to the year 2023. These data concern only those covered by the general health insurance scheme. (excluded are officials affiliated with MGEN, Interiale and MGP as well as individuals affiliated to the MSA and other special regimes such as that of agents of the SNCF, RATP, etc.). The general scheme covers 90% of the population in 2023. The CNAM data have several limitations: for example, in rural municipalities with a high proportion of farmers (MSA), the population `C` in the CNAM file does not match the municipality’s population; there is also statistical secrecy, "Indicators are bleached when they provide information directly or indirectly on a population of less than 10 individuals."
+The second INSEE file contains data collected by the Caisse Nationale d'Assurance Maladie (CNAM), it corresponds to the year 2023. These data concern only those covered by the general health insurance scheme. (excluded are officials affiliated with MGEN, Interiale and MGP as well as individuals affiliated to the MSA and other special regimes such as that of agents of the SNCF, RATP, etc.). The general scheme covers 90% of the population in 2023. The CNAM data have several limitations: for example, in rural municipalities with a high proportion of farmers (MSA), the population `C` in the CNAM file does not match the municipality’s population ; there is also statistical secrecy, "Indicators are bleached when they provide information directly or indirectly on a population of less than 10 individuals."
 
 The Observatoire des Territoires does not collect data ; it merely gathers them. The list of data providers is presented in Appendix 1. The main provider of data is the INSEE thanks to the population census. The data presented in the Observatory’s files range from 2017 to 2026. However, the geographical breakdown does indeed correspond to 2026.
 
@@ -190,7 +190,9 @@ At this point, I think the most important variables are (for each Iris city) the
 
 I also think that, for the first part of the project, variables such as the median income, the poverty rate and the D1 will be very useful.
 
-Another thing I will have to be cautious with: coming from a city near Luxembourg, I know that many people in cities near the borders work in Luxembourg and Switzerland. These people are not affiliated with the "régime général de la Sécurité Sociale", so this can create a bias in our estimation. I will have to identify these cities and create a dummy variable.
+Another thing I will have to be cautious with : coming from a city near Luxembourg, I know that many people in cities near the borders work in Luxembourg and Switzerland. These people are not affiliated with the "régime général de la Sécurité Sociale", so this can create a bias in our estimation. I will have to identify these cities and create a dummy variable. 
+
+**Information :** I finally abandoned the idea of creating such a variable.
 
 # Datasets corrections and final merging
 
@@ -237,9 +239,10 @@ Now, all the data are in a single dataset.
 | data    | `{r} nrow(data)` | `{r} ncol(data)`  |
 
 As you can see, we have lost some observations : there are two main reasons I can think of. 
+
 1. The name of the city/EPCI (or its geographical code) changed or the city disappeared ; 
-2. The name of the EPCI (or its geographical code) changed or the EPCI disappeared ; 
-3. The districts of Paris, Lyon and Marseille are included in Insee's data but not in the "Observatoire des Territoires".
+
+2. The districts of Paris, Lyon and Marseille are included in Insee's data but not in the "Observatoire des Territoires".
 
 ```{r}
 communes_perdues <- taux_c2s |> 
@@ -259,9 +262,12 @@ rm(taux_c2s, table_communes)
 ```
 
 This `anti_join` gives us the proof that most of the missing observations come from the districts of Paris, Lyon and Marseille. But that is not a problem, because the cities themselves are still in the `data` dataset (see the following chunk). For the 4 others : 
+
 1. For cities with CODGEO, 49069 and 69152, the city code changed in the last few years which can be a reason for the loss ; 
+
 2. L'Île-d'Yeu (85113) is not part of any EPCI ;
-3. For Pierrefitte-sur-Seine (93059), actually, I do not know the reason why we lose this observation.
+
+3. For Pierrefitte-sur-Seine (93059), actually, the city was attached to the municipality of Saint-Denis in 2025.
 
 ```{r}
 data |> 
