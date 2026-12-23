@@ -120,6 +120,16 @@ data <- data |>
   relocate(acces_eleve, .after = acces_moyen) |> 
   select(!acces_soins)
 
+data <- data |> 
+  mutate(structures_sante = ((`Nombre de commerces, services et équipements 2025 Centre de santé_EPCI` + 
+                                `Nombre de commerces, services et équipements 2025 Maison de santé pluridisciplinaire_EPCI` +
+                                `Nombre de commerces, services et équipements 2025 Médecin généraliste_EPCI` +
+                                `Nombre de commerces, services et équipements 2025 Chirurgien dentiste_EPCI` +
+                                `Nombre de commerces, services et équipements 2025 Infirmier_EPCI` +
+                                `Nombre de commerces, services et équipements 2025 Pharmacie_EPCI`) /
+                               `Population au dernier recensement 2023_EPCI`) * 10000) |> 
+  relocate(structures_sante, .after = `Nombre de France services 2026_EPCI`)
+
 write_csv(data, here("data", "derived", "communes_c2s.csv"))
 # enregistrement dans le DOSSIER 'data' du fichier 'communes_c2s' qui correpond au FICHIER 'data' dans ma 'phase_2'
 
