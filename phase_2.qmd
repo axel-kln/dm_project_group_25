@@ -569,13 +569,13 @@ None
 
 # Analysis of important variables
 
-P_C2SNP
+P_C2SNP : this variable is the explanatory variable in our OLS model. It was calculated by dividing, for each city, the number of non-participating C2S recipients by the number of people affiliated to the general Social Security scheme. Thus, we will seek to know, with defined healthcare needs / health insurance needs, which access variables affect the use of C2S.
 
-acces_faible 
+acces_faible : this variable is a grouping of another variable (`Typologie communale de l'accessibilité aux soins de premier recours en France 2021`). It groups the terms 1, 2 and 3 of the original variable (this is a purely arbitrary grouping). For its part, the original variable was created by IRDES and EHESP.
 
-structures_sante ATTENTION risque colinéarité !!!!!!
+structures_sante : this variable was also created from other variables. Indeed, we counted the number of healthcare facilities in the EPCI and then created a ratio of the number of healthcare facilities per 10,000 inhabitants. This variable has a collinearity risk with `acces_faible`.
 
-rural_EPCI
+rural_EPCI : This dummy variable is a (arbitrary) simplification of the `Grille intercommunale de densité en 3 niveaux` variable created by INSEE. The dummy variable is 1 if the EPCI is rural and 0 otherwise (intermediate or dense urban EPCI).
 
 # Appendix 1 - information about the variables
 
