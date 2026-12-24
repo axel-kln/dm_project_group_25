@@ -2,8 +2,8 @@
 title: "Phase 2 of the Project"
 author: "Axel Klenne"
 format: 
-  html: default
   typst: default
+  html: default
 lightbox: true
 df-print: kable
 ---
@@ -523,31 +523,27 @@ I don't really know how to classify `DROM_COM`, because it is both a need and an
 
 7. `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM` ;
 
-8. `Part des salariés de 15-24 ans en emploi précaire 2023 Ensemble_COM` ;
+8. `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM` ;
 
-9. `Part des salariés de 55-64 ans en emploi précaire 2023 Ensemble_COM` ;
+9. `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM` ;
 
-10. `Taux de chômage des 15-24 ans (RP) 2023 Ensemble_COM` ;
+10. `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM` ;
 
-11. `Taux de chômage des 55-64 ans (RP) 2023 Ensemble_COM` ;
+11. `Part de bénéficiaires d'une aide au logement 2024_COM` ;
 
-12. `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM` ;
+12. `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM` ; 
 
-13. `Part de bénéficiaires d'une aide au logement 2024_COM` ;
+13. `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM` ;
 
-14. `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM` ; 
+14. `Part des logements sur-occupés hors studios d'une seule personne 2021_COM` ;
 
-15. `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM` ;
+15. `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM` ;
 
-16. `Part des logements sur-occupés hors studios d'une seule personne 2021_COM` ;
+16. `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM` ;
 
-17. `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM` ;
+17. `Part de la population municipale résidant en QPV_COM` ;
 
-18. `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM` ;
-
-19. `Part de la population municipale résidant en QPV_COM` ;
-
-20. `risque`.
+18. `risque`.
 
 ## Variables of access
 
@@ -573,15 +569,19 @@ None
 
 2. `structures_sante`.
 
-# Analysis of important variables
+# Analysis of some variables
 
-P_C2SNP : this variable is the explanatory variable in our OLS model. It was calculated by dividing, for each city, the number of non-participating C2S recipients by the number of people affiliated to the general Social Security scheme. Thus, we will seek to know, with defined healthcare needs / health insurance needs, which access variables affect the use of C2S.
+`P_C2SNP` : this variable is the dependent variable in our OLS model. It was calculated by dividing, for each city, the number of non-participating C2S recipients by the number of people affiliated to the general Social Security scheme. Thus, we will seek to know, with defined healthcare needs / health insurance needs, which access variables affect the use of C2S.
 
-acces_faible : this variable is a grouping of another variable (`Typologie communale de l'accessibilité aux soins de premier recours en France 2021`). It groups the terms 1, 2 and 3 of the original variable (this is a purely arbitrary grouping). For its part, the original variable was created by IRDES and EHESP.
+`acces_faible` : this variable is a grouping of another variable (`Typologie communale de l'accessibilité aux soins de premier recours en France 2021`). It groups the terms 1, 2 and 3 of the original variable (this is a purely arbitrary grouping). For its part, the original variable was created by IRDES and EHESP.
 
-structures_sante : this variable was also created from other variables. Indeed, we counted the number of healthcare facilities in the EPCI and then created a ratio of the number of healthcare facilities per 10,000 inhabitants. This variable has a collinearity risk with `acces_faible`.
+`structures_sante` : this variable was also created from other variables. Indeed, we counted the number of healthcare facilities in the EPCI and then created a ratio of the number of healthcare facilities per 10,000 inhabitants. This variable might have a collinearity risk with `acces_faible`.
 
-rural_EPCI : This dummy variable is a (arbitrary) simplification of the `Grille intercommunale de densité en 3 niveaux` variable created by INSEE. The dummy variable is 1 if the EPCI is rural and 0 otherwise (intermediate or dense urban EPCI).
+`rural_EPCI` : This dummy variable is a (arbitrary) simplification of the `Grille intercommunale de densité en 3 niveaux` variable created by INSEE. The dummy variable is 1 if the EPCI is rural and 0 otherwise (intermediate or dense urban EPCI).
+
+`Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM` : it corresponds to the share of the population whose standard of living is below the poverty line (€ 1,288 per month for a single person in 2023), set by convention at 60% of the median standard of living for the entire population (INSEE definition). There is also a risk of collinearity with the variables : `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM`, `Taux de chômage des 55-64 ans (RP) 2023 Ensemble_COM`, `Taux de chômage des 15-24 ans (RP) 2023 Ensemble_COM`, etc.
+
+It is clear that for the final model, it will be necessary to assess the level of correlation between the variables in order to select them and avoid an overloaded model and collinearity.
 
 # Appendix 1 - information about the variables
 
