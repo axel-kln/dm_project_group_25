@@ -132,3 +132,39 @@ Pour l'annexe 1, la vérification s'est faite en observant le rendering `typst`.
 
 Exemple : "Corrige mes fautes d'orthographes dans phase_2 SANS RIEN MODIFIER DE 
 CE QUE J'AI ECRIS"
+
+--------------------------------------------------------------------------------
+
+## Exploration
+
+### Tools
+
+Claude Opus 5.6 Moyen (payant - abonnement Pro)
+
+### What AI was used for
+
+Je m'en suis servi pour le tableau des coefficients de corrélations : je voulais 
+d'abord supprimer toutes les communes avec des `NA` mais je me suis rendu compte 
+que le tableau ainsi créé ne se basait que sur un petit nombre d'observations et 
+n'étais donc pas représentatif. J'ai donc demander à l'IA, comment faire pour ne 
+retirer que les observations avec des `NA` deux à deux. L'IA m'a ainsi fournie : 
+`use = "pairwise.complete.obs"` qui m'a débloqué.
+
+Par la suite, j'ai utilisé l'IA pour le script de la matrice des coefficients de 
+corrélations (l'IA a réalisé la totalité de ce script). 
+
+### How the results were checked
+
+
+
+### Representative prompts
+
+Exemples : 
+
+- "Comment faire pour ne retirer les NA qu'au cas par cas pour chaque 
+coefficient de corrélation calculé comme sur SAS ou Stata ?"
+
+- "Je fais comment pour que le tableau des coefs de corrélations apparaisse 
+aussi dans le redering ?"
+
+

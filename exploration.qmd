@@ -1,0 +1,97 @@
+---
+title: "Exploration for Phase 3"
+author: "Axel Klenne"
+format: 
+  typst: default
+  html: default
+lightbox: true
+df-print: kable
+---
+
+**Ce fichier servira de brouillon pour le rapport ainsi que les slides.**
+
+# Chargement des librairies
+
+```{r}
+#| message: false
+library(here)
+library(vroom)
+library(dplyr)
+library(ggplot2)
+```
+
+# Chargement des données
+
+```{r}
+#| message: false
+data <- vroom(here("data", "derived", "communes_c2s.csv"))
+```
+
+# Analyse des données
+
+## Graphiques 
+
+```{r}
+#| message: false
+data |> 
+  filter(!is.na(`Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`)) |> 
+  ggplot(aes(x = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, y = P_C2SNP)) + 
+  geom_point(alpha = 0.3) + 
+  geom_smooth(method = "lm", colour = "red") + 
+  labs(title = "Part de bénéficiaire de la C2S-NP par commune \nen fonction du taux de pauvreté", x = "Taux de pauvreté en 2023", y = "Part de bénéficaires de la C2S-NP en 2023") + 
+  theme(axis.title = element_text(size = 9))
+```
+On observe bien une relation croissante du taux de pauvreté mais pourquoi de tels écarts verticaux ? Il s'agit de ce que le modèle va essayer d'expliquer : pourquoi pour un même niveau de pauvreté, le recours entre les communes n'est pas le même ?
+
+## Tableau de corrélations croisées
+
+```{r}
+#| warning: false
+correlations <- data |> 
+  select(P_C2SNP, P_0_24ans, P_60_etplus, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         monoparentales = `Part des ménages dont la famille principale est une famille monoparentale 2023_COM`, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         ouvriers = `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         chomage = `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         aide_logement = `Part de bénéficiaires d'une aide au logement 2024_COM`, 
+         NEET = `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM`, 
+         sans_diplome = `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         suroccupation = `Part des logements sur-occupés hors studios d'une seule personne 2021_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         precarite_energie = `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM`, 
+         QPV = `QPV - Quartiers prioritaires de la politique de la ville 2024 : Part de la population municipale résidant en QPV_COM`, 
+         risque,
+         reussite_brevet = `Taux de réussite au DNB 2024-2025 Public_COM`, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         abstention = `Présidentielles - Taux d'abstention 2022 1er tour_COM`, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM) |> 
+  cor(use = "pairwise.complete.obs") |> 
+  round(2)
+```
+
+
+```{r}
+#| warning: false
+#| fig-height: 8
+#| fig-width: 8
+as.data.frame(as.table(correlations)) |> 
+  ggplot(aes(x = Var1, y = Var2, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), size = 2) +
+  scale_fill_gradient2(low = "blue", mid = "white", high = "red") +
+  scale_y_discrete(limits = rev) +
+  scale_x_discrete(position = "top") +
+  labs(title = "Matrice des coefficients de corrélation", x = NULL, y = NULL, fill = "Corrélation") +
+  theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
+```
+
+
+
