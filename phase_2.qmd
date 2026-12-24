@@ -541,7 +541,7 @@ I don't really know how to classify `DROM_COM`, because it is both a need and an
 
 16. `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM` ;
 
-17. `Part de la population municipale résidant en QPV_COM` ;
+17. `QPV - Quartiers prioritaires de la politique de la ville 2024 : Part de la population municipale résidant en QPV_COM` ;
 
 18. `risque`.
 
