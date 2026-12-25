@@ -93,5 +93,19 @@ as.data.frame(as.table(correlations)) |>
   theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
 ```
 
+Etant donné les coefficients de corrélation, il va fallois sélectionner des variables : 
+
+- La part des moins de 24 ans est inversement corrélée à la part des plus de 60 ans (`{r} cor(data$P_0_24ans, data$P_60_etplus, use = "pairwise.complete.obs") |> round(2)`). Il semble alors bon de ne choisir que l'une des deux variables dans le modèle.
+
+- La part des ménages dont la famille principale est monoparentale ainsi que la part d'immigrés dans la population sont fortement corrélées avec la part des logements sur-occupés (respectivement `{r} cor(data["Part des ménages dont la famille principale est une famille monoparentale 2023_COM"], data["Part des logements sur-occupés hors studios d'une seule personne 2021_COM"], use = "pairwise.complete.obs") |> round(2)` et `{r} cor(data["Part des immigrés dans la population 2023_COM"], data["Part des logements sur-occupés hors studios d'une seule personne 2021_COM"], use = "pairwise.complete.obs") |> round(2)`). Il serait peut-être judicieux de ne garder que la part des logements sur-occupés qui pourrait servir de proxy pour la part des ménages dont la famille principale est monoparentale ainsi que pour la part d'immigrés dans la population.
+
+- Sans grande surprise, la part d'ouvriers dans la population des 15-64 ans est inversement corrélée à la part des diplômés du supérieur parmi les 15 ans et plus non scolarisés (`{r} cor(data[['Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM']], data["Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`). Une seule des variable devra être gardée.
+
+- La variable de chômage est fortement corrélée avec le taux de pauvreté (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de jeunes non-insérés (`{r} cor(data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de la population sans diplôme (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`) ainsi que le niveau d'abstention (`{r} cor(data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`). Etant donné les niveau de corrélation, nous y reviendrons plus tard. 
+
+- De la même façon, le taux de pauvreté est corrélé avec de nombreuses variables. A POURSUIVRE...
+
+
+
 
 
