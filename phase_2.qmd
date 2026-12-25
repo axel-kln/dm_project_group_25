@@ -84,7 +84,6 @@ The datagouv file was republished by Geoptis ; it is actually the 2021 Filosofi 
 library(here)
 library(vroom)
 library(readxl)
-library(readr)
 library(ggplot2)
 library(dplyr)
 library(tidyr)
@@ -582,6 +581,31 @@ None
 `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM` : it corresponds to the share of the population whose standard of living is below the poverty line (€ 1,288 per month for a single person in 2023), set by convention at 60% of the median standard of living for the entire population (INSEE definition). There is also a risk of collinearity with the variables : `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM`, `Taux de chômage des 55-64 ans (RP) 2023 Ensemble_COM`, `Taux de chômage des 15-24 ans (RP) 2023 Ensemble_COM`, etc.
 
 It is clear that for the final model, it will be necessary to assess the level of correlation between the variables in order to select them and avoid an overloaded model and collinearity.
+
+# Correction of a variable 
+
+```{r}
+data |> 
+  slice_max(`Part des ménages dont la famille principale est une famille monoparentale 2023_COM`, n = 5) |> 
+  select(CODGEO, LIBGEO, familles_mono = `Part des ménages dont la famille principale est une famille monoparentale 2023_COM`)
+```
+
+A percentage above 100 is impossible. There seems to be some kind of error in the dataset for this variable. 
+
+```{r}
+data |> 
+  mutate(mono_et_autres = 100 - 
+           `Part des ménages d'une seule personne 2023_COM` - 
+           `Part des ménages dont la famille principale est formée d'un couple sans enfant 2023_COM` - 
+           `Part des ménages dont la famille principale est formée d'un couple avec enfant(s) 2023_COM`) |> 
+  slice_max(mono_et_autres, n = 5) |> 
+  select(CODGEO, LIBGEO, mono_et_autres)
+```
+
+This seems to be a good way to correct the dataset. I will verify this correction with the following link : [Insee - Couples-Familles-Ménages en 2023](https://www.insee.fr/fr/statistiques/9006073?sommaire=9006187).
+
+One warning : the `mono_et_autres` rate takes into account households whose main family is a single parent, but also households classified as "autres sans famille" by INSEE (e.g. colocation). Verification is done by clicking on the previous link, downloading the file in XLSX format and adding up for each line the variable "Ménages Autres sans famille (compl)" and "Mén fam princ Famille mono (compl)" then dividing everything by "Ménages (compl)". We find the same rates as `mono_et_autres`. Thus, I will assume that other forms of households are sufficiently small in proportion and that `mono_et_autres` is a good approximation of the share of households whose main family is single-parent. Unfortunately, I would have preferred to identify this error earlier in order to merge this database with the others, but it does not seem to me a good idea to re-modify everything given the progress of the project, as this could lead to more confusion. That is still a limit. However, since this variable is a control variable, I think this approximation is tolerable.
+
 
 # Appendix 1 - information about the variables
 

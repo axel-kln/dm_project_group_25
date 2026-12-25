@@ -130,6 +130,13 @@ data <- data |>
                                `Population au dernier recensement 2023_EPCI`) * 10000) |> 
   relocate(structures_sante, .after = `Nombre de France services 2026_EPCI`)
 
+data <- data |> 
+  mutate(mono_et_autres = 100 - 
+           `Part des ménages d'une seule personne 2023_COM` - 
+           `Part des ménages dont la famille principale est formée d'un couple sans enfant 2023_COM` - 
+           `Part des ménages dont la famille principale est formée d'un couple avec enfant(s) 2023_COM`) |> 
+  relocate(mono_et_autres, .after = `Part des ménages dont la famille principale est une famille monoparentale 2023_COM`)
+
 write_csv(data, here("data", "derived", "communes_c2s.csv"))
 # enregistrement dans le DOSSIER 'data' du fichier 'communes_c2s' qui correpond au FICHIER 'data' dans ma 'phase_2'
 
