@@ -122,6 +122,11 @@ qu'annuler la justification du texte. Pour cette annexe, l'IA a également été
 utilisée sur le paramètre `tbl-colwidths` qui a permis d'adapter la largeur des 
 colonnes du tableau.
 
+Face au problème de la variable des ménages dont la famille principale est 
+monoparentale, c'est l'IA qui m'a conseillé d'utiliser les autres variables pour 
+obtenir une approximation (cependant, la vérification sur le site de l'INSEE 
+vient bien de moi).
+
 ### How the results were checked
 
 Re-lecture du document HTML.
@@ -130,8 +135,13 @@ Pour l'annexe 1, la vérification s'est faite en observant le rendering `typst`.
 
 ### Representative prompts
 
-Exemple : "Corrige mes fautes d'orthographes dans phase_2 SANS RIEN MODIFIER DE 
+Exemples : 
+
+- "Corrige mes fautes d'orthographes dans phase_2 SANS RIEN MODIFIER DE 
 CE QUE J'AI ECRIS"
+
+- "Le render typst donne un truc moche, regarde la capture d'écran" (capture 
+d'écran de mon ordinateur importée dans le chat)
 
 --------------------------------------------------------------------------------
 
@@ -153,9 +163,13 @@ retirer que les observations avec des `NA` deux à deux. L'IA m'a ainsi fournie 
 Par la suite, j'ai utilisé l'IA pour le script de la matrice des coefficients de 
 corrélations (l'IA a réalisé la totalité de ce script). 
 
+Dans la partie "ESSAI 2", c'est l'IA qui m'a fourni la partie `nb_na` car 
+`count()` ne fonctionnait pas. 
+
 ### How the results were checked
 
-
+Pour la partie `nb_na`, j'ai compté pour `pauvrete` et pour `precarite_energie`, 
+le nombre de `NA` dans la base de données (visuellement).
 
 ### Representative prompts
 
@@ -167,4 +181,6 @@ coefficient de corrélation calculé comme sur SAS ou Stata ?"
 - "Je fais comment pour que le tableau des coefs de corrélations apparaisse 
 aussi dans le redering ?"
 
+-------------------------------------------------------------------------------
 
+A COMPLETER

@@ -15,3 +15,6 @@ Liste des packages utilisés :
 - `tidyr`
 - `ggplot2`
 - `jsonlite`
+- `car`
+- `lmtest`
+- `sandwich`

@@ -18,6 +18,9 @@ library(here)
 library(vroom)
 library(dplyr)
 library(ggplot2)
+library(car)
+library(lmtest)
+library(sandwich)
 ```
 
 # Chargement des données
@@ -27,7 +30,7 @@ library(ggplot2)
 data <- vroom(here("data", "derived", "communes_c2s.csv"))
 ```
 
-# Analyse des données
+# ESSAI 1
 
 ## Graphiques 
 
@@ -47,7 +50,7 @@ On observe bien une relation croissante du taux de pauvreté mais pourquoi de te
 
 ```{r}
 #| warning: false
-correlations <- data |> 
+correlations_E1 <- data |> 
   select(P_C2SNP, P_0_24ans, P_60_etplus, 
          menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
          menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
@@ -82,7 +85,7 @@ correlations <- data |>
 #| warning: false
 #| fig-height: 8
 #| fig-width: 8
-as.data.frame(as.table(correlations)) |> 
+as.data.frame(as.table(correlations_E1)) |> 
   ggplot(aes(x = Var1, y = Var2, fill = Freq)) +
   geom_tile() +
   geom_text(aes(label = Freq), size = 2) +
@@ -93,6 +96,8 @@ as.data.frame(as.table(correlations)) |>
   theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
 ```
 
+**Règle de décision (arbitraire) : la corrélation est problématique si $|cor| \geq 0.7$**
+
 Etant donné les coefficients de corrélation, il va fallois sélectionner des variables : 
 
 - La part des moins de 24 ans est inversement corrélée à la part des plus de 60 ans (`{r} cor(data$P_0_24ans, data$P_60_etplus, use = "pairwise.complete.obs") |> round(2)`). Il semble alors bon de ne choisir que l'une des deux variables dans le modèle.
@@ -101,9 +106,496 @@ Etant donné les coefficients de corrélation, il va fallois sélectionner des v
 
 - Sans grande surprise, la part d'ouvriers dans la population des 15-64 ans est inversement corrélée à la part des diplômés du supérieur parmi les 15 ans et plus non scolarisés (`{r} cor(data[['Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM']], data["Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`). Une seule des variable devra être gardée.
 
-- La variable de chômage est fortement corrélée avec le taux de pauvreté (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de jeunes non-insérés (`{r} cor(data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de la population sans diplôme (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`) ainsi que le niveau d'abstention (`{r} cor(data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`). Etant donné les niveau de corrélation, nous y reviendrons plus tard. 
+- La variable de chômage est fortement corrélée avec le taux de pauvreté (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de jeunes non-insérés (`{r} cor(data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de la population sans diplôme (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`) ainsi que le niveau d'abstention (`{r} cor(data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`). Etant donné les niveaux de corrélation, nous y reviendrons plus tard. 
 
-- De la même façon, le taux de pauvreté est corrélé avec de nombreuses variables. A POURSUIVRE...
+- De la même façon, le taux de pauvreté est corrélé avec de nombreuses variables. Sa corrélation avec le taux de chômage a déjà été évoquée. Cependant, le taux de pauvreté est également corrélé avec la part de bénéficiaires d'une aide au logement (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Part de bénéficiaires d'une aide au logement 2024_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de jeunes non-insérés (`{r} cor(data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de la population sans diplôme (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de la population résidant en QPV (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["QPV - Quartiers prioritaires de la politique de la ville 2024 : Part de la population municipale résidant en QPV_COM"], use = "pairwise.complete.obs") |> round(2)`) ainsi que le niveau d'abstention (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], use = "pairwise.complete.obs") |> round(2)`). Il faudra également revenir plus tard sur cette variable.
+
+- La part de la population bénéficiant d'une aide au logement est corrélée avec la pauvreté (évoquée précédemment) mais aussi avec la part des plus de 65 ans qui sont locataires de leur résidence principale (`{r} cor(data["Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM"], data["Part de bénéficiaires d'une aide au logement 2024_COM"], use = "pairwise.complete.obs") |> round(2)`) et avec la part des ménages en précarité énergétique (`{r} cor(data["Part des ménages en précarité énergétique logement par niveau de vie 2022_COM"], data["Part de bénéficiaires d'une aide au logement 2024_COM"], use = "pairwise.complete.obs") |> round(2)`). 
+
+- La part de jeunes non-insérés est corrélée le taux de chômage et de pauvreté (déjà évoquées) mais aussi avec la part de la population sans diplômes (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], use = "pairwise.complete.obs") |> round(2)`).
+
+- De son côté, la part de la population sans diplôme est corrélée avec le taux de chômage et de pauvreté ainsi qu'avec la part de jeunes non-insérés (déjà évoquées). De plus, la part de la population sans diplôme est également inversement corrélée à la part de la population détenant un diplôme supérieur (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`). Il existe également une corrélation avec le niveau d'abstention (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], use = "pairwise.complete.obs") |> round(2)`).
+
+- Enfin, l'abstention est fortement corrélée avec la variable indicatrice des DROM (`{r} cor(data$DROM_COM, data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], use = "pairwise.complete.obs") |> round(2)`).
+
+
+## Tri des variables 
+
+### Proposition 1
+
+Variables supprimées : 
+
+- `P_60_etplus` ;
+
+- `Part des ménages dont la famille principale est une famille monoparentale 2023_COM` ;
+
+- `Part des immigrés dans la population 2023_COM` ;
+
+- `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM` ;
+
+- `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM` ; 
+
+- `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM` ; 
+
+- `Présidentielles - Taux d'abstention 2022 1er tour_COM`.
+
+
+```{r}
+#| warning: false
+correlations_E1_prop_1 <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         ouvriers = `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         aide_logement = `Part de bénéficiaires d'une aide au logement 2024_COM`, 
+         sans_diplome = `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         suroccupation = `Part des logements sur-occupés hors studios d'une seule personne 2021_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         precarite_energie = `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM`, 
+         QPV = `QPV - Quartiers prioritaires de la politique de la ville 2024 : Part de la population municipale résidant en QPV_COM`, 
+         risque,
+         reussite_brevet = `Taux de réussite au DNB 2024-2025 Public_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM) |> 
+  cor(use = "pairwise.complete.obs") |> 
+  round(2)
+```
+
+```{r}
+#| warning: false
+#| fig-height: 8
+#| fig-width: 8
+as.data.frame(as.table(correlations_E1_prop_1)) |> 
+  ggplot(aes(x = Var1, y = Var2, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), size = 2) +
+  scale_fill_gradient2(low = "blue", mid = "white", high = "red") +
+  scale_y_discrete(limits = rev) +
+  scale_x_discrete(position = "top") +
+  labs(title = "Matrice des coefficients de corrélation", x = NULL, y = NULL, fill = "Corrélation") +
+  theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
+```
+
+### Proposition 2 
+
+Variables supprimées : 
+
+- `P_60_etplus` ;
+
+- `Part des ménages dont la famille principale est une famille monoparentale 2023_COM` ;
+
+- `Part des immigrés dans la population 2023_COM` ;
+
+- `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM` ;
+
+- `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM` ; 
+
+- `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM` ; 
+
+- `QPV - Quartiers prioritaires de la politique de la ville 2024 : Part de la population municipale résidant en QPV_COM` ;
+
+- `Part de bénéficiaires d'une aide au logement 2024_COM` ;
+
+- `Présidentielles - Taux d'abstention 2022 1er tour_COM`.
+
+
+```{r}
+#| warning: false
+correlations_E1_prop_2 <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         ouvriers = `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         sans_diplome = `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         suroccupation = `Part des logements sur-occupés hors studios d'une seule personne 2021_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         precarite_energie = `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM`, 
+         risque,
+         reussite_brevet = `Taux de réussite au DNB 2024-2025 Public_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM) |> 
+  cor(use = "pairwise.complete.obs") |> 
+  round(2)
+```
+
+```{r}
+#| warning: false
+#| fig-height: 8
+#| fig-width: 8
+as.data.frame(as.table(correlations_E1_prop_2)) |> 
+  ggplot(aes(x = Var1, y = Var2, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), size = 2) +
+  scale_fill_gradient2(low = "blue", mid = "white", high = "red") +
+  scale_y_discrete(limits = rev) +
+  scale_x_discrete(position = "top") +
+  labs(title = "Matrice des coefficients de corrélation", x = NULL, y = NULL, fill = "Corrélation") +
+  theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
+```
+
+
+### Proposition 3
+
+Variables supprimées : 
+
+- `P_60_etplus` ;
+
+- `Part des ménages dont la famille principale est une famille monoparentale 2023_COM` ;
+
+- `Part des immigrés dans la population 2023_COM` ;
+
+- `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM` ;
+
+- `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM` ; 
+
+- `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM` ; 
+
+- `QPV - Quartiers prioritaires de la politique de la ville 2024 : Part de la population municipale résidant en QPV_COM` ;
+
+- `Part de bénéficiaires d'une aide au logement 2024_COM` ;
+
+- `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM` (car je veux que l'indicatrice DROM soit présente dans le modèle) ;
+
+- `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM` ;
+
+- `Présidentielles - Taux d'abstention 2022 1er tour_COM`.
+
+
+```{r}
+#| warning: false
+correlations_E1_prop_3 <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         ouvriers = `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         suroccupation = `Part des logements sur-occupés hors studios d'une seule personne 2021_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque,
+         reussite_brevet = `Taux de réussite au DNB 2024-2025 Public_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM) |> 
+  cor(use = "pairwise.complete.obs") |> 
+  round(2)
+```
+
+```{r}
+#| warning: false
+#| fig-height: 8
+#| fig-width: 8
+as.data.frame(as.table(correlations_E1_prop_3)) |> 
+  ggplot(aes(x = Var1, y = Var2, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), size = 2) +
+  scale_fill_gradient2(low = "blue", mid = "white", high = "red") +
+  scale_y_discrete(limits = rev) +
+  scale_x_discrete(position = "top") +
+  labs(title = "Matrice des coefficients de corrélation", x = NULL, y = NULL, fill = "Corrélation") +
+  theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
+```
+
+
+# ESSAI 2
+
+## Tri des variables
+
+```{r}
+variables_E2 <- data |> 
+  select(P_C2SNP, P_0_24ans, P_60_etplus, 
+         mortalite = `Taux de mortalité 2017-2023_COM`,
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         ouvriers = `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         chomage = `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         aide_logement = `Part de bénéficiaires d'une aide au logement 2024_COM`, 
+         NEET = `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM`, 
+         sans_diplome = `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         suroccupation = `Part des logements sur-occupés hors studios d'une seule personne 2021_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         precarite_energie = `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM`, 
+         QPV = `QPV - Quartiers prioritaires de la politique de la ville 2024 : Part de la population municipale résidant en QPV_COM`, 
+         risque,
+         reussite_brevet = `Taux de réussite au DNB 2024-2025 Public_COM`, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         abstention = `Présidentielles - Taux d'abstention 2022 1er tour_COM`, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM) 
+
+nb_na <- colSums(is.na(variables_E2))
+
+nb_na[nb_na > 0]
+```
+
+On supprime d'office `precarite_energie`, `QPV` et `reussite_brevet`.
+
+
+```{r}
+communes_sans_pauvrete <- data |> 
+  filter(is.na(`Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`)) |> 
+  select(CODGEO, LIBGEO, DROM_COM, C, P_C2SNP) |> 
+  arrange(DROM_COM, LIBGEO)
+```
+
+Problème : on perd presque tous les DROM si l'on prend le taux de pauvreté ! Il faut envisager un second modèle avec le taux de chômage à la place du taux de pauvreté.
+
+
+```{r}
+#| warning: false
+correlations_E2 <- data |> 
+  select(P_C2SNP, P_0_24ans, P_60_etplus, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         ouvriers = `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         chomage = `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         aide_logement = `Part de bénéficiaires d'une aide au logement 2024_COM`, 
+         NEET = `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM`, 
+         sans_diplome = `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         suroccupation = `Part des logements sur-occupés hors studios d'une seule personne 2021_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         abstention = `Présidentielles - Taux d'abstention 2022 1er tour_COM`, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM) |> 
+  na.omit() |> 
+  cor() |> 
+  round(2)
+```
+
+
+```{r}
+#| warning: false
+#| fig-height: 8
+#| fig-width: 8
+as.data.frame(as.table(correlations_E2)) |> 
+  ggplot(aes(x = Var1, y = Var2, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), size = 2) +
+  scale_fill_gradient2(low = "blue", mid = "white", high = "red") +
+  scale_y_discrete(limits = rev) +
+  scale_x_discrete(position = "top") +
+  labs(title = "Matrice des coefficients de corrélation", x = NULL, y = NULL, fill = "Corrélation") +
+  theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
+```
+
+### Proposition 1
+
+Variables supprimées :
+
+- `P_60_etplus` ; 
+
+- `Part des logements sur-occupés hors studios d'une seule personne 2021_COM` ;
+
+- `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM` ; 
+
+- `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM` ; 
+
+- `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM` ;
+
+- `Part de bénéficiaires d'une aide au logement 2024_COM` ; 
+
+- `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM` ; 
+
+- `Présidentielles - Taux d'abstention 2022 1er tour_COM`.
+
+
+```{r}
+#| warning: false
+correlations_E2_prop_1 <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM) |> 
+  na.omit() |> 
+  cor() |> 
+  round(2)
+```
+
+
+```{r}
+#| warning: false
+#| fig-height: 8
+#| fig-width: 8
+as.data.frame(as.table(correlations_E2_prop_1)) |> 
+  ggplot(aes(x = Var1, y = Var2, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), size = 2) +
+  scale_fill_gradient2(low = "blue", mid = "white", high = "red") +
+  scale_y_discrete(limits = rev) +
+  scale_x_discrete(position = "top") +
+  labs(title = "Matrice des coefficients de corrélation", x = NULL, y = NULL, fill = "Corrélation") +
+  theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
+```
+
+
+### Vérification du nombre d'observations
+
+```{r}
+data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM) |> 
+  count(name = "Nombre total communes dans la base")
+
+data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM) |> 
+  na.omit() |> 
+  count(name = "Nombre total communes prises en compte dans le modèle")
+```
+
+```{r}
+rm(communes_sans_pauvrete, correlations_E1, correlations_E1_prop_1, correlations_E1_prop_2, correlations_E1_prop_3, correlations_E2, correlations_E2_prop_1, variables_E2, nb_na)
+```
+
+
+# Les modèles 
+
+## Modèle 1 (complet)
+
+```{r}
+data_model1 <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM)
+```
+
+```{r}
+model_1 <- lm(P_C2SNP ~ ., data = data_model1)
+summary(model_1)
+```
+
+```{r}
+confint(model_1)
+```
+
+
+```{r}
+vif(model_1)
+```
+```{r}
+plot(model_1, which = 1)
+```
+
+## Modèle 2 (prendre en compte les EPCI)
+
+```{r}
+data_model2 <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM, 
+         CODEPCI)
+```
+
+```{r}
+model_2 <- lm(P_C2SNP ~ . -CODEPCI, data = data_model2)
+coeftest(model_2, vcov = vcovCL, cluster = ~ CODEPCI)
+```
+
+```{r}
+coefci(model_2, vcov = vcovCL, cluster = ~ CODEPCI)
+```
 
 
 
