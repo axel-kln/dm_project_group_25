@@ -591,13 +591,138 @@ data_model2 <- data |>
 ```{r}
 model_2 <- lm(P_C2SNP ~ . -CODEPCI, data = data_model2)
 coeftest(model_2, vcov = vcovCL, cluster = ~ CODEPCI)
+# vcovCL = recalcule les écart-types estimés en regroupant les communes par EPCI (grâce à cluster)
+# coeftest = même sortie que summary mais avec les écart-types corrigés
 ```
+
+`mortalite` et `emploi_precaire` ne sont plus significatifs à 5%.
 
 ```{r}
 coefci(model_2, vcov = vcovCL, cluster = ~ CODEPCI)
 ```
 
+OK --> dans le rapport, détailler les infos !!!!
+
+Ensuite : modèle avec le chômage, modèle en contrôlant l'effet de rural avec la part d'agiculteurs. 
+
+# Contrôles
+
+## Modèle 3 (remplace pauvreté par chômage = contrôle)
+
+```{r}
+data_model3 <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         chomage = `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM, 
+         CODEPCI)
+```
+
+```{r}
+model_3 <- lm(P_C2SNP ~ . -CODEPCI, data = data_model3)
+coeftest(model_3, vcov = vcovCL, cluster = ~ CODEPCI)
+```
+
+```{r}
+coefci(model_3, vcov = vcovCL, cluster = ~ CODEPCI)
+```
+
+## Modèle 4 (modèle 2 avec les agriculteurs --> MSA)
+
+```{r}
+data_model4 <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         agriculteur = `Part des "agriculteurs exploitants" chez les 15-64 ans 2023 Ensemble_COM`, 
+         structures_sante, 
+         DROM_COM, 
+         CODEPCI)
+```
+
+```{r}
+model_4 <- lm(P_C2SNP ~ . -CODEPCI, data = data_model4)
+coeftest(model_4, vcov = vcovCL, cluster = ~ CODEPCI)
+```
+
+```{r}
+coefci(model_4, vcov = vcovCL, cluster = ~ CODEPCI)
+```
 
 
+## Modèle 5 (que la métropole)
 
+```{r}
+data_model5 <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM, 
+         CODEPCI) |> 
+  filter(DROM_COM == 0)
+```
+
+
+```{r}
+model_5 <- lm(P_C2SNP ~ . -CODEPCI, data = data_model5)
+coeftest(model_5, vcov = vcovCL, cluster = ~ CODEPCI)
+```
+
+```{r}
+coefci(model_5, vcov = vcovCL, cluster = ~ CODEPCI)
+```
+
+# Graphique (modèle 2)
+
+```{r}
+#| message: false
+data_model2 |> 
+  filter(!is.na(pauvrete)) |> 
+  mutate(rural_EPCI_graph = if_else(rural_EPCI == 1, "Rural", "Non-rural")) |> 
+  ggplot(aes(x = pauvrete, y = P_C2SNP, colour = rural_EPCI_graph)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "lm") +
+  labs(title = "Couverture par la C2S-NP en fonction \ndu taux de pauvreté et du type d'EPCI en 2023", 
+       x = "Taux de pauvreté (2023)", 
+       y = "Part de la population couverte par la C2S-NP (2023)", 
+       colour = "EPCI")
+```
 

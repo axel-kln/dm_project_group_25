@@ -166,6 +166,11 @@ corrélations (l'IA a réalisé la totalité de ce script).
 Dans la partie "ESSAI 2", c'est l'IA qui m'a fourni la partie `nb_na` car 
 `count()` ne fonctionnait pas. 
 
+C'est l'IA qui m'a signalé que mes observations ne sont pas indépendantes du 
+fait de variables d'EPCI (plusieurs communes dans un même EPCI) donc elle/il m'a 
+fourni les fonctions `coeftest` et `coefci` pour pouvoir calculé les écart-types 
+estimés corrigés.
+
 ### How the results were checked
 
 Pour la partie `nb_na`, j'ai compté pour `pauvrete` et pour `precarite_energie`, 
@@ -183,4 +188,20 @@ aussi dans le redering ?"
 
 -------------------------------------------------------------------------------
 
-A COMPLETER
+## Rapport
+
+### Tools
+
+
+
+### What AI was used for
+
+
+
+### How the results were checked
+
+
+
+### Representative prompts
+
+
