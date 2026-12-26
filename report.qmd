@@ -1,0 +1,90 @@
+---
+title: "Le recours à la Complémentaire Santé Solidaire (non-participative)"
+subtitle: "DM Project Group 25 – [GitHub repository link](https://github.com/axel-kln/dm_project_group_25)"
+author: "Axel Klenne"
+format: typst
+filters:
+  - at: pre-quarto
+    path: _extensions/andrewheiss/wordcount/wordcount.lua
+number-sections: true
+execute:
+  echo: false
+df-print: kable
+lang: fr
+---
+
+```{r}
+#| message: false
+library(here)
+library(vroom)
+library(dplyr)
+library(ggplot2)
+library(lmtest)
+library(sandwich)
+```
+
+```{r}
+data <- vroom(here("data", "derived", "communes_c2s.csv"), show_col_types = FALSE)
+```
+
+# Research question
+\
+
+Nous savons par la Drees (service statistique du Ministère de la Santé, estimation datant de 2021) qu’à l’échelle nationale, le non-recours à la Complémentaire Santé Solidaire (C2S) est d’environ 44% (31% pour la C2S gratuite et 66% pour la C2S participative). Mais la Drees n'a réalisé qu'une enquête qualitative sur les raisons pour lesquelles ce phénomène d'ampleur existe : [lien vers le site de la Drees](https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/les-dossiers-de-la-drees/le-recours-et-le-non-recours-la).
+
+Je vais créer un modèle économétrique dont la variable dépendante sera la part des assurés du régime général de l'Assurance Maladie qui bénéficient de la C2S non-participative (C2S-NP). Les variables de besoins (dont le taux de pauvreté, la situation familiale, la nature de l'emploi, le niveau de risque de santé, etc) serviront de contrôle pour pouvoir analyser l'effet ceteris paribus des variables d'accès à la C2S-NP (ex : accès aux soins, niveau de diplôme, niveau d'isolement, caractéristiques géographiques, etc). Ainsi, sauf mention contraire, les analyses se feront toujours toutes choses égales par ailleurs pour la suite. 
+
+L'unité d'analyse est ici les communes mais plus précisément, les communes contenant au moins un Iris (Îlots regroupés pour l'Information Statistique). Cela représente toutes les communes de plus de 10 000 habitants ainsi que la majorité des communes ayant entre 5 000 et 10 000 habitants. Ces communes sont au nombre de `{r} nrow(data)` dans notre étude. Ainsi, les villages ne sont pas présents dans la base de données finale. 
+
+Comme le document "phase_1.docx" peut en attester, mon objectif initial était d'évaluer le taux de non-recours à la C2S-NP. Une fois la base de données finale construite, je me suis vite rendu à l'évidence : il était impossible (du moins à mon niveau) de réaliser une telle analyse. En effet, je ne dispose pas du nombre d'éligibles par commune. Je pensais pouvoir l'estimer grâce à des variables de revenu mais même le premier décile de revenu disponible n'est qu'une approximation assez large. J'ai donc fait évoluer ma question de recherche. Ainsi, la question à laquelle je vais essayer de répondre dans ce rapport est la suivante. Comment expliquer les différences de couverture par la C2S-NP entre des communes présentant des besoins similaires ?
+
+Hypothèses : 
+
+- Les variables de besoins (notamment concernant la pauvreté, la précarité du logement, l'isolement familial, etc) auront un coefficient positif. En effet, il semble probable que plus la précarité au sens large est important sur un territoire, plus le taux de couverture par la C2S-NP est important. 
+
+- Les variables d'accès auront des signes différents selon moi : l'accès aux soins aura un coefficient positif (plus l'accès aux soins est important, plus la couverture par la C2S-NP l'est également), le niveau de diplôme aura aussi un coefficient positif, le fait d'être socialement isolé et d'être dans un territoire rural seront enfin négativement liés au niveau de couverture.  
+
+\
+
+# Data
+\
+
+Comme le veut la consigne : la description détaillée des sources se trouve dans "phase_2.qmd". 
+
+Cependant, voici la liste des différentes sources : 
+
+\
+
+- INSEE  
+
+  - La table d'appartenance géographique des communes 2026 (`table_communes` dans "phase_2.qmd") : [Insee, table d'appartenance géographique, 2026](https://www.insee.fr/fr/information/7672015) ;
+
+  - Les bénéficiaires du régime général d'Assurance Maladie 2023 (`taux_c2s` dans "phase_2.qmd") : [Insee, Bénéficiaires du régime général d'assurance maladie, 2023](https://www.insee.fr/fr/statistiques/7733904).
+
+\  
+
+- Observatoire des Territoires
+
+  - les fichiers `data_1` à `data_9`, `data_EPCI`, `type_COM` et `type_EPCI` dans "phase_2.qmd" : [Observatoire des Territoires, liste des communes de 2026](https://www.observatoire-des-territoires.gouv.fr/outils/cartographie-interactive/#view=map80&c=indicator) ;
+  
+  - les variables issues de ces fichiers couvrent les années 2017 à 2026 mais les communes sont celles de 2026.
+
+\
+
+- datagouv (Geoptis)
+
+  - les revenus des français à la commune 2021 : [datagouv (Géoptis), 2021](https://www.data.gouv.fr/datasets/revenu-des-francais-a-la-commune/reuses_and_dataservices).
+
+\
+
+# Data analysis
+
+
+
+# Conclusion
+
+::: {#appendix-count}
+# Annexe {.unnumbered}
+
+## Usage de l'IA {.unnumbered}
+:::
