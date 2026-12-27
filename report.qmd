@@ -42,7 +42,7 @@ Comme le document "phase_1.docx" peut en attester, mon objectif initial était d
 
 Hypothèses : 
 
-- Les variables de besoins (notamment concernant la pauvreté, la précarité du logement, l'isolement familial, etc) auront un coefficient positif. En effet, il semble probable que plus la précarité au sens large est important sur un territoire, plus le taux de couverture par la C2S-NP est important. 
+- Les variables de besoins (notamment concernant la pauvreté, la précarité du logement, l'isolement familial, etc) auront un coefficient positif. En effet, il semble probable que plus la précarité au sens large est importante sur un territoire, plus le taux de couverture par la C2S-NP est important. 
 
 - Les variables d'accès auront des signes différents selon moi : l'accès aux soins aura un coefficient positif (plus l'accès aux soins est important, plus la couverture par la C2S-NP l'est également), le niveau de diplôme aura aussi un coefficient positif, le fait d'être socialement isolé et d'être dans un territoire rural seront enfin négativement liés au niveau de couverture.  
 
@@ -75,7 +75,7 @@ Cependant, voici la liste des différentes sources :
 
 - datagouv (Geoptis)
 
-  - les revenus des français à la commune 2021 : [*datagouv (Géoptis), 2021*](https://www.data.gouv.fr/datasets/revenu-des-francais-a-la-commune/reuses_and_dataservices).
+  - les revenus des Français à la commune 2021 : [*datagouv (Géoptis), 2021*](https://www.data.gouv.fr/datasets/revenu-des-francais-a-la-commune/reuses_and_dataservices).
 
 \
 \
@@ -167,7 +167,7 @@ Il y a deux raisons distinctes à la perte de ces communes.
 
 Tout d'abord, la plus simple concerne L'Île-d'Yeu. En effet, cette municipalité insulaire n'est rattachée à aucun EPCI. Elle est donc perdue lors de l'`inner_join()` avec `data_EPCI` car elle ne dispose bien entendu pas d'un code d'EPCI (`CODEPCI`). (*source : [Page d'information sur L'Île-d'Yeu, Cour des comptes, 18/09/2024](https://www.ccomptes.fr/fr/publications/commune-de-lile-dyeu-vendee-1)*)
 
-Concernant les autres communes, elles sont perdues du fait d'un changement de code géographique (`CODGEO`) en 2024 ou 2025. En effet, concernant la commune de Pierre-Bénite, son code géographique a changé au 1er janvier 2024 passant de 69152 à 69149 suite à sa fusion avec Oullins. Concernant Pierrefitte-sur-Seine, son code géographique est devenu 93066 (anciennement 93059) au 1er janvier 2025 suite à sa fusion avec la commune de Saint-Denis. Enfin, pour Orée d'Anjou, la situation est plus délicate. C'est une commune nouvelle (créée en 2015) dont le chef-lieu a changé au 1er janvier 2025 ainsi, son code géographique était 49069 mais il est devenu 49126. 
+Concernant les autres communes, elles sont perdues du fait d'un changement de code géographique (`CODGEO`) en 2024 ou 2025. En effet, concernant la commune de Pierre-Bénite, son code géographique a changé au 1er janvier 2024 passant de 69152 à 69149 suite à sa fusion avec Oullins. Concernant Pierrefitte-sur-Seine, son code géographique est devenu 93066 (anciennement 93059) au 1er janvier 2025 suite à sa fusion avec la commune de Saint-Denis. Enfin, pour Orée d'Anjou, la situation est plus délicate. C'est une commune nouvelle (créée en 2015) dont le chef-lieu a changé au 1er janvier 2025 ; ainsi, son code géographique était 49069 mais il est devenu 49126. 
 
 \
 
@@ -176,7 +176,7 @@ Ainsi ma base de travail dispose des caractéristiques suivantes :
 data |> 
   summarise("Nombre de municipalités" = nrow(data), "Nombre d'EPCI" = n_distinct(CODEPCI), "Nombre de variables" = ncol(data))
 ```
-Bien que le découpage géographique soit celui de 2026, les données ont été récoltées entre 2017 et 2026 même si la majeure partie des indicateurs concernent 2023. 
+Bien que le découpage géographique soit celui de 2026, les données ont été récoltées entre 2017 et 2026 même si la majeure partie des indicateurs concerne 2023. 
 
 \
 
@@ -187,15 +187,53 @@ Suite au feedback, la question de recherche est loin d'être la seule partie du 
 
 ### Données et jointures
 
-- La table des communes de l'Insee dont je me servais était celle de 2023, j'utilise maintenant cette de 2026 afin d'avoir le même découpage géographique que l'Observatoire des Territoires (exemple : la ville de Thionville avait été perdue car son EPCI a changé au 1er janvier 2026) ; 
+- La table des communes de l'Insee dont je me servais était celle de 2023, j'utilise maintenant celle de 2026 afin d'avoir le même découpage géographique que l'Observatoire des Territoires (exemple : la ville de Thionville avait été perdue car son EPCI a changé au 1er janvier 2026) ; 
 
-- Là où les jointures étaient réalisées sur le code géographique et le libellé, elles ne sont à présent plus faites que sur le code géographique car, les bases n'ayant pas toutes été produites sur la même période, il peut y avoir des changements de nom au niveau des communes mais aussi des erreurs d'orthographes, etc ; 
+- Là où les jointures étaient réalisées sur le code géographique et le libellé, elles ne sont à présent plus faites que sur le code géographique car, les bases n'ayant pas toutes été produites sur la même période, il peut y avoir des changements de nom au niveau des communes mais aussi des erreurs d'orthographe, etc ; 
 
 - Une véritable preuve du nombre de communes perdues ainsi que de leur nature et des raisons de leur perte a été fournie notamment via le fichier `.\data\derived\communes_perdues.csv` ; 
 
-- Les fichiers Excel ont été convertis une fois pour toute en fichiers CSV. 
+- Les fichiers Excel ont été convertis une fois pour toutes en fichiers CSV. 
 
-Le résultat de ces modifications (surtout des deux premières) est le passage d'une base de travail regroupant 1868 communes à une base en réunissant `{r} nrow(data)` à présent. De plus, tous les fichiers inutilisés ont été supprimés du projet. Une autre modification vient de la suppression de la colonne du "rapport interdécile D9/D1" dans la base des revenus car elle contenait des valeurs invalides. Enfin, les "_x000d_" ont été nettoyé de la base.
+Le résultat de ces modifications (surtout des deux premières) est le passage d'une base de travail regroupant 1868 communes à une base en réunissant `{r} nrow(data)` à présent. De plus, tous les fichiers inutilisés ont été supprimés du projet. Une autre modification vient de la suppression de la colonne du "rapport interdécile D9/D1" dans la base des revenus car elle contenait des valeurs invalides. Enfin, les `_x000d_` ont été nettoyés de la base.
+
+### Nouvelles variables
+
+Lors du rendu de la Phase 2, certaines variables avaient déjà été conçues notamment la proportion des assurés du régime général bénéficiant de la C2S non-participative ou participative (respectivement `P_C2SNP` et `P_C2SP`). Les indicatrices `rural_EPCI` et `DROM_COM` avaient également déjà été intégrées.
+
+Cependant, de nouvelles variables (principalement des indicatrices) ont été créées : 
+
+- La distribution de la population selon l'âge avec `P_0_24ans`, `P_25_59ans` et `P_60_etplus` ; 
+
+- L'existence d'au moins un risque pour chaque commune `risque` ; 
+
+- Le niveau d'accès aux soins via trois indicatrices `acces_faible`, `acces_moyen` et `acces_eleve` ; 
+
+- Le nombre de structures de santé pour 10 000 habitants (au sein de l'EPCI) `structures_sante` ; 
+
+- La part des ménages dont la famille principale est une famille monoparentale `mono_et_autres` (car la variable que l'Observatoire avait fournie semblait erronée, pour plus de détails, voir le document phase_2.pdf).
+
+### Organisation du projet
+
+Le dossier `.\data` a été divisé en trois sous-dossiers : 
+
+- `.\data\raw` pour les bases de données originales ; 
+
+- `.\data\derived` pour les bases de données modifiées, nettoyées ; 
+
+- `.\data\reproducibility` qui contient les fichiers au format AST permettant de reproduire l'export sur le site de l'Observatoire des Territoires. 
+
+De plus, un document `README.md` a également été ajouté dans le projet conformément aux consignes. Par ailleurs, le disclaimer sur l'usage de l'IA était précédemment intégré directement dans le document de la Phase 2. Il est maintenant dans un fichier à part entière `disclaimer_AI.md`. Enfin, un dossier `.\scripts` a été créé pour reproduire le nettoyage des données.
+
+### Autres modifications
+
+- Des détails sur la production et les limites des sources ; 
+
+- Une description de quelques variables importantes ainsi qu'un tableau sur les détails de chaque indicateur de l'Observatoire (en annexe de la Phase 2) ; 
+
+- Des corrections sur le tableau contenant le nombre de lignes et de colonnes de toutes les bases de données ; 
+
+- La régression ratée a été supprimée. 
 
 \
 
@@ -205,8 +243,20 @@ Le résultat de ces modifications (surtout des deux premières) est le passage d
 
 # Conclusion
 
-::: {#appendix-count}
-# Annexe {.unnumbered}
 
-## Usage de l'IA {.unnumbered}
+
+::: {#appendix-count}
+
+```{=typst}
+#set heading(numbering: none)
+```
+
+# Annexe
+
+## Usage de l'IA 
+
+\
+
+{{< include disclaimer_AI.md >}}
+
 :::
