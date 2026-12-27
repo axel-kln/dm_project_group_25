@@ -1,6 +1,6 @@
 ---
 title: "Le recours à la Complémentaire Santé Solidaire (non-participative)"
-subtitle: "DM Project Group 25 – [GitHub repository link](https://github.com/axel-kln/dm_project_group_25)"
+subtitle: "DM Project Group 25 – [*GitHub repository link*](https://github.com/axel-kln/dm_project_group_25)"
 author: "Axel Klenne"
 format: typst
 filters:
@@ -24,10 +24,12 @@ library(sandwich)
 ```
 
 ```{r}
-data <- vroom(here("data", "derived", "communes_c2s.csv"), show_col_types = FALSE)
+#| message: false
+data <- vroom(here("data", "derived", "communes_c2s.csv"))
+communes_perdues <- vroom(here("data", "derived", "communes_perdues.csv"))
 ```
 
-# Research question
+# Question de recherche
 \
 
 Nous savons par la Drees (service statistique du Ministère de la Santé, estimation datant de 2021) qu’à l’échelle nationale, le non-recours à la Complémentaire Santé Solidaire (C2S) est d’environ 44% (31% pour la C2S gratuite et 66% pour la C2S participative). Mais la Drees n'a réalisé qu'une enquête qualitative sur les raisons pour lesquelles ce phénomène d'ampleur existe : [lien vers le site de la Drees](https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/les-dossiers-de-la-drees/le-recours-et-le-non-recours-la).
@@ -46,7 +48,7 @@ Hypothèses :
 
 \
 
-# Data
+# Données
 \
 
 Comme le veut la consigne : la description détaillée des sources se trouve dans "phase_2.qmd". 
@@ -57,15 +59,15 @@ Cependant, voici la liste des différentes sources :
 
 - INSEE  
 
-  - La table d'appartenance géographique des communes 2026 (`table_communes` dans "phase_2.qmd") : [Insee, table d'appartenance géographique, 2026](https://www.insee.fr/fr/information/7672015) ;
+  - La table d'appartenance géographique des communes 2026 (`table_communes` dans "phase_2.qmd") : [*Insee, table d'appartenance géographique, 2026*](https://www.insee.fr/fr/information/7672015) ;
 
-  - Les bénéficiaires du régime général d'Assurance Maladie 2023 (`taux_c2s` dans "phase_2.qmd") : [Insee, Bénéficiaires du régime général d'assurance maladie, 2023](https://www.insee.fr/fr/statistiques/7733904).
+  - Les bénéficiaires du régime général d'Assurance Maladie 2023 (`taux_c2s` dans "phase_2.qmd") : [*Insee, Bénéficiaires du régime général d'assurance maladie, 2023*](https://www.insee.fr/fr/statistiques/7733904).
 
 \  
 
 - Observatoire des Territoires
 
-  - les fichiers `data_1` à `data_9`, `data_EPCI`, `type_COM` et `type_EPCI` dans "phase_2.qmd" : [Observatoire des Territoires, liste des communes de 2026](https://www.observatoire-des-territoires.gouv.fr/outils/cartographie-interactive/#view=map80&c=indicator) ;
+  - les fichiers `data-1` à `data-9`, `data_EPCI`, `type_COM` et `type_EPCI` dans "phase_2.qmd" : [*Observatoire des Territoires, liste des communes de 2026*](https://www.observatoire-des-territoires.gouv.fr/outils/cartographie-interactive/#view=map80&c=indicator) ;
   
   - les variables issues de ces fichiers couvrent les années 2017 à 2026 mais les communes sont celles de 2026.
 
@@ -73,11 +75,131 @@ Cependant, voici la liste des différentes sources :
 
 - datagouv (Geoptis)
 
-  - les revenus des français à la commune 2021 : [datagouv (Géoptis), 2021](https://www.data.gouv.fr/datasets/revenu-des-francais-a-la-commune/reuses_and_dataservices).
+  - les revenus des français à la commune 2021 : [*datagouv (Géoptis), 2021*](https://www.data.gouv.fr/datasets/revenu-des-francais-a-la-commune/reuses_and_dataservices).
+
+\
+\
+
+```{=typst}
+#set par(justify: false)
+```
+```{r}
+#| message: false
+#| warning: false
+#| tbl-colwidths: [16, 16, 18, 10, 14, 26]
+taux_c2s <- vroom(here("data", "raw", "beneficiaires_CNAM_01-01-2023_Iris_csv", "data_CNAM2023_COM.csv"))
+revenus_communes <- vroom(here("data", "raw", "revenu-des-francais-a-la-commune-1765372688826.csv")) |> 
+  select(-`[DEC] Rapport interdécile D9/D1`)
+data_1 <- vroom(here("data", "derived", "data-1.csv"))
+data_2 <- vroom(here("data", "derived", "data-2.csv"))
+data_3 <- vroom(here("data", "derived", "data-3.csv"))
+data_4 <- vroom(here("data", "derived", "data-4.csv"))
+data_5 <- vroom(here("data", "derived", "data-5.csv"))
+data_6 <- vroom(here("data", "derived", "data-6.csv"))
+data_7 <- vroom(here("data", "derived", "data-7.csv"))
+data_8 <- vroom(here("data", "derived", "data-8.csv"))
+data_9 <- vroom(here("data", "derived", "data-9.csv"))
+type_COM <- vroom(here("data", "raw", "type_com.csv"), skip = 2, col_types = cols(
+  Code = col_character(),
+  Libellé = col_character(),
+  `Typologie diversité des ruralités (Commune)` = col_double(),
+  `Grille communale de densité en 7 niveaux` = col_double()
+))
+table_communes <- vroom(here("data", "derived", "table-appartenance-geo-communes-2026.csv"), col_types = cols(.default = col_character()))
+data_EPCI <- vroom(here("data", "derived", "data_EPCI.csv"), col_types = cols(Code = col_character()))
+type_EPCI <- vroom(here("data", "raw", "type_epci.csv"), skip = 2, col_types = cols(
+  Code = col_character(),
+  Libellé = col_character(),
+  `Typologie diversité des ruralités (EPCI)` = col_double(),
+  `Grille intercommunale de densité en 3 niveaux` = col_character()
+))
+
+epci_cnam <- table_communes |> 
+  filter(CODGEO %in% taux_c2s$CODGEO) |> 
+  pull(EPCI)
+
+resume_data <- data_frame(
+  "Base de données" = c("taux_c2s", "revenus_communes", "data_1", "data_2", "data_3", "data_4", "data_5", "data_6", "data_7", "data_8", "data_9", "type_COM", "table_communes", "data_EPCI", "type_EPCI", "data (base de travail)"), 
+  "Nombre d'observations" = c(nrow(taux_c2s), nrow(revenus_communes), nrow(data_1), nrow(data_2), nrow(data_3), nrow(data_4), nrow(data_5), nrow(data_6), nrow(data_7), nrow(data_8), nrow(data_9), nrow(type_COM), nrow(table_communes), nrow(data_EPCI), nrow(type_EPCI), nrow(data)), 
+  "Communes de la CNAM retrouvées" = c(nrow(taux_c2s), sum(taux_c2s$CODGEO %in% revenus_communes$`Code géographique`), rep(sum(taux_c2s$CODGEO %in% data_1$Code), 9), sum(taux_c2s$CODGEO %in% type_COM$Code), sum(taux_c2s$CODGEO %in% table_communes$CODGEO), sum(epci_cnam %in% data_EPCI$Code), sum(epci_cnam %in% type_EPCI$Code), nrow(data)), 
+  "Pertes" = c("", nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% revenus_communes$`Code géographique`), rep(nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% data_1$Code), 9), nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% type_COM$Code), nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% table_communes$CODGEO), nrow(taux_c2s) - sum(epci_cnam %in% data_EPCI$Code), nrow(taux_c2s) - sum(epci_cnam %in% type_EPCI$Code), nrow(taux_c2s) - nrow(data)), 
+  "Modalité de fusion" = c("", "left_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", ""), 
+  "Clé de fusion" = c("", "Code géographique (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "CODGEO", "Code (renommé CODEPCI)", "Code (renommé CODEPCI)", "")
+)
+resume_data
+```
+```{=typst}
+#set par(justify: true)
+```
+
+Nous pouvons constater qu'entre la base initiale (`taux_c2s`) qui regroupe les données de la CNAM concernant la couverture par la C2S-NP pour les `{r} nrow(taux_c2s)` communes irisées, et la base finale (`data`), il y a `{r} nrow(taux_c2s) - nrow(data)` communes perdues. Cependant, seules 4 communes sont "réellement" perdues. En effet, `{r} communes_perdues |> filter(arrondissement == TRUE) |> nrow()`
+de ces observations perdues sont en réalité des arrondissements de Paris, Lyon et Marseille. Mais les villes entières (comme agrégation des arrondissements) de Paris, Lyon et Marseille sont bien présentes dans la base finale. 
+
+Preuve : 
+```{r}
+data |> 
+  filter(LIBGEO %in% c("Paris", "Lyon", "Marseille")) |> 
+  select(CODGEO, LIBGEO, CODEPCI, LIBEPCI) |> 
+  arrange(CODGEO)
+```
 
 \
 
-# Data analysis
+Les `{r} (nrow(taux_c2s) - nrow(data)) - (communes_perdues |> filter(arrondissement == TRUE) |> nrow())` autres communes "véritablement" perdues sont : 
+```{r}
+#| eval: false
+#| include: false
+communes_perdues |> 
+  filter(arrondissement == FALSE) |> 
+  select(CODGEO)
+```
+```{r}
+communes_perdues_4 <- data_frame(
+  communes_perdues |> 
+  filter(arrondissement == FALSE) |> 
+  select(CODGEO), 
+  LIBGEO = c("Orée d'Anjou", "Pierre-Bénite", "L'Île-d'Yeu", "Pierrefitte-sur-Seine")
+)
+communes_perdues_4
+```
+
+Il y a deux raisons distinctes à la perte de ces communes. 
+
+Tout d'abord, la plus simple concerne L'Île-d'Yeu. En effet, cette municipalité insulaire n'est rattachée à aucun EPCI. Elle est donc perdue lors de l'`inner_join()` avec `data_EPCI` car elle ne dispose bien entendu pas d'un code d'EPCI (`CODEPCI`). (*source : [Page d'information sur L'Île-d'Yeu, Cour des comptes, 18/09/2024](https://www.ccomptes.fr/fr/publications/commune-de-lile-dyeu-vendee-1)*)
+
+Concernant les autres communes, elles sont perdues du fait d'un changement de code géographique (`CODGEO`) en 2024 ou 2025. En effet, concernant la commune de Pierre-Bénite, son code géographique a changé au 1er janvier 2024 passant de 69152 à 69149 suite à sa fusion avec Oullins. Concernant Pierrefitte-sur-Seine, son code géographique est devenu 93066 (anciennement 93059) au 1er janvier 2025 suite à sa fusion avec la commune de Saint-Denis. Enfin, pour Orée d'Anjou, la situation est plus délicate. C'est une commune nouvelle (créée en 2015) dont le chef-lieu a changé au 1er janvier 2025 ainsi, son code géographique était 49069 mais il est devenu 49126. 
+
+\
+
+Ainsi ma base de travail dispose des caractéristiques suivantes : 
+```{r}
+data |> 
+  summarise("Nombre de municipalités" = nrow(data), "Nombre d'EPCI" = n_distinct(CODEPCI), "Nombre de variables" = ncol(data))
+```
+Bien que le découpage géographique soit celui de 2026, les données ont été récoltées entre 2017 et 2026 même si la majeure partie des indicateurs concernent 2023. 
+
+\
+
+## Modifications de la Phase 2 (après feedback)
+\ 
+
+Suite au feedback, la question de recherche est loin d'être la seule partie du projet à avoir changé. 
+
+### Données et jointures
+
+- La table des communes de l'Insee dont je me servais était celle de 2023, j'utilise maintenant cette de 2026 afin d'avoir le même découpage géographique que l'Observatoire des Territoires (exemple : la ville de Thionville avait été perdue car son EPCI a changé au 1er janvier 2026) ; 
+
+- Là où les jointures étaient réalisées sur le code géographique et le libellé, elles ne sont à présent plus faites que sur le code géographique car, les bases n'ayant pas toutes été produites sur la même période, il peut y avoir des changements de nom au niveau des communes mais aussi des erreurs d'orthographes, etc ; 
+
+- Une véritable preuve du nombre de communes perdues ainsi que de leur nature et des raisons de leur perte a été fournie notamment via le fichier `.\data\derived\communes_perdues.csv` ; 
+
+- Les fichiers Excel ont été convertis une fois pour toute en fichiers CSV. 
+
+Le résultat de ces modifications (surtout des deux premières) est le passage d'une base de travail regroupant 1868 communes à une base en réunissant `{r} nrow(data)` à présent. De plus, tous les fichiers inutilisés ont été supprimés du projet. Une autre modification vient de la suppression de la colonne du "rapport interdécile D9/D1" dans la base des revenus car elle contenait des valeurs invalides. Enfin, les "_x000d_" ont été nettoyé de la base.
+
+\
+
+# Analyse des données
 
 
 

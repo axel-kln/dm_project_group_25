@@ -192,16 +192,18 @@ aussi dans le redering ?"
 
 ### Tools
 
-
+Claude Opus 5.6 Moyen (payant - abonnement Pro)
 
 ### What AI was used for
 
-
+Dans le tableau `resume_data`, l'IA a codé la colonne "Communes de la CNAM 
+retrouvées" ainsi que `epci_cnam`. 
 
 ### How the results were checked
 
-
+NA
 
 ### Representative prompts
 
-
+Exemple : "Il faut que je fasse une colonne avec le nombre d'observations que 
+l'on retrouve par rapport à la base initiale. Aide-moi"
