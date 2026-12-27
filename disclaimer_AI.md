@@ -1,45 +1,43 @@
-# Disclaimer : use of AI
+***Phase 1***
 
-## Phase 1
-
-### Tools
+#### Tools
 
 Claude Sonnet 5.5 Moyen (gratuit)
 
-### What AI was used for
+#### What AI was used for
 
-Pour donner le détails sur les données (façon dont elles ont été récoltées, 
-institutions, etc).
+Pour donner les détails sur les données (façon dont elles ont été récoltées, 
+institutions, etc.).
 
-### How the results were checked
+#### How the results were checked
 
 En regardant, de façon rapide, les détails des fichiers Excel (qui contiennent 
 des feuilles avec les informations sur les données).
 
-### Representative prompts
+#### Representative prompts
 
 Exemple : "Peux-tu me fournir pour chacun des fichiers Excel une description 
 détaillée des données ?"
 
 --------------------------------------------------------------------------------
 
-## 1_convert_xlsx
+***1_convert_xlsx***
 
-### Tools
+#### Tools
 
 Claude Opus 5.5 Moyen (payant - abonnement Pro)
 
-### What AI was used for
+#### What AI was used for
 
 L'IA a écrit la boucle pour convertir les fichiers Excel en CSV (à la suite du 
 feedback).
 
-### How the results were checked
+#### How the results were checked
 
 Grâce aux objets A à J (avec Z qui remplace F), j'ai ouvert dans RStudio les 
 fichiers CSV pour m'assurer que leur contenu était inchangé.
 
-### Representative prompts
+#### Representative prompts
 
 Exemple : "J'ai déjà le script pour ouvrir les bases de données (phase_2), 
 j'aimerais que tu en crées un pour enregistrer au format CSV ces bases dans un 
@@ -47,48 +45,48 @@ sous-dossier du dossier 'data'"
 
 --------------------------------------------------------------------------------
 
-## 2_building_data
+***2_building_data***
 
-### Tools
+#### Tools
 
 Claude Opus 5.5 Moyen (payant - abonnement Pro)
 
-### What AI was used for
+#### What AI was used for
 
 L'IA m'a fourni de l'aide pour deux choses : la fonction `substr()` pour la 
 création de l'indicatrice `DROM_COM` et la fonction `write_csv()` pour 
 enregistrer les modifications des bases de données.
 
-### How the results were checked
+#### How the results were checked
 
 J'ai vérifié visuellement l'indicatrice `DROM_COM` ainsi que les fichiers CSV 
 créés via les objets K et L.
 
-### Representative prompts
+#### Representative prompts
 
 Exemple : "Je veux créée une indicatrice pour les DROM, comment faire pour ne
 sélectionner que ces communes ?"
 
 --------------------------------------------------------------------------------
 
-## 3_indicators_table
+***3_indicators_table***
 
-### Tools
+#### Tools
 
 Claude Opus 5.5 Moyen (payant - abonnement Pro)
 
-### What AI was used for
+#### What AI was used for
 
 L'IA a rédigé la boucle en totalité, pour écrire la source des variables de 
-l'Observatoire des Territoires à partir des fichiers AST que j'ai créé pour la 
+l'Observatoire des Territoires à partir des fichiers AST que j'ai créés pour la 
 reproductibilité des données.
 
-### How the results were checked
+#### How the results were checked
 
 J'ai vérifié pour une vingtaine de variables dans le tableau en comparant avec 
 les feuilles 'Indic...' présentes dans les bases sous format Excel.
 
-### Representative prompts
+#### Representative prompts
 
 Exemples : 
 
@@ -100,13 +98,13 @@ directement une base contenant les détails de chaque variables"
 
 --------------------------------------------------------------------------------
 
-## Phase 2
+***Phase 2***
 
-### Tools
+#### Tools
 
 Claude Opus 5.5 Moyen (payant - abonnement Pro)
 
-### What AI was used for
+#### What AI was used for
 
 Correction orthographique (pas de modifications, que ce soit ajout ou retrait 
 d'informations par rapport à ce que j'avais écrit conformément aux consignes).
@@ -127,13 +125,13 @@ monoparentale, c'est l'IA qui m'a conseillé d'utiliser les autres variables pou
 obtenir une approximation (cependant, la vérification sur le site de l'INSEE 
 vient bien de moi).
 
-### How the results were checked
+#### How the results were checked
 
-Re-lecture du document HTML.
+Relecture du document HTML.
 
 Pour l'annexe 1, la vérification s'est faite en observant le rendering `typst`.
 
-### Representative prompts
+#### Representative prompts
 
 Exemples : 
 
@@ -145,38 +143,38 @@ d'écran de mon ordinateur importée dans le chat)
 
 --------------------------------------------------------------------------------
 
-## Exploration
+***Exploration***
 
-### Tools
+#### Tools
 
 Claude Opus 5.6 Moyen (payant - abonnement Pro)
 
-### What AI was used for
+#### What AI was used for
 
-Je m'en suis servi pour le tableau des coefficients de corrélations : je voulais 
+Je m'en suis servi pour le tableau des coefficients de corrélation : je voulais 
 d'abord supprimer toutes les communes avec des `NA` mais je me suis rendu compte 
 que le tableau ainsi créé ne se basait que sur un petit nombre d'observations et 
-n'étais donc pas représentatif. J'ai donc demander à l'IA, comment faire pour ne 
-retirer que les observations avec des `NA` deux à deux. L'IA m'a ainsi fournie : 
+n'était donc pas représentatif. J'ai donc demandé à l'IA comment faire pour ne 
+retirer que les observations avec des `NA` deux à deux. L'IA m'a ainsi fourni : 
 `use = "pairwise.complete.obs"` qui m'a débloqué.
 
 Par la suite, j'ai utilisé l'IA pour le script de la matrice des coefficients de 
-corrélations (l'IA a réalisé la totalité de ce script). 
+corrélation (l'IA a réalisé la totalité de ce script). 
 
 Dans la partie "ESSAI 2", c'est l'IA qui m'a fourni la partie `nb_na` car 
 `count()` ne fonctionnait pas. 
 
 C'est l'IA qui m'a signalé que mes observations ne sont pas indépendantes du 
 fait de variables d'EPCI (plusieurs communes dans un même EPCI) donc elle/il m'a 
-fourni les fonctions `coeftest` et `coefci` pour pouvoir calculé les écart-types 
+fourni les fonctions `coeftest` et `coefci` pour pouvoir calculer les écarts-types 
 estimés corrigés.
 
-### How the results were checked
+#### How the results were checked
 
 Pour la partie `nb_na`, j'ai compté pour `pauvrete` et pour `precarite_energie`, 
 le nombre de `NA` dans la base de données (visuellement).
 
-### Representative prompts
+#### Representative prompts
 
 Exemples : 
 
@@ -188,22 +186,22 @@ aussi dans le redering ?"
 
 -------------------------------------------------------------------------------
 
-## Rapport
+***Rapport***
 
-### Tools
+#### Tools
 
 Claude Opus 5.6 Moyen (payant - abonnement Pro)
 
-### What AI was used for
+#### What AI was used for
 
 Dans le tableau `resume_data`, l'IA a codé la colonne "Communes de la CNAM 
 retrouvées" ainsi que `epci_cnam`. 
 
-### How the results were checked
+#### How the results were checked
 
-NA
+`NA`
 
-### Representative prompts
+#### Representative prompts
 
 Exemple : "Il faut que je fasse une colonne avec le nombre d'observations que 
 l'on retrouve par rapport à la base initiale. Aide-moi"
