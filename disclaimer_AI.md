@@ -4,7 +4,7 @@ spécifique dans ce document pour ce brouillon.*
 
 --------------------------------------------------------------------------------
 
-***Phase 1***
+## ***Phase 1***
 
 #### Tools
 
@@ -27,7 +27,7 @@ détaillée des données ?"
 
 --------------------------------------------------------------------------------
 
-***1_convert_xlsx***
+## ***1_convert_xlsx***
 
 #### Tools
 
@@ -51,7 +51,7 @@ sous-dossier du dossier 'data'"
 
 --------------------------------------------------------------------------------
 
-***2_building_data***
+## ***2_building_data***
 
 #### Tools
 
@@ -75,7 +75,7 @@ sélectionner que ces communes ?"
 
 --------------------------------------------------------------------------------
 
-***3_indicators_table***
+## ***3_indicators_table***
 
 #### Tools
 
@@ -104,7 +104,7 @@ directement une base contenant les détails de chaque variables"
 
 --------------------------------------------------------------------------------
 
-***Phase 2***
+## ***Phase 2***
 
 #### Tools
 
@@ -149,7 +149,7 @@ d'écran de mon ordinateur importée dans le chat)
 
 -------------------------------------------------------------------------------
 
-***Rapport***
+## ***Rapport***
 
 #### Tools
 
@@ -170,8 +170,8 @@ retirer que les observations avec des `NA` deux à deux. L'IA m'a ainsi fourni :
 Par la suite, j'ai utilisé l'IA pour le script de la matrice des coefficients de 
 corrélation (l'IA a réalisé la totalité de ce script). 
 
-Dans la partie "ESSAI 2", c'est l'IA qui m'a fourni la partie `nb_na` car 
-`count()` ne fonctionnait pas. 
+C'est aussi l'IA qui m'a fourni la partie `nb_na` car `count()` ne fonctionnait 
+pas. 
 
 C'est l'IA qui m'a signalé que mes observations ne sont pas indépendantes du 
 fait de variables d'EPCI (plusieurs communes dans un même EPCI) donc elle/il m'a 
@@ -188,9 +188,11 @@ C'est également l'IA qui m'a aidé pour la mise en page, notamment avec :
 
 - `#| label: fig-...` et `#| fig-cap: ...` ; 
 
+- `{{< pagebreak >}}` ; 
+
 - `knitr::kable()`.
 
-L'en-tête du document a également était codée par l'IA : 
+L'en-tête du document a également été codé par l'IA : 
 
 `filters:`
   
@@ -212,6 +214,11 @@ DROM.
 Enfin, c'est aussi l'IA qui a codé `function(modele)` ainsi que le tableau 
 des contrôles.
 
+Pour le code inline suivant, l'IA m'a aussi renseigné : 
+``{r} round(coef(...)["..."], 3)``
+
+L'IA a aussi été utilisée pour la correction de l'orthographe.
+
 #### How the results were checked
 
 Pour la partie `nb_na`, j'ai compté pour `pauvrete` et pour `precarite_energie`, 
@@ -228,4 +235,9 @@ l'on retrouve par rapport à la base initiale. Aide-moi" ;
 coefficient de corrélation calculé comme sur SAS ou Stata ?" ;
 
 - "Je fais comment pour que le tableau des coefs de corrélations apparaisse 
-aussi dans le redering ?".
+aussi dans le redering ?" ; 
+
+- "On peut créer un tableau dans le corps du rapport avec le coefficient et les 
+étoiles des variables d'accès pour les contrôles que j'avais énoncé (mettre 
+chômage au lieu de pauvreté, mettre la part d'agriculteurs en enfin, pour DROM 
+valant 0) ?".
