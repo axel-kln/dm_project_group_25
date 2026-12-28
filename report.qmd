@@ -750,7 +750,7 @@ data_frame(
 ```
 
 Ce tableau regroupe les 5 variables pour lesquelles les valeurs rendues par la fonction `vif()` sont les plus élevées.
-La règle de la fonction `vif()` veut que si le nombre est inférieur à 5, on peut considérer qu'il n'y a pas de colinéarité. Si la valeur est comprise entre 5 et 10, alors il y a un léger risque de colinéarité et la variable est à surveiller. Nous pouvons donc écarter cette problématique. 
+La règle de la fonction `vif()` veut que si le nombre est inférieur à 5, on peut considérer qu'il n'y a pas de colinéarité. Si la valeur est comprise entre 5 et 10, alors il y a un léger risque de colinéarité et la variable est à surveiller. Nous pouvons donc écarter cette problématique car la `pauvrete` est une variable de contrôle. 
 
 \
 
@@ -760,11 +760,20 @@ Nous allons nous appesantir quelques instants sur les variables de besoin.
 
 Tout d'abord, il est impossible de confirmer l'existence d'un lien entre la couverture par la C2S-NP et la `mortalite`, l'`emploi_precaire` et le `risque`. 
 
-Concernant les coefficients significatifs au seuil de 5%, certains ont un signe qui n'a rien d'étonnant. En premier lieu, le fait d'être jeune est positivement lié (`{r} round(coef(model)["P_0_24ans"], 2)`) à la couverture par la C2S-NP. Ensuite, `mono_et_autres` est positivement liée (`{r} round(coef(model)["mono_et_autres"], 2)`) à la couverture par la C2S-NP. Enfin, le coefficient de la variable `pauvrete` est également positif (`{r} round(coef(model)["pauvrete"], 2)`). 
+Concernant les coefficients significatifs au seuil de 5%, certains ont un signe qui n'a rien d'étonnant. En premier lieu, le fait d'avoir une part de jeunes élevée est positivement lié (`{r} round(coef(model)["P_0_24ans"], 2)`) à la couverture par la C2S-NP. Ensuite, `mono_et_autres` est positivement liée (`{r} round(coef(model)["mono_et_autres"], 2)`) à la couverture par la C2S-NP. Enfin, le coefficient de la variable `pauvrete` est également positif (`{r} round(coef(model)["pauvrete"], 2)`). 
 
-D'autres signes peuvent être plus étonnants. 
+D'autres signes peuvent être plus étonnants. En effet, `menage_prive` et `menage_HLM` sont négativement liées à la couverture (`{r} round(coef(model)["menage_prive"], 2)` et `{r} round(coef(model)["menage_HLM"], 2)`). Cela peut s'expliquer par le fait que les taux de pauvreté, de jeunes dans la population ainsi que de familles monoparentales sont fixés. Ainsi, cet indicateur mesure le fait d'avoir, en moyenne, une personne de plus dans le ménage (à l'échelle de la commune). Cet individu supplémentaire dans le ménage est adulte et ne fais pas bouger le taux de pauvreté. Cette personne supplémentaire pourrait constituer un supplément de ressources qui permettrais de diminuer la couverture. En effet, le ménage peut devenir non-éligible à la C2S-NP (tout en restant sous le seuil de pauvreté). 
+Enfin, le signe du coefficient de locataires_65ans est également étonnant (`{r} round(coef(model)["locataires_65ans"], 2)`). Cela est une nouvelle fois dû au fait que les autres variables sont fixées. Cette variable mesure la part des ménages de 65 ans et plus locataires de leur résidence principale. Il s'agit donc peut-être d'un indicateur de la pauvreté chez les plus âgés. Or, si le minimum vieillesse ne permet pas de sortir de la pauvreté, il se trouve au-dessus du plafond de ressources de la C2S-NP. Ainsi, entre deux communes au taux de pauvreté similaire, celle qui a davantage de personnes âgées pauvres (donc souvent non éligibles) pourrait avoir une couverture plus faible.
 
 \
+
+Cependant, les variables qui nous intéressent le plus sont bien les variables d'accès. 
+
+Parmi elles, il est impossible de dire s'il existe un lien entre la couverture par la C2S-NP et `seuls_75ans` ainsi que `acces_faible`. 
+
+Commençons par les coefficients positifs. À besoins fixés, plus la part de diplômés du supérieur est élevée dans la population, plus la couverture est élevée (`{r} round(coef(model)["diplome_sup"], 2)`). Il s'agit peut-être du fait que, toutes choses égales par ailleurs, des individus plus diplômés ont une meilleure connaissance des institutions et des démarches réalisables. Concernant, l'accès aux soins élevé, il est mesuré comparativement à l'accès aux soins moyen. Ainsi, une commune qui a un accès aux soins élevé dispose, toutes choses égales par ailleurs, d'une couverture plus élevée (par rapport à une commune avec un accès aux soins moyen) de `{r} round(coef(model)["acces_eleve"], 2)` points de pourcentage. 
+
+À présent, nous pouvons nous concentrer sur les coefficients négatifs C'est le cas pour les variables `immigres`, `rural_EPCI` et `structures_sante`. Pour ce qui est des deux premières, c'est un résultat logique. En effet, nous pouvons penser que les personnes immigrés (`{r} round(coef(model)["immigres"], 2)`) disposent de moins de connaissances sur les aides et démarches possibles. Concernant la ruralité, il est plausible que le fait de vivre dans un espace rural (`{r} round(coef(model)["rural_EPCI"], 2)`) conduit également à un éloignement institutionnel et à moins d'accès aux aides comme la C2S-NP. Enfin, le signe `structures_sante` est aussi étonnant. Il impliquerais que la présence de structures de soins, à besoins fixés, conduirait à une couverture plus faible (`{r} round(coef(model)["structures_sante"], 2)`). Cependant, la présence de structures de santé est négativement corrélée à la part d'immigrés dans la population donc il serait imprudent de conclure aussi vite sur cet effet (voir annexe). 
 
 # Conclusion
 
@@ -779,6 +788,7 @@ D'autres signes peuvent être plus étonnants.
 \
 
 # Annexe
+
 
 ## Usage de l'IA 
 
