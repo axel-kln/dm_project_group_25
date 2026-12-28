@@ -1,5 +1,5 @@
 ---
-title: "Le recours à la Complémentaire Santé Solidaire (non-participative)"
+title: "La Complémentaire Santé Solidaire (non-participative)"
 subtitle: "DM Project Group 25 – [*GitHub repository link*](https://github.com/axel-kln/dm_project_group_25)"
 author: "Axel Klenne"
 format: typst
@@ -32,27 +32,29 @@ communes_perdues <- vroom(here("data", "derived", "communes_perdues.csv"))
 ```
 
 # Question de recherche
+
 \
 
 Mon projet porte sur la Complémentaire Santé Solidaire. Il s'agit d'une complémentaire santé publique destinée aux personnes disposant de peu de ressources. Cette complémentaire prend en charge le ticket modérateur et interdit aux professionnels de santé de facturer des dépassements d'honoraires aux personnes couvertes. Cette couverture publique a la particularité de pouvoir être totalement gratuite ou participative (montant maximum de 1€ par jour et par personne). 
 
-Nous savons par la Drees (service statistique du Ministère de la Santé, estimation datant de 2021) qu’à l’échelle nationale, le non-recours à la Complémentaire Santé Solidaire (C2S) est d’environ 44% (31% pour la C2S gratuite et 66% pour la C2S participative). Mais la Drees n'a réalisé qu'une enquête qualitative sur les raisons pour lesquelles ce phénomène d'ampleur existe : [lien vers le site de la Drees](https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/les-dossiers-de-la-drees/le-recours-et-le-non-recours-la).
+Nous savons par la Drees (service statistique du Ministère de la Santé, estimation datant de 2021) qu’à l’échelle de la France métropolitaine, le non-recours à la Complémentaire Santé Solidaire (C2S) est d’environ 44% (31% pour la C2S gratuite et 66% pour la C2S participative). Mais la Drees n'a réalisé qu'une enquête qualitative sur les raisons pour lesquelles ce phénomène d'ampleur existe : [lien vers le site de la Drees](https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/les-dossiers-de-la-drees/le-recours-et-le-non-recours-la).
 
 Je vais créer un modèle économétrique dont la variable dépendante sera la part des assurés du régime général de l'Assurance Maladie qui bénéficient de la C2S non-participative (C2S-NP). Les variables de besoins (dont le taux de pauvreté, la situation familiale, la nature de l'emploi, le niveau de risque de santé, etc) serviront de contrôle pour pouvoir analyser l'effet ceteris paribus des variables d'accès à la C2S-NP (ex : accès aux soins, niveau de diplôme, niveau d'isolement, caractéristiques géographiques, etc). Ainsi, sauf mention contraire, les analyses se feront toujours toutes choses égales par ailleurs pour la suite. 
 
 L'unité d'analyse est ici les communes mais plus précisément, les communes contenant au moins un Iris (Îlots regroupés pour l'Information Statistique). Cela représente toutes les communes de plus de 10 000 habitants ainsi que la majorité des communes ayant entre 5 000 et 10 000 habitants. Ces communes sont au nombre de `{r} nrow(data)` dans notre étude. Ainsi, les villages ne sont pas présents dans la base de données finale. 
 
-Comme le document "phase_1.docx" peut en attester, mon objectif initial était d'évaluer le taux de non-recours à la C2S-NP. Une fois la base de données finale construite, je me suis vite rendu à l'évidence : il était impossible (du moins à mon niveau) de réaliser une telle analyse. En effet, je ne dispose pas du nombre d'éligibles par commune. Je pensais pouvoir l'estimer grâce à des variables de revenu mais même le premier décile de revenu disponible n'est qu'une approximation assez large. J'ai donc fait évoluer ma question de recherche. Ainsi, la question à laquelle je vais essayer de répondre dans ce rapport est la suivante. Comment expliquer les différences de couverture par la C2S-NP entre des communes présentant des besoins similaires ?
+Comme le document "phase_1.docx" peut en attester, mon objectif initial était d'évaluer le taux de non-recours à la C2S-NP. Une fois la base de données finale construite, je me suis vite rendu à l'évidence : il était impossible (du moins à mon niveau) de réaliser une telle analyse. En effet, je ne dispose pas du nombre d'éligibles par commune. Je pensais pouvoir l'estimer grâce à des variables de revenu mais même le premier décile de revenu disponible n'est qu'une approximation assez large. J'ai donc fait évoluer ma question de recherche. Ainsi, la question à laquelle je vais essayer de répondre dans ce rapport est la suivante : comment expliquer les différences de couverture par la C2S-NP entre des communes présentant des besoins similaires ?
 
 Hypothèses : 
 
 - Les variables de besoins (notamment concernant la pauvreté, la précarité du logement, l'isolement familial, etc) auront un coefficient positif. En effet, il semble probable que plus la précarité au sens large est importante sur un territoire, plus le taux de couverture par la C2S-NP est important. 
 
-- Les variables d'accès auront des signes différents selon moi : l'accès aux soins aura un coefficient positif (plus l'accès aux soins est important, plus la couverture par la C2S-NP l'est également), le niveau de diplôme aura aussi un coefficient positif, le fait d'être socialement isolé et d'être dans un territoire rural seront enfin négativement liés au niveau de couverture.  
+- Les variables d'accès auront des signes différents selon moi : l'accès aux soins aura un coefficient positif (plus l'accès aux soins est important, plus la couverture par la C2S-NP l'est également), le niveau de diplôme aura aussi un coefficient positif, le fait d'être socialement isolé et celui d'être dans un territoire rural seront enfin négativement liés au niveau de couverture.  
 
 \
 
 # Données
+
 \
 
 Comme le veut la consigne : la description détaillée des sources se trouve dans "phase_2.qmd". 
@@ -90,7 +92,7 @@ Cependant, voici la liste des différentes sources :
 #| message: false
 #| warning: false
 #| label: tbl-fusions
-#| tbl-cap: "*Récapitulatif des opérations de fusions des bases de données*"
+#| tbl-cap: "*Récapitulatif des opérations de fusion des bases de données*"
 #| tbl-colwidths: [16, 16, 18, 10, 14, 26]
 taux_c2s <- vroom(here("data", "raw", "beneficiaires_CNAM_01-01-2023_Iris_csv", "data_CNAM2023_COM.csv"))
 revenus_communes <- vroom(here("data", "raw", "revenu-des-francais-a-la-commune-1765372688826.csv")) |> 
@@ -141,7 +143,6 @@ resume_data
 Nous pouvons constater qu'entre la base initiale (`taux_c2s`) qui regroupe les données de la CNAM concernant la couverture par la C2S-NP pour les `{r} nrow(taux_c2s)` communes irisées, et la base finale (`data`), il y a `{r} nrow(taux_c2s) - nrow(data)` communes perdues. Cependant, seules 4 communes sont "réellement" perdues. En effet, `{r} communes_perdues |> filter(arrondissement == TRUE) |> nrow()`
 de ces observations perdues sont en réalité des arrondissements de Paris, Lyon et Marseille. Mais les villes entières (comme agrégation des arrondissements) de Paris, Lyon et Marseille sont bien présentes dans la base finale. 
 
-
 ```{r}
 #| label: tbl-metropoles
 #| tbl-cap: "*Preuve de la présence de Paris, Lyon et Marseille dans la base de travail*"
@@ -154,6 +155,7 @@ data |>
 \
 
 Les `{r} (nrow(taux_c2s) - nrow(data)) - (communes_perdues |> filter(arrondissement == TRUE) |> nrow())` autres communes "véritablement" perdues sont : 
+
 ```{r}
 #| eval: false
 #| include: false
@@ -177,22 +179,25 @@ Il y a deux raisons distinctes à la perte de ces communes.
 
 Tout d'abord, la plus simple concerne L'Île-d'Yeu. En effet, cette municipalité insulaire n'est rattachée à aucun EPCI. Elle est donc perdue lors de l'`inner_join()` avec `data_EPCI` car elle ne dispose bien entendu pas d'un code d'EPCI (`CODEPCI`). (*source : [Page d'information sur L'Île-d'Yeu, Cour des comptes, 18/09/2024](https://www.ccomptes.fr/fr/publications/commune-de-lile-dyeu-vendee-1)*)
 
-Concernant les autres communes, elles sont perdues du fait d'un changement de code géographique (`CODGEO`) en 2024 ou 2025. En effet, concernant la commune de Pierre-Bénite, son code géographique a changé au 1er janvier 2024 passant de 69152 à 69149 suite à sa fusion avec Oullins. Concernant Pierrefitte-sur-Seine, son code géographique est devenu 93066 (anciennement 93059) au 1er janvier 2025 suite à sa fusion avec la commune de Saint-Denis. Enfin, pour Orée d'Anjou, la situation est plus délicate. C'est une commune nouvelle (créée en 2015) dont le chef-lieu a changé au 1er janvier 2025 ; ainsi, son code géographique était 49069 mais il est devenu 49126. 
+Concernant les autres communes, elles sont perdues du fait d'un changement de code géographique (`CODGEO`) en 2024 ou 2025. En effet, concernant la commune de Pierre-Bénite, son code géographique a changé au 1er janvier 2024, passant de 69152 à 69149 suite à sa fusion avec Oullins. Concernant Pierrefitte-sur-Seine, son code géographique est devenu 93066 (anciennement 93059) au 1er janvier 2025 suite à sa fusion avec la commune de Saint-Denis. Enfin, pour Orée d'Anjou, la situation est plus délicate. C'est une commune nouvelle (créée en 2015) dont le chef-lieu a changé au 1er janvier 2025 ; ainsi, son code géographique était 49069 mais il est devenu 49126. 
 
 \
 
 Ainsi ma base de travail dispose des caractéristiques suivantes : 
+
 ```{r}
 #| label: tbl-nombres
 #| tbl-cap: "*Nombre de municipalités, d'EPCI et de variables dans la base de travail*"
 data |> 
   summarise("Nombre de municipalités" = nrow(data), "Nombre d'EPCI" = n_distinct(CODEPCI), "Nombre de variables" = ncol(data))
 ```
+
 Bien que le découpage géographique soit celui de 2026, les données ont été récoltées entre 2017 et 2026 même si la majeure partie des indicateurs concerne 2023. 
 
 \
 
 ## Modifications de la Phase 2 (après feedback)
+
 \ 
 
 Suite au feedback, la question de recherche est loin d'être la seule partie du projet à avoir changé. 
@@ -200,6 +205,8 @@ Suite au feedback, la question de recherche est loin d'être la seule partie du 
 \
 
 ### Données et jointures
+
+\
 
 - La table des communes de l'Insee dont je me servais était celle de 2023, j'utilise maintenant celle de 2026 afin d'avoir le même découpage géographique que l'Observatoire des Territoires (exemple : la ville de Thionville avait été perdue car son EPCI a changé au 1er janvier 2026) ; 
 
@@ -215,7 +222,9 @@ Le résultat de ces modifications (surtout des deux premières) est le passage d
 
 ### Nouvelles variables
 
-Lors du rendu de la Phase 2, certaines variables avaient déjà été conçues notamment la proportion des assurés du régime général bénéficiant de la C2S non-participative ou participative (respectivement `P_C2SNP` et `P_C2SP`). Les indicatrices `rural_EPCI` et `DROM_COM` avaient également déjà été intégrées.
+\
+
+Lors du rendu de la Phase 2, certaines variables avaient déjà été conçues, notamment la proportion des assurés du régime général bénéficiant de la C2S non-participative ou participative (respectivement `P_C2SNP` et `P_C2SP`). Les indicatrices `rural_EPCI` et `DROM_COM` avaient également déjà été intégrées.
 
 Cependant, de nouvelles variables (principalement des indicatrices) ont été créées : 
 
@@ -227,13 +236,15 @@ Cependant, de nouvelles variables (principalement des indicatrices) ont été cr
 
 - Le nombre de structures de santé pour 10 000 habitants (au sein de l'EPCI) `structures_sante` ; 
 
-- La part des ménages dont la famille principale est une famille monoparentale `mono_et_autres` (car la variable que l'Observatoire avait fournie semblait erronée, pour plus de détails, voir le document phase_2.pdf).
+- La part des ménages dont la famille principale est une famille monoparentale `mono_et_autres` (car la variable que l'Observatoire avait fournie semblait erronée ; pour plus de détails, voir le document phase_2.pdf).
 
 Un point d'importance : la variable `mono_et_autres` prend en compte les ménages dont la famille principale est un parent seul, mais aussi les ménages classés comme "autres sans famille" par l’INSEE (ex : la colocation). Ainsi, je vais supposer que les autres formes de ménages sont suffisamment petites en proportion et que `mono_et_autres` est une bonne approximation de la part des ménages dont la famille principale est monoparentale. Tous les détails concernant cette variable sont présentés dans la Phase 2 corrigée. 
 
 \
 
 ### Organisation du projet
+
+\
 
 Le dossier `.\data` a été divisé en trois sous-dossiers : 
 
@@ -248,6 +259,8 @@ De plus, un document `README.md` a également été ajouté dans le projet confo
 \
 
 ### Autres modifications
+
+\
 
 - Des détails sur la production et les limites des sources ; 
 
@@ -265,6 +278,8 @@ rm(communes_perdues, communes_perdues_4, data_1, data_2, data_3, data_4, data_5,
 
 # Analyse des données
 
+\
+
 ```{r}
 #| message: false
 #| label: fig-c2s_pauvre
@@ -274,19 +289,21 @@ data |>
   ggplot(aes(x = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, y = P_C2SNP)) + 
   geom_point(alpha = 0.3) + 
   geom_smooth(method = "lm", colour = "red") + 
-  labs(x = "Taux de pauvreté (%)", y = "Part de bénéficaires de la C2S-NP (%)") + 
+  labs(x = "Taux de pauvreté (%)", y = "Part de bénéficiaires de la C2S-NP (%)") + 
   theme(axis.title = element_text(size = 9))
 ```
 
-Nous pouvons constater, grâce à ce graphique, que pour un même taux de pauvreté, il peut exister de forts écarts de couverture entre les communes de la base de données. Tout l'intérêt de mon projet consiste à vérifier si ces écarts de recours à besoin identique peuvent être expliqués par des variables d'accès. 
+Nous pouvons constater, grâce à ce graphique, que pour un même taux de pauvreté, il peut exister de forts écarts de couverture entre les communes de la base de données. Tout l'intérêt de mon projet consiste à vérifier si ces écarts de couverture à besoin identique peuvent être expliqués par des variables d'accès. 
 
 \
 
 ## Variables du modèle 
 
-La variable expliquée `P_C2SNP` correspond à part des assurés du régime général d'assurance maladie qui bénéficient de la C2S-NP. Autrement dit, la variable expliquée est la couverture par la C2S-NP au niveau des communes.
+\
 
-Les variables de besoins. Ce sont les variables qui explique que l'individu ait besoin de se couvrir. La pauvreté a été présentée dans le propos liminaire de cette partie mais il y a aussi d'autres variables qui entrent en jeu : 
+La variable expliquée `P_C2SNP` correspond à la part des assurés du régime général d'assurance maladie qui bénéficient de la C2S-NP. Autrement dit, la variable expliquée est la couverture par la C2S-NP au niveau des communes.
+
+Les variables de besoins. Ce sont les variables qui expliquent que l'individu ait besoin de se couvrir. La pauvreté a été présentée dans le propos liminaire de cette partie mais il y a aussi d'autres variables qui entrent en jeu : 
 
 
 - `pauvrete` = Taux de pauvreté (seuil à 60% du revenu médian) en 2023 (par commune)
@@ -295,17 +312,17 @@ Les variables de besoins. Ce sont les variables qui explique que l'individu ait 
 
 \
 
-- `mortalité` = Taux de mortalité calculé entre 2017 et 2023 (par commune) 
+- `mortalite` = Taux de mortalité calculé entre 2017 et 2023 (par commune) 
   
-  $\rightarrow$ Cet indicateur reste toutefois lié à la structure de la population et notamment à la pyramide des âges donc il n'est pas une représentation parfaite de l'état de santé de la population 
+  $\rightarrow$ Cet indicateur reste toutefois lié à la structure de la population et notamment à la pyramide des âges, donc il n'est pas une représentation parfaite de l'état de santé de la population 
 
 \
 
-- `P_0_24ans` = Part des assurés du régime général d'assurance maladie ont moins de 24 ans en 2023 (par commune)
+- `P_0_24ans` = Part des assurés du régime général d'assurance maladie ayant moins de 25 ans en 2023 (par commune)
 
-- `P_60_etplus` = Part des assurés du régime général d'assurance maladie ont plus de 60 ans en 2023 (par commune)
+- `P_60_etplus` = Part des assurés du régime général d'assurance maladie ayant 60 ans et plus en 2023 (par commune)
   
-  $\rightarrow$ L'âge est un facteur important à la fois du niveau de revenus mais aussi et surtout, de l'état de santé
+  $\rightarrow$ L'âge est un facteur important à la fois du niveau de revenus mais aussi et surtout de l'état de santé
 
 \
 
@@ -331,7 +348,7 @@ Les variables de besoins. Ce sont les variables qui explique que l'individu ait 
 
 - `locataires_65ans` = Part des ménages de 65 ans et plus locataires de leur résidence principale en 2023 (par commune)
 
-  $\rightarrow$ S'il est vrai que les personnes de plus de 65 ans sont majoritairement aisées dans la population, j'estime que cette variable pourrait servir de proxy au niveau de richesse des plus âgés (en effet, pour les personnes de plus de 65 ans aujourd'hui, ne pas être propriétaire de son logement est minoritaire)
+  $\rightarrow$ S'il est vrai que les personnes de plus de 65 ans sont majoritairement aisées dans la population, j'estime que cette variable pourrait servir de proxy pour le niveau de richesse des plus âgés (en effet, pour les personnes de plus de 65 ans aujourd'hui, ne pas être propriétaire de son logement est minoritaire)
 
 \
 
@@ -369,17 +386,17 @@ Les variables de besoins. Ce sont les variables qui explique que l'individu ait 
 
 \
 
-Les variables d'accès. Ce sont les variables qui explique que l'individu, à besoin de couverture fixé, va souscrire ou non à la C2S-NP. Voici celles que j'ai sélectionné pour le modèle : 
+Les variables d'accès. Ce sont les variables qui expliquent que l'individu, à besoin de couverture fixé, va souscrire ou non à la C2S-NP. Voici celles que j'ai envisagées pour le modèle : 
 
 - `immigres` = Part des immigrés (définition au sens de l'INSEE) dans la population en 2023 (par commune)
 
-  $\rightarrow$ Je pense la part d'immigrés dans la population comme une variable d'accès. Selon moi, le fait d'être immigré est corrélé avec une méconnaissance de la vie institutionnelle, des aides qui nous destinées et des démarches à réaliser
+  $\rightarrow$ Je considère la part d'immigrés dans la population comme une variable d'accès. Selon moi, le fait d'être immigré est corrélé avec une méconnaissance de la vie institutionnelle, des aides qui nous sont destinées et des démarches à réaliser
 
 \
 
 - `seuls_75ans` = Part des personnes de 75 ans et plus vivant seules en 2023 (par commune)
 
-  $\rightarrow$ De la même façon que pour les part des immigrés dans la population, les personnes de plus de 75 ans ont souvent peu de connaissances sur les aides auxquelles elles peuvent prétendre et peuvent souffrir d'un isolement social (zone de vulnérabilité / désaffiliation) conduisant à ne pour recourir à une aide pour laquelle elles sont éligibles
+  $\rightarrow$ De la même façon que pour la part des immigrés dans la population, les personnes de plus de 75 ans ont souvent peu de connaissances sur les aides auxquelles elles peuvent prétendre et peuvent souffrir d'un isolement social (zone de vulnérabilité / désaffiliation) conduisant à ne pas recourir à une aide pour laquelle elles sont éligibles
 
 \
 
@@ -387,7 +404,7 @@ Les variables d'accès. Ce sont les variables qui explique que l'individu, à be
 
 - `diplome_sup` = Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés en 2023 (par commune)
 
-  $\rightarrow$ A niveau de revenu fixé, il me semble qu'une personne plus diplômée pourrait avoir une meilleure connsaissance des aides auxquelles elle est éligible ainsi que des démarches à réaliser
+  $\rightarrow$ À niveau de revenu fixé, il me semble qu'une personne plus diplômée pourrait avoir une meilleure connaissance des aides auxquelles elle est éligible ainsi que des démarches à réaliser
 
 \
 
@@ -411,19 +428,21 @@ Les variables d'accès. Ce sont les variables qui explique que l'individu, à be
 
 \
 
-Les variables difficilement classables. Il s'agit de variable qui peuvent à la fois témoigner d'un besoin de couverture mais aussi d'un accès à la couverture sans que je n'arrive à trancher.
+Les variables difficilement classables. Il s'agit de variables qui peuvent à la fois témoigner d'un besoin de couverture et d'un accès à la couverture sans que j'arrive à trancher.
 
 - `aide_logement` = Part de bénéficiaires d'une aide au logement en 2024 par commune
 
-  $\rightarrow$ Si j'ai d'abord considéré cette variable comme une variable de besoin, à présent, je me ravise. En effet, je ne peux m'empêcher de la voir comme une variable d'accès. Une personne bénéficiant déjà d'un aide au logement (qui sont majoritairement financées par les CAF) connait certainement mieux les démarches administratives et les aides qui peuvent être mobilisées
+  $\rightarrow$ Si j'ai d'abord considéré cette variable comme une variable de besoin, à présent, je me ravise. En effet, je ne peux m'empêcher de la voir comme une variable d'accès. Une personne bénéficiant déjà d'une aide au logement (ces aides sont majoritairement versées par les CAF) connait certainement mieux les démarches administratives et les aides qui peuvent être mobilisées
 
 \
 
-- `DROM_COM` = Variable indicatrice valant 1 si la commune est située dans l'Outre-Mer et 0 si elle est en métropole
+- `DROM_COM` = Variable indicatrice valant 1 si la commune est située en Outre-Mer et 0 si elle est en métropole
 
 \
 
 ## Analyse des variables du modèle
+
+\
 
 ```{r}
 #| warning: false
@@ -457,7 +476,6 @@ variables_complet <- data |>
          DROM_COM)
 ```
 
-
 D'abord, vérifions le nombre de valeurs manquantes pour les variables du modèle : 
 
 ```{r}
@@ -473,6 +491,7 @@ data_frame(
 
 rm(nb_na)
 ```
+
 Les variables `QPV`, `reussite_brevet` et `precarite_energie` peuvent être retirées d'office. On ne peut pas retirer la variable `pauvrete` car elle est trop importante pour le modèle.
 
 
@@ -529,23 +548,23 @@ as.data.frame(as.table(correlation_complet)) |>
 
 **Règle de décision (arbitraire) : la corrélation est problématique si $|cor| \geq 0.7$**
 
-Etant donné les coefficients de corrélation, il va fallois sélectionner des variables : 
+Étant donné les coefficients de corrélation, il va falloir sélectionner des variables : 
 
-- La part des moins de 24 ans est inversement corrélée à la part des plus de 60 ans (`{r} cor(data$P_0_24ans, data$P_60_etplus, use = "pairwise.complete.obs") |> round(2)`). De son côté, la part des plus de 60 ans est fortement corrélée à la mortalité comme nous avons pu l'évoquer précédemment (`{r} cor(data["Taux de mortalité 2017-2023_COM"], data$P_60_etplus, use = "pairwise.complete.obs") |> round(2)`).
+- La part des moins de 25 ans est inversement corrélée à la part des 60 ans et plus (`{r} cor(data$P_0_24ans, data$P_60_etplus, use = "pairwise.complete.obs") |> round(2)`). De son côté, la part des plus de 60 ans est fortement corrélée à la mortalité comme nous avons pu l'évoquer précédemment (`{r} cor(data["Taux de mortalité 2017-2023_COM"], data$P_60_etplus, use = "pairwise.complete.obs") |> round(2)`).
 
 - La part des ménages dont la famille principale est monoparentale ainsi que la part d'immigrés dans la population sont fortement corrélées avec la part des logements sur-occupés (respectivement `{r} cor(data["mono_et_autres"], data["Part des logements sur-occupés hors studios d'une seule personne 2021_COM"], use = "pairwise.complete.obs") |> round(2)` et `{r} cor(data["Part des immigrés dans la population 2023_COM"], data["Part des logements sur-occupés hors studios d'une seule personne 2021_COM"], use = "pairwise.complete.obs") |> round(2)`). 
 
 - Sans grande surprise, la part d'ouvriers dans la population des 15-64 ans est inversement corrélée à la part des diplômés du supérieur parmi les 15 ans et plus non scolarisés (`{r} cor(data[['Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM']], data["Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`). 
 
-- La variable de chômage est fortement corrélée avec le taux de pauvreté (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de jeunes non-insérés (`{r} cor(data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de la population sans diplôme (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`) ainsi que le niveau d'abstention (`{r} cor(data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`).
+- La variable de chômage est fortement corrélée avec le taux de pauvreté (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de jeunes non insérés (`{r} cor(data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de la population sans diplôme (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`) ainsi que le niveau d'abstention (`{r} cor(data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`).
 
-- De la même façon, le taux de pauvreté est corrélé avec de nombreuses variables. Sa corrélation avec le taux de chômage a déjà été évoquée. Cependant, le taux de pauvreté est également corrélé avec la part de bénéficiaires d'une aide au logement (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Part de bénéficiaires d'une aide au logement 2024_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de jeunes non-insérés (`{r} cor(data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de la population sans diplôme (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], use = "pairwise.complete.obs") |> round(2)`) ainsi que le niveau d'abstention (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], use = "pairwise.complete.obs") |> round(2)`). 
+- De la même façon, le taux de pauvreté est corrélé avec de nombreuses variables. Sa corrélation avec le taux de chômage a déjà été évoquée. Cependant, le taux de pauvreté est également corrélé avec la part de bénéficiaires d'une aide au logement (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Part de bénéficiaires d'une aide au logement 2024_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de jeunes non insérés (`{r} cor(data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de la population sans diplôme (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], use = "pairwise.complete.obs") |> round(2)`) ainsi que le niveau d'abstention (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], use = "pairwise.complete.obs") |> round(2)`). 
 
 - La part de la population bénéficiant d'une aide au logement est corrélée avec la pauvreté (évoquée précédemment) mais aussi avec la part des plus de 65 ans qui sont locataires de leur résidence principale (`{r} cor(data["Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM"], data["Part de bénéficiaires d'une aide au logement 2024_COM"], use = "pairwise.complete.obs") |> round(2)`).
 
-- La part de jeunes non-insérés est corrélée le taux de chômage et de pauvreté (déjà évoquées) mais aussi avec la part de la population sans diplômes (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], use = "pairwise.complete.obs") |> round(2)`).
+- La part de jeunes non insérés est corrélée avec les taux de chômage et de pauvreté (déjà évoqués) mais aussi avec la part de la population sans diplôme (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], use = "pairwise.complete.obs") |> round(2)`).
 
-- De son côté, la part de la population sans diplôme est corrélée avec le taux de chômage et de pauvreté ainsi qu'avec la part de jeunes non-insérés (déjà évoquées). De plus, la part de la population sans diplôme est également inversement corrélée à la part de la population détenant un diplôme supérieur (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`). Il existe également une corrélation avec le niveau d'abstention (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], use = "pairwise.complete.obs") |> round(2)`).
+- De son côté, la part de la population sans diplôme est corrélée avec les taux de chômage et de pauvreté ainsi qu'avec la part de jeunes non insérés (déjà évoquées). De plus, la part de la population sans diplôme est également inversement corrélée à la part de la population détenant un diplôme du supérieur (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`). Il existe également une corrélation avec le niveau d'abstention (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], use = "pairwise.complete.obs") |> round(2)`).
 
 - Enfin, l'abstention est fortement corrélée avec la variable indicatrice des DROM (`{r} cor(data$DROM_COM, data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], use = "pairwise.complete.obs") |> round(2)`).
 
@@ -563,7 +582,7 @@ Variables supprimées :
 
 - `chomage` ;
 
-- `aides_logement` ; 
+- `aide_logement` ; 
 
 - `NEET` ; 
 
@@ -611,6 +630,7 @@ as.data.frame(as.table(correlation_final)) |>
   labs(x = NULL, y = NULL, fill = "Corrélation") +
   theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
 ```
+
 La règle qui avait été fixée est bien respectée ($|cor| < 0.7$), donc les variables du modèle final sont maintenant connues.
 
 ```{r}
@@ -661,7 +681,9 @@ rm(TOTAL, TOTAL_SANS_NA)
 
 ## Le modèle
 
-Le modèle doit prendre en compte le fait que les observations ne sont pas indépendantes du fait de variables à l'échelle de l'EPCI (`rural_EPCI` et `structures_sante`). Pour plus de détails, veuillez consulter le disclaimer sur l'usage de l'IA en annexe.
+\
+
+Le modèle doit prendre en compte le fait que les observations ne sont pas indépendantes du fait de variables à l'échelle de l'EPCI (`rural_EPCI` et `structures_sante`). De ce fait, il faut corriger l'écart-type estimé en prenant en compte la dépendance entre certaines observations. Pour plus de détails, veuillez consulter le disclaimer sur l'usage de l'IA en annexe.
 
 ```{r}
 data_model <- data |> 
@@ -750,7 +772,7 @@ rm(colinearite)
 ```
 
 Ce tableau regroupe les 5 variables pour lesquelles les valeurs rendues par la fonction `vif()` sont les plus élevées.
-La règle de la fonction `vif()` veut que si le nombre est inférieur à 5, on peut considérer qu'il n'y a pas de colinéarité. Si la valeur est comprise entre 5 et 10, alors il y a un léger risque de colinéarité et la variable est à surveiller. Nous pouvons donc écarter cette problématique car la `pauvrete` est une variable de contrôle. 
+La règle de la fonction `vif()` veut que, si le nombre est inférieur à 5, on puisse considérer qu'il n'y a pas de colinéarité. Si la valeur est comprise entre 5 et 10, alors il y a un léger risque de colinéarité et la variable est à surveiller. Nous pouvons donc écarter cette problématique car `pauvrete` est une variable de contrôle. 
 
 \
 
@@ -762,8 +784,8 @@ Tout d'abord, il est impossible de confirmer l'existence d'un lien entre la couv
 
 Concernant les coefficients significatifs au seuil de 5%, certains ont un signe qui n'a rien d'étonnant. En premier lieu, le fait d'avoir une part de jeunes élevée est positivement lié (`{r} round(coef(model)["P_0_24ans"], 2)`) à la couverture par la C2S-NP. Ensuite, `mono_et_autres` est positivement liée (`{r} round(coef(model)["mono_et_autres"], 2)`) à la couverture par la C2S-NP. Enfin, le coefficient de la variable `pauvrete` est également positif (`{r} round(coef(model)["pauvrete"], 2)`). 
 
-D'autres signes peuvent être plus étonnants. En effet, `menage_prive` et `menage_HLM` sont négativement liées à la couverture (`{r} round(coef(model)["menage_prive"], 2)` et `{r} round(coef(model)["menage_HLM"], 2)`). Cela peut s'expliquer par le fait que les taux de pauvreté, de jeunes dans la population ainsi que de familles monoparentales sont fixés. Ainsi, cet indicateur mesure le fait d'avoir, en moyenne, une personne de plus dans le ménage (à l'échelle de la commune). Cet individu supplémentaire dans le ménage est probablement un adulte (car `P_0_24ans` fixé) et ne fais pas bouger le taux de pauvreté. Cette personne supplémentaire pourrait constituer un supplément de ressources qui permettrais de diminuer la couverture. En effet, le ménage peut devenir non-éligible à la C2S-NP (tout en restant sous le seuil de pauvreté). 
-Enfin, le signe du coefficient de locataires_65ans est également étonnant (`{r} round(coef(model)["locataires_65ans"], 2)`). Cela est une nouvelle fois dû au fait que les autres variables sont fixées. Cette variable mesure la part des ménages de 65 ans et plus locataires de leur résidence principale. Il s'agit donc peut-être d'un indicateur de la pauvreté chez les plus âgés. Or, si le minimum vieillesse ne permet pas de sortir de la pauvreté, il se trouve au-dessus du plafond de ressources de la C2S-NP. Ainsi, entre deux communes au taux de pauvreté similaire, celle qui a davantage de personnes âgées pauvres (donc souvent non éligibles) pourrait avoir une couverture plus faible.
+D'autres signes peuvent être plus étonnants. En effet, `menage_prive` et `menage_HLM` sont négativement liées à la couverture (`{r} round(coef(model)["menage_prive"], 2)` et `{r} round(coef(model)["menage_HLM"], 2)`). Cela peut s'expliquer par le fait que les taux de pauvreté, de jeunes dans la population ainsi que de familles monoparentales sont fixés. Ainsi, cet indicateur mesure le fait d'avoir, en moyenne, une personne de plus dans le ménage (à l'échelle de la commune). Cet individu supplémentaire dans le ménage est probablement un adulte (car `P_0_24ans` est fixée) et ne fait pas bouger le taux de pauvreté. Cette personne supplémentaire pourrait constituer un supplément de ressources qui permettrait de diminuer la couverture. En effet, le ménage peut devenir non éligible à la C2S-NP (tout en restant sous le seuil de pauvreté). 
+Enfin, le signe du coefficient de `locataires_65ans` est également étonnant (`{r} round(coef(model)["locataires_65ans"], 2)`). Cela est une nouvelle fois dû au fait que les autres variables sont fixées. Cette variable mesure la part des ménages de 65 ans et plus locataires de leur résidence principale. Il s'agit donc peut-être d'un indicateur de la pauvreté chez les plus âgés. Or, si le minimum vieillesse ne permet pas de sortir de la pauvreté, il se trouve au-dessus du plafond de ressources de la C2S-NP. Ainsi, entre deux communes au taux de pauvreté similaire, celle qui a davantage de personnes âgées pauvres (donc souvent non éligibles) pourrait avoir une couverture plus faible.
 
 \
 
@@ -771,13 +793,13 @@ Cependant, les variables qui nous intéressent le plus sont bien les variables d
 
 Parmi elles, il est impossible de dire s'il existe un lien entre la couverture par la C2S-NP et `seuls_75ans` ainsi que `acces_faible`. 
 
-Commençons par les coefficients positifs. À besoins fixés, plus la part de diplômés du supérieur est élevée dans la population, plus la couverture est élevée (`{r} round(coef(model)["diplome_sup"], 2)`). Il s'agit peut-être du fait que, toutes choses égales par ailleurs, des individus plus diplômés ont une meilleure connaissance des institutions et des démarches réalisables. Concernant, l'accès aux soins élevé, il est mesuré comparativement à l'accès aux soins moyen. Ainsi, une commune qui a un accès aux soins élevé dispose, toutes choses égales par ailleurs, d'une couverture plus élevée (par rapport à une commune avec un accès aux soins moyen) de `{r} round(coef(model)["acces_eleve"], 2)` points de pourcentage. 
+Commençons par les coefficients positifs. À besoins fixés, plus la part de diplômés du supérieur est élevée dans la population, plus la couverture est élevée (`{r} round(coef(model)["diplome_sup"], 2)`). Il s'agit peut-être du fait que, toutes choses égales par ailleurs, des individus plus diplômés ont une meilleure connaissance des institutions et des démarches réalisables. Concernant l'accès aux soins élevé, il est mesuré comparativement à l'accès aux soins moyen. Ainsi, une commune qui a un accès aux soins élevé dispose, toutes choses égales par ailleurs, d'une couverture plus élevée (par rapport à une commune avec un accès aux soins moyen) de `{r} round(coef(model)["acces_eleve"], 2)` points de pourcentage. 
 
-À présent, nous pouvons nous concentrer sur les coefficients négatifs C'est le cas pour les variables `immigres`, `rural_EPCI` et `structures_sante`. Pour ce qui est des deux premières, c'est un résultat logique. En effet, nous pouvons penser que les personnes immigrés (`{r} round(coef(model)["immigres"], 2)`) disposent de moins de connaissances sur les aides et démarches possibles. Concernant la ruralité, il est plausible que le fait de vivre dans un espace rural (`{r} round(coef(model)["rural_EPCI"], 2)`) conduit également à un éloignement institutionnel et à moins d'accès aux aides comme la C2S-NP. Enfin, le signe `structures_sante` est aussi étonnant. Il impliquerais que la présence de structures de soins, à besoins fixés, conduirait à une couverture plus faible (`{r} round(coef(model)["structures_sante"], 2)`). 
+À présent, nous pouvons nous concentrer sur les coefficients négatifs. C'est le cas pour les variables `immigres`, `rural_EPCI` et `structures_sante`. Pour ce qui est des deux premières, c'est un résultat logique. En effet, nous pouvons penser que les personnes immigrées (`{r} round(coef(model)["immigres"], 2)`) disposent de moins de connaissances sur les aides et démarches possibles. Concernant la ruralité, il est plausible que le fait de vivre dans un espace rural (`{r} round(coef(model)["rural_EPCI"], 2)`) conduise également à un éloignement institutionnel et à moins d'accès aux aides comme la C2S-NP. Enfin, le signe de `structures_sante` est aussi étonnant. Il impliquerait que la présence de structures de soins, à besoins fixés, conduise à une couverture plus faible (`{r} round(coef(model)["structures_sante"], 2)`). 
 
 \
 
-Enfin, la variable "mixte" `DROM_COM` est difficile a été interprétée comme l'expression claire d'un besoin ou d'une capacité d'accès. Cependant, il apparait clair qu'une commune située dans l'Outre-Mer (La Réunion), toutes choses égales par ailleurs, a une couverture supérieure de près de `{r} round(coef(model)["DROM_COM"], 2)` points de pourcentage à une commune située en métropole. Il peut aussi être intéressant de noter que le plafond de ressources pour obtenir la C2S-NP est plus élevé dans les territoires d'Outre-Mer. 
+Enfin, la variable "mixte" `DROM_COM` est difficile à interpréter comme l'expression claire d'un besoin ou d'une capacité d'accès. Cependant, il apparait clairement qu'une commune située en Outre-Mer (La Réunion), toutes choses égales par ailleurs, a une couverture supérieure de près de `{r} round(coef(model)["DROM_COM"], 2)` points de pourcentage à celle d'une commune située en métropole. Il peut aussi être intéressant de noter que le plafond de ressources pour obtenir la C2S-NP est plus élevé dans les territoires d'Outre-Mer. 
 
 \
 
@@ -801,7 +823,11 @@ rm(data_DROM)
 
 L'indicatrice `DROM_COM` ne contient que des communes de l'île de La Réunion. En effet, les autres observations issues d'Outre-Mer sont perdues car elles correspondent aux `NA` de la variable `pauvrete`. 
 
+\
+
 ## Vérifications par contrôles
+
+\
 
 ```{r}
 data_controles <- data_model |> 
@@ -848,17 +874,53 @@ data_frame(
 rm(var_acces, colonne)
 ```
 
+Significativité : \*\*\* p < 0,001 ; \*\* p < 0,01 ; \* p < 0,05.
+
+\
+
 J'ai élaboré trois modèles de contrôle. 
 
-Le premier modèle de contrôle remplace le taux de pauvreté (`pauvrete`) par le taux de chômage (`chomage`) puisque ces deux variables ont un coefficient de corrélation de `{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`. Cela permet de vérifier si l'effet estimé des variables d'accès n'est dû qu'aux variables de contrôle dont la pauvreté est l'une des plus importantes. 
+Le premier modèle de contrôle remplace le taux de pauvreté (`pauvrete`) par le taux de chômage (`chomage`) puisque ces deux variables ont un coefficient de corrélation de `{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`. Cela permet de vérifier si l'effet estimé des variables d'accès n'est dû qu'aux variables de contrôle, dont la pauvreté est l'une des plus importantes. 
 
-Le second modèle ajoute la part d'agriculteurs exploitants chez les 15-64 ans de la commune (`agriculteur`). J'ai décidé d'ajouter ce contrôle à cause d'un biais au sein des données. En effet, le taux de pauvreté prend en compte les agriculteurs mais `P_C2SNP` ne les prend pas en compte car la base de la CNAM ne contient que les assurés du régime général alors que les agriculteurs sont affiliés à la MSA. Ainsi, je craignais que l'effet de `rural_EPCI` soit sur-estimé car dans les communes rurales, les agriculteurs peuvent faire monter le taux de pauvreté (si l'on pose l'hypothèse qu'ils sont plus pauvres que le reste de la population) sans faire bouger la couverture par la C2S-NP. Ainsi, l'indicatrice `rural_EPCI` capturerait ce biais statistique de sous-recours. 
+Le second modèle ajoute la part d'agriculteurs exploitants chez les 15-64 ans de la commune (`agriculteur`). J'ai décidé d'ajouter ce contrôle à cause d'un biais au sein des données. En effet, le taux de pauvreté prend en compte les agriculteurs mais `P_C2SNP` ne les prend pas en compte car la base de la CNAM ne contient que les assurés du régime général alors que les agriculteurs sont affiliés à la MSA. Ainsi, je craignais que l'effet de `rural_EPCI` soit surestimé car, dans les communes rurales, les agriculteurs peuvent faire monter le taux de pauvreté (si l'on pose l'hypothèse qu'ils sont plus pauvres que le reste de la population) sans faire bouger la couverture par la C2S-NP. L'indicatrice `rural_EPCI` capturerait alors ce biais statistique. 
 
-Le dernier modèle contrôle la validité des conclusions en ne prenant en compte que les communes de France métropolitaine et est retirant les communes d'Outre-Mer. 
+Le dernier modèle contrôle la validité des conclusions en ne prenant en compte que les communes de France métropolitaine et en retirant les communes d'Outre-Mer. 
 
-# Conclusion
+\
 
-Le résultat le plus solide de ce travail de recherche est donné par le coefficient de la variable `rural_EPCI`
+# Conclusion et limites
+
+\
+
+Le résultat le plus solide de ce travail de recherche est donné par le coefficient de la variable `rural_EPCI`. En effet, à besoins fixés, les communes se trouvant dans un EPCI rural ont en moyenne un taux de couverture par la C2S-NP inférieur de `{r} round(abs(coef(model_chomage)["rural_EPCI"]), 3)` à `{r} round(abs(coef(model_metropole)["rural_EPCI"]), 3)` point de pourcentage. Ce résultat est significatif dans le modèle principal mais aussi dans les trois modèles de contrôle. 
+
+D'un autre côté, je suis moins catégorique en ce qui concerne `immigres`, `diplome_sup`, `acces_eleve` et `structures_sante`. Ces quatre variables sont significatives dans le modèle original ainsi que dans les modèles de contrôle "Agriculteurs" et "Métropole" et leur signe reste le même. Cependant, dans le modèle de contrôle "Chômage", ces quatre variables ne sont plus significatives et le signe de `diplome_sup` et de `structures_sante` va jusqu'à changer. 
+
+Le point sur lequel nous pouvons être plus affirmatifs repose donc sur `rural_EPCI`. Il semble qu'il existe bien une différence de couverture (à besoins fixés) par la Complémentaire Santé Solidaire entre les communes rurales et urbaines. 
+
+Nous pouvons tout de même penser que le fait d'avoir une plus grande proportion de diplômés du supérieur (`diplome_sup`) et un accès plus élevé aux soins (`acces_eleve`) par rapport à un accès moyen est positivement lié au niveau de couverture par la C2S-NP (à besoins fixés). 
+
+\
+
+Cette étude présente quelques défauts (dont certains ont déjà été évoqués) : 
+
+- les villages en sont absents ;
+
+  $\rightarrow$ Ils ne sont pas présents dans la base de la CNAM qui ne contient que les communes irisées
+
+\
+
+- les observations portent sur des communes et non sur des personnes ; 
+
+  $\rightarrow$ Il est impossible de tirer des conclusions sur les choix des individus eux-mêmes, on ne peut que faire des hypothèses sur leur comportement
+
+\
+
+- on ne mesure que la couverture et non le recours.
+
+  $\rightarrow$ Pour pouvoir mesurer le recours, il faudrait avoir accès au nombre d'individus éligibles. Avec le nombre d'éligibles, nous pourrions estimer le non-recours (sous forme de taux) et l'expliquer par un modèle économétrique
+
+{{< pagebreak >}}
 
 ::: {#appendix-count}
 
@@ -866,12 +928,7 @@ Le résultat le plus solide de ce travail de recherche est donné par le coeffic
 #set heading(numbering: none)
 ```
 
-\
-
-# Annexe
-
-
-## Usage de l'IA 
+# Annexe - usage de l'IA
 
 \
 

@@ -1,10 +1,10 @@
 Le sous-dossier ".\data\derived" (contenant les données nettoyées) est 
 fourni dans le repository mais sinon, il est possible de le recréer en lançant 
-les scripts 1 à 3 dans l'ordre (dossier .\scripts). La dossier `.\scripts` 
+les scripts 1 à 3 dans l'ordre (dossier .\scripts). Le dossier `.\scripts` 
 contient les trois scripts à lancer pour transformer et nettoyer les bases de 
-données de XLSX à CSV (script 1), pour recontruire la base de données de travail 
+données de XLSX à CSV (script 1), pour reconstruire la base de données de travail 
 (nommée `communes_c2s.csv` dans le répertoire et `data` dans le code) ainsi que 
-la base des communes perdues (script 2), et pour contruire la table des 
+la base des communes perdues (script 2), et pour construire la table des 
 indicateurs contenant la source, l'année et d'autres informations sur les 
 variables importées depuis l'Observatoire des Territoires (script 3). 
 
