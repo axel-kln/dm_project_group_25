@@ -327,7 +327,7 @@ Using percentage values is far easier for comparative analysis.
 #| message: false
 data |> 
   filter(!is.na(P_C2SP)) |> 
-  pivot_longer(cols = c(P_C2SNP,P_C2SP), names_to = "Type de C2S", values_to = "Part de la population couverte") |> 
+  pivot_longer(cols = c(P_C2SNP,P_C2SP), names_to = "Type de C2S", values_to = "Part de la population couverte") |>
   ggplot(aes(x = `Part de la population couverte`, fill = `Type de C2S`)) + 
   geom_histogram(alpha = 0.5, position = "identity") + 
   geom_rug(aes(colour = `Type de C2S`)) + 
