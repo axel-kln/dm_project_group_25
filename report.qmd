@@ -21,6 +21,8 @@ library(dplyr)
 library(ggplot2)
 library(lmtest)
 library(sandwich)
+library(tidyr)
+library(car)
 ```
 
 ```{r}
@@ -31,6 +33,8 @@ communes_perdues <- vroom(here("data", "derived", "communes_perdues.csv"))
 
 # Question de recherche
 \
+
+Mon projet porte sur la Complémentaire Santé Solidaire. Il s'agit d'une complémentaire santé publique destinée aux personnes disposant de peu de ressources. Cette complémentaire prend en charge le ticket modérateur et interdit aux professionnels de santé de facturer des dépassements d'honoraires aux personnes couvertes. Cette couverture publique a la particularité de pouvoir être totalement gratuite ou participative (montant maximum de 1€ par jour et par personne). 
 
 Nous savons par la Drees (service statistique du Ministère de la Santé, estimation datant de 2021) qu’à l’échelle nationale, le non-recours à la Complémentaire Santé Solidaire (C2S) est d’environ 44% (31% pour la C2S gratuite et 66% pour la C2S participative). Mais la Drees n'a réalisé qu'une enquête qualitative sur les raisons pour lesquelles ce phénomène d'ampleur existe : [lien vers le site de la Drees](https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/les-dossiers-de-la-drees/le-recours-et-le-non-recours-la).
 
@@ -78,7 +82,6 @@ Cependant, voici la liste des différentes sources :
   - les revenus des Français à la commune 2021 : [*datagouv (Géoptis), 2021*](https://www.data.gouv.fr/datasets/revenu-des-francais-a-la-commune/reuses_and_dataservices).
 
 \
-\
 
 ```{=typst}
 #set par(justify: false)
@@ -86,6 +89,8 @@ Cependant, voici la liste des différentes sources :
 ```{r}
 #| message: false
 #| warning: false
+#| label: tbl-fusions
+#| tbl-cap: "*Récapitulatif des opérations de fusions des bases de données*"
 #| tbl-colwidths: [16, 16, 18, 10, 14, 26]
 taux_c2s <- vroom(here("data", "raw", "beneficiaires_CNAM_01-01-2023_Iris_csv", "data_CNAM2023_COM.csv"))
 revenus_communes <- vroom(here("data", "raw", "revenu-des-francais-a-la-commune-1765372688826.csv")) |> 
@@ -125,7 +130,8 @@ resume_data <- data_frame(
   "Pertes" = c("", nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% revenus_communes$`Code géographique`), rep(nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% data_1$Code), 9), nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% type_COM$Code), nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% table_communes$CODGEO), nrow(taux_c2s) - sum(epci_cnam %in% data_EPCI$Code), nrow(taux_c2s) - sum(epci_cnam %in% type_EPCI$Code), nrow(taux_c2s) - nrow(data)), 
   "Modalité de fusion" = c("", "left_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", "inner_join", ""), 
   "Clé de fusion" = c("", "Code géographique (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "Code (renommé CODGEO)", "CODGEO", "Code (renommé CODEPCI)", "Code (renommé CODEPCI)", "")
-)
+) |>
+  knitr::kable(align = "lrcccr")
 resume_data
 ```
 ```{=typst}
@@ -135,8 +141,10 @@ resume_data
 Nous pouvons constater qu'entre la base initiale (`taux_c2s`) qui regroupe les données de la CNAM concernant la couverture par la C2S-NP pour les `{r} nrow(taux_c2s)` communes irisées, et la base finale (`data`), il y a `{r} nrow(taux_c2s) - nrow(data)` communes perdues. Cependant, seules 4 communes sont "réellement" perdues. En effet, `{r} communes_perdues |> filter(arrondissement == TRUE) |> nrow()`
 de ces observations perdues sont en réalité des arrondissements de Paris, Lyon et Marseille. Mais les villes entières (comme agrégation des arrondissements) de Paris, Lyon et Marseille sont bien présentes dans la base finale. 
 
-Preuve : 
+
 ```{r}
+#| label: tbl-metropoles
+#| tbl-cap: "*Preuve de la présence de Paris, Lyon et Marseille dans la base de travail*"
 data |> 
   filter(LIBGEO %in% c("Paris", "Lyon", "Marseille")) |> 
   select(CODGEO, LIBGEO, CODEPCI, LIBEPCI) |> 
@@ -154,6 +162,8 @@ communes_perdues |>
   select(CODGEO)
 ```
 ```{r}
+#| label: tbl-communes_perdues
+#| tbl-cap: "*Liste des communes perdues (autres que les arrondissements)*"
 communes_perdues_4 <- data_frame(
   communes_perdues |> 
   filter(arrondissement == FALSE) |> 
@@ -173,6 +183,8 @@ Concernant les autres communes, elles sont perdues du fait d'un changement de co
 
 Ainsi ma base de travail dispose des caractéristiques suivantes : 
 ```{r}
+#| label: tbl-nombres
+#| tbl-cap: "*Nombre de municipalités, d'EPCI et de variables dans la base de travail*"
 data |> 
   summarise("Nombre de municipalités" = nrow(data), "Nombre d'EPCI" = n_distinct(CODEPCI), "Nombre de variables" = ncol(data))
 ```
@@ -185,6 +197,8 @@ Bien que le découpage géographique soit celui de 2026, les données ont été 
 
 Suite au feedback, la question de recherche est loin d'être la seule partie du projet à avoir changé. 
 
+\
+
 ### Données et jointures
 
 - La table des communes de l'Insee dont je me servais était celle de 2023, j'utilise maintenant celle de 2026 afin d'avoir le même découpage géographique que l'Observatoire des Territoires (exemple : la ville de Thionville avait été perdue car son EPCI a changé au 1er janvier 2026) ; 
@@ -196,6 +210,8 @@ Suite au feedback, la question de recherche est loin d'être la seule partie du 
 - Les fichiers Excel ont été convertis une fois pour toutes en fichiers CSV. 
 
 Le résultat de ces modifications (surtout des deux premières) est le passage d'une base de travail regroupant 1868 communes à une base en réunissant `{r} nrow(data)` à présent. De plus, tous les fichiers inutilisés ont été supprimés du projet. Une autre modification vient de la suppression de la colonne du "rapport interdécile D9/D1" dans la base des revenus car elle contenait des valeurs invalides. Enfin, les `_x000d_` ont été nettoyés de la base.
+
+\
 
 ### Nouvelles variables
 
@@ -213,6 +229,10 @@ Cependant, de nouvelles variables (principalement des indicatrices) ont été cr
 
 - La part des ménages dont la famille principale est une famille monoparentale `mono_et_autres` (car la variable que l'Observatoire avait fournie semblait erronée, pour plus de détails, voir le document phase_2.pdf).
 
+Un point d'importance : la variable `mono_et_autres` prend en compte les ménages dont la famille principale est un parent seul, mais aussi les ménages classés comme "autres sans famille" par l’INSEE (ex : la colocation). Ainsi, je vais supposer que les autres formes de ménages sont suffisamment petites en proportion et que `mono_et_autres` est une bonne approximation de la part des ménages dont la famille principale est monoparentale. Tous les détails concernant cette variable sont présentés dans la Phase 2 corrigée. 
+
+\
+
 ### Organisation du projet
 
 Le dossier `.\data` a été divisé en trois sous-dossiers : 
@@ -224,6 +244,8 @@ Le dossier `.\data` a été divisé en trois sous-dossiers :
 - `.\data\reproducibility` qui contient les fichiers au format AST permettant de reproduire l'export sur le site de l'Observatoire des Territoires. 
 
 De plus, un document `README.md` a également été ajouté dans le projet conformément aux consignes. Par ailleurs, le disclaimer sur l'usage de l'IA était précédemment intégré directement dans le document de la Phase 2. Il est maintenant dans un fichier à part entière `disclaimer_AI.md`. Enfin, un dossier `.\scripts` a été créé pour reproduire le nettoyage des données.
+
+\
 
 ### Autres modifications
 
@@ -237,9 +259,512 @@ De plus, un document `README.md` a également été ajouté dans le projet confo
 
 \
 
+```{r}
+rm(communes_perdues, communes_perdues_4, data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8, data_9, data_EPCI, resume_data, revenus_communes, table_communes, taux_c2s, type_COM, type_EPCI, epci_cnam)
+```
+
 # Analyse des données
 
+```{r}
+#| message: false
+#| label: fig-c2s_pauvre
+#| fig-cap: "*Part de bénéficiaires de la C2S-NP par commune en fonction du taux de pauvreté en 2023*"
+data |> 
+  filter(!is.na(`Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`)) |> 
+  ggplot(aes(x = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, y = P_C2SNP)) + 
+  geom_point(alpha = 0.3) + 
+  geom_smooth(method = "lm", colour = "red") + 
+  labs(x = "Taux de pauvreté (%)", y = "Part de bénéficaires de la C2S-NP (%)") + 
+  theme(axis.title = element_text(size = 9))
+```
 
+Nous pouvons constater, grâce à ce graphique, que pour un même taux de pauvreté, il peut exister de forts écarts de couverture entre les communes de la base de données. Tout l'intérêt de mon projet consiste à vérifier si ces écarts de recours à besoin identique peuvent être expliqués par des variables d'accès. 
+
+\
+
+## Variables du modèle 
+
+La variable expliquée `P_C2SNP` correspond à part des assurés du régime général d'assurance maladie qui bénéficient de la C2S-NP. Autrement dit, la variable expliquée est la couverture par la C2S-NP au niveau des communes.
+
+Les variables de besoins. Ce sont les variables qui explique que l'individu ait besoin de se couvrir. La pauvreté a été présentée dans le propos liminaire de cette partie mais il y a aussi d'autres variables qui entrent en jeu : 
+
+
+- `pauvrete` = Taux de pauvreté (seuil à 60% du revenu médian) en 2023 (par commune)
+  
+  $\rightarrow$ Comme cela a été évoqué précédemment, c'est la principale variable de besoin étant donné que la C2S-NP est exclusivement destinée aux personnes en situation de pauvreté
+
+\
+
+- `mortalité` = Taux de mortalité calculé entre 2017 et 2023 (par commune) 
+  
+  $\rightarrow$ Cet indicateur reste toutefois lié à la structure de la population et notamment à la pyramide des âges donc il n'est pas une représentation parfaite de l'état de santé de la population 
+
+\
+
+- `P_0_24ans` = Part des assurés du régime général d'assurance maladie ont moins de 24 ans en 2023 (par commune)
+
+- `P_60_etplus` = Part des assurés du régime général d'assurance maladie ont plus de 60 ans en 2023 (par commune)
+  
+  $\rightarrow$ L'âge est un facteur important à la fois du niveau de revenus mais aussi et surtout, de l'état de santé
+
+\
+
+- `menage_prive` = Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre en 2023 (par commune)
+
+- `menage_HLM` = Taille moyenne des ménages des résidences principales HLM louées vides en 2023 (par commune)
+
+  $\rightarrow$ Nous pouvons estimer que plus un ménage est de taille importante dans une résidence principale louée dans le secteur libre ou en HLM, plus le risque de précarité est important et plus les besoins de santé peuvent l'être également (notamment si l'on suppose que les ménages de grande taille sont composés de familles avec beaucoup d'enfants)
+
+\
+  
+- `mono_et_autres` = Part des ménages dont la famille principale est une famille monoparentale (ou autres sans famille) en 2023 (par commune)
+
+  $\rightarrow$ Les familles monoparentales sont particulièrement intéressantes car elles se situent dans la zone de vulnérabilité (et parfois même de désaffiliation) au sens du sociologue Robert CASTEL. Il caractérise la zone de vulnérabilité comme une situation de précarité professionnelle et financière mais aussi comme une situation de précarité sociale avec un affaiblissement du réseau de soutien. Cela peut amener, dans une perspective assez extensive, à considérer cette variable comme une variable d'accès (ce que nous ne ferons toutefois pas)
+
+\
+
+- `suroccupation` = Part des logements sur-occupés hors studios d'une seule personne en 2021 (par commune) 
+
+  $\rightarrow$ Cette variable rejoint dans une certaine mesure celle de la taille des ménages 
+
+\
+
+- `locataires_65ans` = Part des ménages de 65 ans et plus locataires de leur résidence principale en 2023 (par commune)
+
+  $\rightarrow$ S'il est vrai que les personnes de plus de 65 ans sont majoritairement aisées dans la population, j'estime que cette variable pourrait servir de proxy au niveau de richesse des plus âgés (en effet, pour les personnes de plus de 65 ans aujourd'hui, ne pas être propriétaire de son logement est minoritaire)
+
+\
+
+- `precarite_energie` = Part des ménages en précarité énergétique logement par niveau de vie en 2022 (par commune)
+
+\
+
+- `QPV` = Part de la population municipale résidant en Quartiers Prioritaires de la politique de la Ville en 2024 (par commune)
+
+\
+
+- `ouvriers` = Part des "ouvriers" chez les 15-64 ans en 2023 (par commune)
+
+\
+
+- `emploi_precaire` = Part des salariés de 15-64 ans en emploi précaire en 2023 (par commune)
+
+  $\rightarrow$ Cette variable est intéressante car elle cible la part des salariés (et non des actifs) en emploi précaire. Or, le terme de "salariés" a son importance. En effet, ici, l'emploi précaire désigne les formes d'emploi salarié qui ne sont pas des Contrats à Durée Indéterminée (CDI). Cependant, une personne peut avoir un emploi précaire au sens de l'INSEE (CDD, intérim, apprentissage, etc) tout en bénéficiant de la mutuelle d'entreprise (obligatoire depuis 2016). Cette variable peut donc incarner un besoin (notamment financier) mais en même temps être une variable d'accès (jouant négativement ici). Ainsi, je pense que la corrélation entre emploi précaire et couverture par la C2S-NP n'est pas aussi forte que l'on peut le penser. 
+
+\
+
+- `chomage` = Taux de chômage des 15-64 ans en 2023 (par commune)
+
+\
+
+- `NEET` = Part des jeunes non insérés (ni en emploi, ni scolarisés) en 2023 (par commune)
+
+\
+
+- `sans_diplome` = Part des non diplomés parmi les 15 ans et plus non scolarisés en 2023 (par commune)
+
+\ 
+
+- `risque` = Variable indicatrice valant 1 si la commune est concernée par au moins l'un de ces risques en 2026 (Nucléaire, Industriel, Émission en surface de gaz de mine, Radon, Phénomène atmosphérique, Pollution des eaux, Feu de forêt) et 0 sinon 
+
+\
+
+Les variables d'accès. Ce sont les variables qui explique que l'individu, à besoin de couverture fixé, va souscrire ou non à la C2S-NP. Voici celles que j'ai sélectionné pour le modèle : 
+
+- `immigres` = Part des immigrés (définition au sens de l'INSEE) dans la population en 2023 (par commune)
+
+  $\rightarrow$ Je pense la part d'immigrés dans la population comme une variable d'accès. Selon moi, le fait d'être immigré est corrélé avec une méconnaissance de la vie institutionnelle, des aides qui nous destinées et des démarches à réaliser
+
+\
+
+- `seuls_75ans` = Part des personnes de 75 ans et plus vivant seules en 2023 (par commune)
+
+  $\rightarrow$ De la même façon que pour les part des immigrés dans la population, les personnes de plus de 75 ans ont souvent peu de connaissances sur les aides auxquelles elles peuvent prétendre et peuvent souffrir d'un isolement social (zone de vulnérabilité / désaffiliation) conduisant à ne pour recourir à une aide pour laquelle elles sont éligibles
+
+\
+
+- `reussite_brevet` = Taux de réussite au DNB 2024-2025 dans le public (par commune)
+
+- `diplome_sup` = Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés en 2023 (par commune)
+
+  $\rightarrow$ A niveau de revenu fixé, il me semble qu'une personne plus diplômée pourrait avoir une meilleure connsaissance des aides auxquelles elle est éligible ainsi que des démarches à réaliser
+
+\
+
+- `acces_faible` = Variable indicatrice valant 1 si la commune est considérée comme disposant d'une accessibilité aux soins de premier recours faible en 2021 et 0 sinon 
+
+- `acces_eleve` = Variable indicatrice valant 1 si la commune est considérée comme disposant d'une accessibilité aux soins de premier recours élevée en 2021 et 0 sinon
+
+\
+
+- `abstention` = Taux d'abstention au 1er tour des élections présidentielles de 2022 (par commune)
+
+  $\rightarrow$ Le taux d'abstention me semble pouvoir être un proxy des liens qui peuvent exister entre les individus et les administrations publiques. Ainsi, plus ce taux serait élevé, plus l'accès serait faible
+
+\
+
+- `rural_EPCI` = Variable indicatrice valant 1 si l'EPCI de la commune est rural et 0 sinon
+
+\
+
+- `structures_sante` = Nombre de structures de santé (Centre de santé, Maison de santé pluridisciplinaire, Médecin généraliste, Chirurgien dentiste, Infirmier, Pharmacie) pour 10 000 habitants au sein de l'EPCI en 2025 
+
+\
+
+Les variables difficilement classables. Il s'agit de variable qui peuvent à la fois témoigner d'un besoin de couverture mais aussi d'un accès à la couverture sans que je n'arrive à trancher.
+
+- `aide_logement` = Part de bénéficiaires d'une aide au logement en 2024 par commune
+
+  $\rightarrow$ Si j'ai d'abord considéré cette variable comme une variable de besoin, à présent, je me ravise. En effet, je ne peux m'empêcher de la voir comme une variable d'accès. Une personne bénéficiant déjà d'un aide au logement (qui sont majoritairement financées par les CAF) connait certainement mieux les démarches administratives et les aides qui peuvent être mobilisées
+
+\
+
+- `DROM_COM` = Variable indicatrice valant 1 si la commune est située dans l'Outre-Mer et 0 si elle est en métropole
+
+\
+
+## Analyse des variables du modèle
+
+```{r}
+#| warning: false
+variables_complet <- data |> 
+  select(P_C2SNP, P_0_24ans, P_60_etplus,
+         mortalite = `Taux de mortalité 2017-2023_COM`,
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         ouvriers = `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         chomage = `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         aide_logement = `Part de bénéficiaires d'une aide au logement 2024_COM`, 
+         NEET = `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM`, 
+         sans_diplome = `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         suroccupation = `Part des logements sur-occupés hors studios d'une seule personne 2021_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         precarite_energie = `Part des ménages en précarité énergétique logement par niveau de vie 2022_COM`, 
+         QPV = `QPV - Quartiers prioritaires de la politique de la ville 2024 : Part de la population municipale résidant en QPV_COM`, 
+         risque,
+         reussite_brevet = `Taux de réussite au DNB 2024-2025 Public_COM`, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         abstention = `Présidentielles - Taux d'abstention 2022 1er tour_COM`, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM)
+```
+
+
+D'abord, vérifions le nombre de valeurs manquantes pour les variables du modèle : 
+
+```{r}
+#| label: tbl-nb_na
+#| tbl-cap: "*Variables pour lesquels il y a des valeurs manquantes*"
+nb_na <- colSums(is.na(variables_complet))
+
+data_frame(
+  "Variables" = names(nb_na[nb_na > 0]), 
+  "Nombre de valeurs manquantes" = nb_na[nb_na > 0]
+) |> 
+  arrange(desc(`Nombre de valeurs manquantes`))
+
+rm(nb_na)
+```
+Les variables `QPV`, `reussite_brevet` et `precarite_energie` peuvent être retirées d'office. On ne peut pas retirer la variable `pauvrete` car elle est trop importante pour le modèle.
+
+
+Les variables proposées pour le modèle sont nombreuses et présentent des risques de colinéarité dus à leur corrélation. 
+
+Nous allons donc analyser les corrélations entre les variables pour sélectionner celles qui resteront dans le modèle final. 
+
+```{r}
+#| warning: false
+correlation_complet <- data |> 
+  select(P_C2SNP, P_0_24ans, P_60_etplus,
+         mortalite = `Taux de mortalité 2017-2023_COM`,
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         ouvriers = `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         chomage = `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         aide_logement = `Part de bénéficiaires d'une aide au logement 2024_COM`, 
+         NEET = `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM`, 
+         sans_diplome = `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         suroccupation = `Part des logements sur-occupés hors studios d'une seule personne 2021_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         abstention = `Présidentielles - Taux d'abstention 2022 1er tour_COM`, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM) |> 
+  cor(use = "pairwise.complete.obs") |> 
+  round(2)
+```
+```{r}
+#| warning: false
+#| label: fig-matrice
+#| fig-cap: "*Matrice des coefficients de corrélation*"
+#| fig-height: 8
+#| fig-width: 8
+as.data.frame(as.table(correlation_complet)) |> 
+  ggplot(aes(x = Var1, y = Var2, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), size = 2) +
+  scale_fill_gradient2(low = "blue", mid = "white", high = "red") +
+  scale_y_discrete(limits = rev) +
+  scale_x_discrete(position = "top") +
+  labs(x = NULL, y = NULL, fill = "Corrélation") +
+  theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
+```
+
+**Règle de décision (arbitraire) : la corrélation est problématique si $|cor| \geq 0.7$**
+
+Etant donné les coefficients de corrélation, il va fallois sélectionner des variables : 
+
+- La part des moins de 24 ans est inversement corrélée à la part des plus de 60 ans (`{r} cor(data$P_0_24ans, data$P_60_etplus, use = "pairwise.complete.obs") |> round(2)`). De son côté, la part des plus de 60 ans est fortement corrélée à la mortalité comme nous avons pu l'évoquer précédemment (`{r} cor(data["Taux de mortalité 2017-2023_COM"], data$P_60_etplus, use = "pairwise.complete.obs") |> round(2)`).
+
+- La part des ménages dont la famille principale est monoparentale ainsi que la part d'immigrés dans la population sont fortement corrélées avec la part des logements sur-occupés (respectivement `{r} cor(data["mono_et_autres"], data["Part des logements sur-occupés hors studios d'une seule personne 2021_COM"], use = "pairwise.complete.obs") |> round(2)` et `{r} cor(data["Part des immigrés dans la population 2023_COM"], data["Part des logements sur-occupés hors studios d'une seule personne 2021_COM"], use = "pairwise.complete.obs") |> round(2)`). 
+
+- Sans grande surprise, la part d'ouvriers dans la population des 15-64 ans est inversement corrélée à la part des diplômés du supérieur parmi les 15 ans et plus non scolarisés (`{r} cor(data[['Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM']], data["Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`). 
+
+- La variable de chômage est fortement corrélée avec le taux de pauvreté (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de jeunes non-insérés (`{r} cor(data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de la population sans diplôme (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`) ainsi que le niveau d'abstention (`{r} cor(data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`).
+
+- De la même façon, le taux de pauvreté est corrélé avec de nombreuses variables. Sa corrélation avec le taux de chômage a déjà été évoquée. Cependant, le taux de pauvreté est également corrélé avec la part de bénéficiaires d'une aide au logement (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Part de bénéficiaires d'une aide au logement 2024_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de jeunes non-insérés (`{r} cor(data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], use = "pairwise.complete.obs") |> round(2)`), la part de la population sans diplôme (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], use = "pairwise.complete.obs") |> round(2)`) ainsi que le niveau d'abstention (`{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], use = "pairwise.complete.obs") |> round(2)`). 
+
+- La part de la population bénéficiant d'une aide au logement est corrélée avec la pauvreté (évoquée précédemment) mais aussi avec la part des plus de 65 ans qui sont locataires de leur résidence principale (`{r} cor(data["Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM"], data["Part de bénéficiaires d'une aide au logement 2024_COM"], use = "pairwise.complete.obs") |> round(2)`).
+
+- La part de jeunes non-insérés est corrélée le taux de chômage et de pauvreté (déjà évoquées) mais aussi avec la part de la population sans diplômes (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM"], use = "pairwise.complete.obs") |> round(2)`).
+
+- De son côté, la part de la population sans diplôme est corrélée avec le taux de chômage et de pauvreté ainsi qu'avec la part de jeunes non-insérés (déjà évoquées). De plus, la part de la population sans diplôme est également inversement corrélée à la part de la population détenant un diplôme supérieur (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`). Il existe également une corrélation avec le niveau d'abstention (`{r} cor(data["Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM"], data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], use = "pairwise.complete.obs") |> round(2)`).
+
+- Enfin, l'abstention est fortement corrélée avec la variable indicatrice des DROM (`{r} cor(data$DROM_COM, data["Présidentielles - Taux d'abstention 2022 1er tour_COM"], use = "pairwise.complete.obs") |> round(2)`).
+
+\ 
+
+Variables supprimées :
+
+- `P_60_etplus` ; 
+
+- `suroccupation` ;
+
+- `sans_diplome` ; 
+
+- `ouvriers` ; 
+
+- `chomage` ;
+
+- `aides_logement` ; 
+
+- `NEET` ; 
+
+- `abstention`.
+
+
+```{r}
+#| warning: false
+correlation_final <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM) |> 
+  cor(use = "pairwise.complete.obs") |> 
+  round(2)
+```
+
+
+```{r}
+#| warning: false
+#| label: fig-matrice_corrige
+#| fig-cap: "*Matrice des coefficients de corrélation (corrigée)*"
+#| fig-height: 8
+#| fig-width: 8
+as.data.frame(as.table(correlation_final)) |> 
+  ggplot(aes(x = Var1, y = Var2, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), size = 2) +
+  scale_fill_gradient2(low = "blue", mid = "white", high = "red") +
+  scale_y_discrete(limits = rev) +
+  scale_x_discrete(position = "top") +
+  labs(x = NULL, y = NULL, fill = "Corrélation") +
+  theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
+```
+La règle qui avait été fixée est bien respectée ($|cor| < 0.7$), donc les variables du modèle final sont maintenant connues.
+
+```{r}
+#| warning: false
+variables_final <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM)
+```
+```{r}
+#| include: false
+TOTAL <- variables_final |> 
+  nrow()
+
+TOTAL_SANS_NA <- variables_final |> 
+  na.omit() |> 
+  nrow()
+```
+
+Cependant, il ne faut pas oublier que la variable `pauvrete` contient `{r} sum(is.na(data['Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM']))` valeurs manquantes. Ce sont des observations qui ne seront pas présentes dans le modèle. Il faut donc regarder combien de communes seront présentes dans notre modèle : 
+
+```{r}
+#| label: tbl-nb_obs
+#| tbl-cap: "*Nombre de communes*"
+data_frame(
+  "Nombre total de communes" = c("dans la base de données", "dans le modèle"), 
+  " " = c(TOTAL, TOTAL_SANS_NA)
+)
+
+rm(TOTAL, TOTAL_SANS_NA)
+```
+
+\
+
+## Le modèle
+
+Le modèle doit prendre en compte le fait que les observations ne sont pas indépendantes du fait de variables à l'échelle de l'EPCI (`rural_EPCI` et `structures_sante`). Pour plus de détails, veuillez consulter le disclaimer sur l'usage de l'IA en annexe.
+
+```{r}
+data_model <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM, 
+         CODEPCI)
+```
+```{r}
+model <- lm(P_C2SNP ~ . -CODEPCI, data = data_model)
+results <- coeftest(model, vcov = vcovCL, cluster = ~ CODEPCI)
+intervals <- coefci(model, vcov = vcovCL, cluster = ~ CODEPCI)
+```
+
+```{=typst}
+#set table(inset: (x: 5pt, y: 9pt))
+```
+```{r}
+#| label: tbl-model
+#| tbl-cap: "*Résultats du modèle de régression linéaire*"
+#| tbl-colwidths: [14, 17, 15, 5, 16, 10, 10, 13]
+p <- results[, "Pr(>|t|)"]
+data_frame(
+  "Variable" = rownames(results),
+  "Coefficient" = results[, "Estimate"],
+  " " = case_when(p < 0.001 ~ "\\*\\*\\*", 
+                  p < 0.01 ~ "\\*\\*", 
+                  p < 0.05 ~ "\\*", 
+                  .default = ""),
+  "Écart-type" = results[, "Std. Error"],
+  "IC bas" = intervals[, 1],
+  "IC haut" = intervals[, 2],
+  "p-value" = format.pval(round(results[, "Pr(>|t|)"], 3), eps = 0.001)
+) |> 
+  mutate(Type = case_when(
+    Variable == "(Intercept)" ~ "Constante", 
+    Variable %in% c("immigres", "seuls_75ans", "diplome_sup", "acces_faible", 
+                    "acces_eleve", "rural_EPCI", "structures_sante") ~ "Accès",
+    Variable == "DROM_COM" ~ "Mixte",
+    .default = "Besoin"
+  )) |> 
+  relocate(Type) |> 
+  arrange(match(Type, c("Constante", "Besoin", "Accès", "Mixte"))) |> 
+  knitr::kable(digits = 3, align = "llrlcccr")
+```
+```{=typst}
+#set table(inset: 6pt)
+```
+
+Note : `{r} nobs(model)` communes. R² = `{r} round(summary(model)$r.squared, 3)` ; R² ajusté = `{r} round(summary(model)$adj.r.squared, 3)`. 
+
+Significativité : \*\*\* p < 0,001 ; \*\* p < 0,01 ; \* p < 0,05. Les IC sont calculés à 95%.
+
+```{r}
+rm(p, results, intervals, correlation_complet, correlation_final)
+```
+
+\
+
+```{r}
+#| label: tbl-vif
+#| tbl-cap: Indicateur de colinéarité (VIF) pour 5 variables avec le VIF le plus élevé
+colinearite <- vif(model)
+
+data_frame(
+  Variable = names(colinearite),
+  VIF = colinearite
+) |> 
+  arrange(desc(VIF)) |> 
+  slice_max(VIF, n = 5) |> 
+  knitr::kable(digits = 1)
+```
+
+Ce tableau regroupe les 5 variables pour lesquelles les valeurs rendues par la fonction `vif()` sont les plus élevées.
+La règle de la fonction `vif()` veut que si le nombre est inférieur à 5, on peut considérer qu'il n'y a pas de colinéarité. Si la valeur est comprise entre 5 et 10, alors il y a un léger risque de colinéarité et la variable est à surveiller. Nous pouvons donc écarter cette problématique. 
+
+\
+
+**Toutes les analyses qui suivront sont à considérer "toutes choses égales par ailleurs" (ceteris paribus).**
+
+Nous allons nous appesantir quelques instants sur les variables de besoin. 
+
+Tout d'abord, il est impossible de confirmer l'existence d'un lien entre la couverture par la C2S-NP et la `mortalite`, l'`emploi_precaire` et le `risque`. 
+
+Concernant les coefficients significatifs au seuil de 5%, certains ont un signe qui n'a rien d'étonnant. En premier lieu, le fait d'être jeune est positivement lié (`{r} round(coef(model)["P_0_24ans"], 2)`) à la couverture par la C2S-NP. Ensuite, `mono_et_autres` est positivement liée (`{r} round(coef(model)["mono_et_autres"], 2)`) à la couverture par la C2S-NP. Enfin, le coefficient de la variable `pauvrete` est également positif (`{r} round(coef(model)["pauvrete"], 2)`). 
+
+D'autres signes peuvent être plus étonnants. 
+
+\
 
 # Conclusion
 
@@ -250,6 +775,8 @@ De plus, un document `README.md` a également été ajouté dans le projet confo
 ```{=typst}
 #set heading(numbering: none)
 ```
+
+\
 
 # Annexe
 
