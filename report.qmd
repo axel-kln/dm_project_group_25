@@ -828,14 +828,16 @@ colonne <- function(modele) {
                        p < 0.01 ~ "\\*\\*", 
                        p < 0.05 ~ "\\*", 
                        .default = "")
-  c(paste(round(coefs, 3), etoiles), nobs(modele))
+    c(paste(round(coefs, 3), etoiles), 
+    nobs(modele), 
+    round(summary(modele)$adj.r.squared, 3))
 }
 ```
 ```{r}
 #| label: tbl-controles
 #| tbl-cap: "*Coefficients des variables d'accès selon le modèle*"
 data_frame(
-  "Variable" = c(var_acces, "Communes"), 
+  "Variable" = c(var_acces, "Communes", "R² ajusté"),
   "Principal" = colonne(model), 
   "Chômage" = colonne(model_chomage), 
   "Agriculteurs" = colonne(model_agriculteur), 
@@ -846,11 +848,17 @@ data_frame(
 rm(var_acces, colonne)
 ```
 
+J'ai élaboré trois modèles de contrôle. 
 
+Le premier modèle de contrôle remplace le taux de pauvreté (`pauvrete`) par le taux de chômage (`chomage`) puisque ces deux variables ont un coefficient de corrélation de `{r} cor(data["Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM"], data["Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM"], use = "pairwise.complete.obs") |> round(2)`. Cela permet de vérifier si l'effet estimé des variables d'accès n'est dû qu'aux variables de contrôle dont la pauvreté est l'une des plus importantes. 
+
+Le second modèle ajoute la part d'agriculteurs exploitants chez les 15-64 ans de la commune (`agriculteur`). J'ai décidé d'ajouter ce contrôle à cause d'un biais au sein des données. En effet, le taux de pauvreté prend en compte les agriculteurs mais `P_C2SNP` ne les prend pas en compte car la base de la CNAM ne contient que les assurés du régime général alors que les agriculteurs sont affiliés à la MSA. Ainsi, je craignais que l'effet de `rural_EPCI` soit sur-estimé car dans les communes rurales, les agriculteurs peuvent faire monter le taux de pauvreté (si l'on pose l'hypothèse qu'ils sont plus pauvres que le reste de la population) sans faire bouger la couverture par la C2S-NP. Ainsi, l'indicatrice `rural_EPCI` capturerait ce biais statistique de sous-recours. 
+
+Le dernier modèle contrôle la validité des conclusions en ne prenant en compte que les communes de France métropolitaine et est retirant les communes d'Outre-Mer. 
 
 # Conclusion
 
-
+Le résultat le plus solide de ce travail de recherche est donné par le coefficient de la variable `rural_EPCI`
 
 ::: {#appendix-count}
 
