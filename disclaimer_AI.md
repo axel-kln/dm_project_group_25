@@ -1,3 +1,9 @@
+*Concernant l'usage de l'IA dans le document `exploration.qmd` (fichier de 
+brouillon), c'est le même que dans `report.qmd`. Je n'ai donc pas créé de partie 
+spécifique dans ce document pour ce brouillon.*
+
+--------------------------------------------------------------------------------
+
 ***Phase 1***
 
 #### Tools
@@ -141,15 +147,18 @@ CE QUE J'AI ECRIS"
 - "Le render typst donne un truc moche, regarde la capture d'écran" (capture 
 d'écran de mon ordinateur importée dans le chat)
 
---------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
 
-***Exploration***
+***Rapport***
 
 #### Tools
 
 Claude Opus 5.6 Moyen (payant - abonnement Pro)
 
 #### What AI was used for
+
+Dans le tableau `resume_data`, l'IA a codé la colonne "Communes de la CNAM 
+retrouvées" ainsi que `epci_cnam`. 
 
 Je m'en suis servi pour le tableau des coefficients de corrélation : je voulais 
 d'abord supprimer toutes les communes avec des `NA` mais je me suis rendu compte 
@@ -166,8 +175,42 @@ Dans la partie "ESSAI 2", c'est l'IA qui m'a fourni la partie `nb_na` car
 
 C'est l'IA qui m'a signalé que mes observations ne sont pas indépendantes du 
 fait de variables d'EPCI (plusieurs communes dans un même EPCI) donc elle/il m'a 
-fourni les fonctions `coeftest` et `coefci` pour pouvoir calculer les écarts-types 
-estimés corrigés.
+fourni les fonctions `coeftest` et `coefci` pour pouvoir calculer les 
+écarts-types estimés corrigés.
+
+C'est également l'IA qui m'a aidé pour la mise en page, notamment avec : 
+
+- l'ensemble des blocs ```{=typst}``` ;
+
+- `::: {#appendix-count} :::` ; 
+
+- `#| label: tbl-...` et `#| tbl-cap: ...` ; 
+
+- `#| label: fig-...` et `#| fig-cap: ...` ; 
+
+- `knitr::kable()`.
+
+L'en-tête du document a également était codée par l'IA : 
+
+`filters:`
+  
+  `- at: pre-quarto`
+  
+  `path: _extensions/andrewheiss/wordcount/wordcount.lua`
+
+`number-sections: true`
+
+`execute:`
+  
+  `echo: false`
+
+L'IA m'a aussi aidé pour la mise en page de la sortie du modèle. 
+
+C'est également l'IA qui m'a rappelé la fonction `unique()` pour le tableau des 
+DROM.
+
+Enfin, c'est aussi l'IA qui a codé `function(modele)` ainsi que le tableau 
+des contrôles.
 
 #### How the results were checked
 
@@ -178,30 +221,11 @@ le nombre de `NA` dans la base de données (visuellement).
 
 Exemples : 
 
+- "Il faut que je fasse une colonne avec le nombre d'observations que 
+l'on retrouve par rapport à la base initiale. Aide-moi" ;
+
 - "Comment faire pour ne retirer les NA qu'au cas par cas pour chaque 
-coefficient de corrélation calculé comme sur SAS ou Stata ?"
+coefficient de corrélation calculé comme sur SAS ou Stata ?" ;
 
 - "Je fais comment pour que le tableau des coefs de corrélations apparaisse 
-aussi dans le redering ?"
-
--------------------------------------------------------------------------------
-
-***Rapport***
-
-#### Tools
-
-Claude Opus 5.6 Moyen (payant - abonnement Pro)
-
-#### What AI was used for
-
-Dans le tableau `resume_data`, l'IA a codé la colonne "Communes de la CNAM 
-retrouvées" ainsi que `epci_cnam`. 
-
-#### How the results were checked
-
-`NA`
-
-#### Representative prompts
-
-Exemple : "Il faut que je fasse une colonne avec le nombre d'observations que 
-l'on retrouve par rapport à la base initiale. Aide-moi"
+aussi dans le redering ?".
