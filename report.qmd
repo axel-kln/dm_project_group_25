@@ -1,8 +1,10 @@
 ---
-title: "La Complémentaire Santé Solidaire (non-participative)"
+title: "La Complémentaire Santé Solidaire gratuite"
 subtitle: "DM Project Group 25 – [*GitHub repository link*](https://github.com/axel-kln/dm_project_group_25)"
 author: "Axel Klenne"
 format: typst
+toc: true
+toc-title: "Table des matières"
 filters:
   - at: pre-quarto
     path: _extensions/andrewheiss/wordcount/wordcount.lua
@@ -30,6 +32,8 @@ library(car)
 data <- vroom(here("data", "derived", "communes_c2s.csv"))
 communes_perdues <- vroom(here("data", "derived", "communes_perdues.csv"))
 ```
+
+{{< pagebreak >}}
 
 # Question de recherche
 
@@ -679,11 +683,57 @@ rm(TOTAL, TOTAL_SANS_NA)
 
 \
 
+## Statistiques descriptives 
+
+\
+
+```{r}
+#| label: tbl-stats_des
+#| tbl-cap: "*Statistiques descriptives des variables du modèle final*"
+#| tbl-colwidths: [22, 16, 16, 15, 15, 15]
+
+variables_final |> 
+  na.omit() |> 
+  pivot_longer(everything(), names_to = "Variable", values_to = "Valeurs") |> 
+  summarise("Moyenne" = mean(`Valeurs`), 
+            "Ecart-type" = sd(`Valeurs`), 
+            "Minimum" = min(`Valeurs`), 
+            "Médiane" = median(`Valeurs`), 
+            "Maximum" = max(`Valeurs`), 
+            .by = `Variable`) |> 
+  knitr::kable(digits = 2, align = "lccccc")
+```
+
+Note : l'unité de lecture est le pourcentage (%). Sauf pour : 
+
+- `mortalite` $\rightarrow$ en nombre de décès pour 1 000 habitants 
+
+- `menage_prive` et `menage_HLM` $\rightarrow$ en nombre moyen de personnes par ménage
+
+- `structures_sante` $\rightarrow$ en nombre de structures pour 10 000 habitants (échelle de l'EPCI)
+
+- `risque`, `acces_faible`, `acces_eleve`, `rural_EPCI` et `DROM_COM` étant des indicatrices, seuls la moyenne et l'écart-type sont pertinents
+
+\
+
 ## Le modèle
 
 \
 
-Le modèle doit prendre en compte le fait que les observations ne sont pas indépendantes du fait de variables à l'échelle de l'EPCI (`rural_EPCI` et `structures_sante`). De ce fait, il faut corriger l'écart-type estimé en prenant en compte la dépendance entre certaines observations. Pour plus de détails, veuillez consulter le disclaimer sur l'usage de l'IA en annexe.
+$$
+\begin{aligned}
+P\_C2SNP &= P\_0\_24ans + mortalite + menage\_prive + menage\_HLM + mono\_et\_autres \\
+&\quad +\ immigres + emploi\_precaire + pauvrete + locataires\_65ans + risque \\
+&\quad +\ diplome\_sup + seuls\_75ans + acces\_faible + acces\_eleve \\ 
+&\quad +\ rural\_EPCI + structures\_sante + DROM\_COM + \epsilon
+\end{aligned}
+$$
+
+\
+
+Le modèle doit prendre en compte le fait que les observations ne sont pas indépendantes du fait de variables à l'échelle de l'EPCI (`rural_EPCI` et `structures_sante`). En effet, les communes d'un même EPCI sont identiques pour ces deux variables et utiliser un modèle linéaire en appliquant `summary()` conduirant à être trop optimiste sur les effets des variables. De ce fait, il faut corriger les écarts-types estimés en prenant en compte la dépendance entre certaines observations (grâce à la fonction `coeftest()` qui réunit les communes en "clusters" d'EPCI).
+
+\
 
 ```{r}
 data_model <- data |> 
@@ -837,8 +887,8 @@ data_controles <- data_model |>
 data_metropole <- data_model |> 
   filter(DROM_COM == 0)
 
-model_chomage <- lm(P_C2SNP ~ . -CODEPCI, data = data_controles |> select(-c(pauvrete, agriculteur)))
-model_agriculteur <- lm(P_C2SNP ~ . -CODEPCI, data = data_controles |> select(-chomage))
+model_chomage <- lm(P_C2SNP ~ . -CODEPCI -pauvrete -agriculteur, data = data_controles)
+model_agriculteur <- lm(P_C2SNP ~ . -CODEPCI -chomage, data = data_controles)
 model_metropole <- lm(P_C2SNP ~ . -CODEPCI, data = data_metropole)
 ```
 
@@ -894,11 +944,9 @@ Le dernier modèle contrôle la validité des conclusions en ne prenant en compt
 
 Le résultat le plus solide de ce travail de recherche est donné par le coefficient de la variable `rural_EPCI`. En effet, à besoins fixés, les communes se trouvant dans un EPCI rural ont en moyenne un taux de couverture par la C2S-NP inférieur de `{r} round(abs(coef(model_chomage)["rural_EPCI"]), 3)` à `{r} round(abs(coef(model_metropole)["rural_EPCI"]), 3)` point de pourcentage. Ce résultat est significatif dans le modèle principal mais aussi dans les trois modèles de contrôle. 
 
-D'un autre côté, je suis moins catégorique en ce qui concerne `immigres`, `diplome_sup`, `acces_eleve` et `structures_sante`. Ces quatre variables sont significatives dans le modèle original ainsi que dans les modèles de contrôle "Agriculteurs" et "Métropole" et leur signe reste le même. Cependant, dans le modèle de contrôle "Chômage", ces quatre variables ne sont plus significatives et le signe de `diplome_sup` et de `structures_sante` va jusqu'à changer. 
+D'un autre côté, je suis moins catégorique en ce qui concerne `immigres`, `diplome_sup`, `acces_eleve` et `structures_sante`. Ces quatre variables sont significatives dans le modèle original ainsi que dans les modèles de contrôle "Agriculteurs" et "Métropole" et leur signe reste le même. Cependant, dans le modèle de contrôle "Chômage", trois de ces quatre variables ne sont plus significatives (`structures_sante` étant l'exception) et le signe de `structures_sante` va jusqu'à changer. 
 
 Le point sur lequel nous pouvons être plus affirmatifs repose donc sur `rural_EPCI`. Il semble qu'il existe bien une différence de couverture (à besoins fixés) par la Complémentaire Santé Solidaire entre les communes rurales et urbaines. 
-
-Nous pouvons tout de même penser que le fait d'avoir une plus grande proportion de diplômés du supérieur (`diplome_sup`) et un accès plus élevé aux soins (`acces_eleve`) par rapport à un accès moyen est positivement lié au niveau de couverture par la C2S-NP (à besoins fixés). 
 
 \
 
@@ -928,7 +976,162 @@ Cette étude présente quelques défauts (dont certains ont déjà été évoqu�
 #set heading(numbering: none)
 ```
 
-# Annexe - usage de l'IA
+# Annexes
+
+## Modèles de contrôle
+
+### Modèle dit de "chômage"
+
+\
+
+```{r}
+results_chomage <- coeftest(model_chomage, vcov = vcovCL, cluster = ~ CODEPCI)
+intervals_chomage <- coefci(model_chomage, vcov = vcovCL, cluster = ~ CODEPCI)
+```
+```{=typst}
+#set table(inset: (x: 5pt, y: 9pt))
+```
+```{r}
+#| label: tbl-model_chomage
+#| tbl-cap: "*Résultats du modèle de régression linéaire avec le chômage*"
+#| tbl-colwidths: [14, 17, 15, 5, 16, 10, 10, 13]
+p <- results_chomage[, "Pr(>|t|)"]
+data_frame(
+  "Variable" = rownames(results_chomage),
+  "Coefficient" = results_chomage[, "Estimate"],
+  " " = case_when(p < 0.001 ~ "\\*\\*\\*", 
+                  p < 0.01 ~ "\\*\\*", 
+                  p < 0.05 ~ "\\*", 
+                  .default = ""),
+  "Écart-type" = results_chomage[, "Std. Error"],
+  "IC bas" = intervals_chomage[, 1],
+  "IC haut" = intervals_chomage[, 2],
+  "p-value" = format.pval(round(results_chomage[, "Pr(>|t|)"], 3), eps = 0.001)
+) |> 
+  mutate(Type = case_when(
+    Variable == "(Intercept)" ~ "Constante", 
+    Variable %in% c("immigres", "seuls_75ans", "diplome_sup", "acces_faible", 
+                    "acces_eleve", "rural_EPCI", "structures_sante") ~ "Accès",
+    Variable == "DROM_COM" ~ "Mixte",
+    .default = "Besoin"
+  )) |> 
+  relocate(Type) |> 
+  arrange(match(Type, c("Constante", "Besoin", "Accès", "Mixte"))) |> 
+  knitr::kable(digits = 3, align = "llrlcccr")
+
+rm(p, results_chomage, intervals_chomage)
+```
+```{=typst}
+#set table(inset: 6pt)
+```
+
+Note : `{r} nobs(model_chomage)` communes. R² = `{r} round(summary(model_chomage)$r.squared, 3)` ; R² ajusté = `{r} round(summary(model_chomage)$adj.r.squared, 3)`. 
+
+Significativité : \*\*\* p < 0,001 ; \*\* p < 0,01 ; \* p < 0,05. Les IC sont calculés à 95%.
+
+\
+
+### Modèle dit des "agricultureurs"
+
+\
+
+```{r}
+results_agri <- coeftest(model_agriculteur, vcov = vcovCL, cluster = ~ CODEPCI)
+intervals_agri <- coefci(model_agriculteur, vcov = vcovCL, cluster = ~ CODEPCI)
+```
+```{=typst}
+#set table(inset: (x: 5pt, y: 9pt))
+```
+```{r}
+#| label: tbl-model_agri
+#| tbl-cap: "*Résultats du modèle de régression linéaire avec les agriculteurs*"
+#| tbl-colwidths: [14, 17, 15, 5, 16, 10, 10, 13]
+p <- results_agri[, "Pr(>|t|)"]
+data_frame(
+  "Variable" = rownames(results_agri),
+  "Coefficient" = results_agri[, "Estimate"],
+  " " = case_when(p < 0.001 ~ "\\*\\*\\*", 
+                  p < 0.01 ~ "\\*\\*", 
+                  p < 0.05 ~ "\\*", 
+                  .default = ""),
+  "Écart-type" = results_agri[, "Std. Error"],
+  "IC bas" = intervals_agri[, 1],
+  "IC haut" = intervals_agri[, 2],
+  "p-value" = format.pval(round(results_agri[, "Pr(>|t|)"], 3), eps = 0.001)
+) |> 
+  mutate(Type = case_when(
+    Variable == "(Intercept)" ~ "Constante", 
+    Variable %in% c("immigres", "seuls_75ans", "diplome_sup", "acces_faible", 
+                    "acces_eleve", "rural_EPCI", "structures_sante") ~ "Accès",
+    Variable == "DROM_COM" ~ "Mixte",
+    Variable == "agriculteur" ~ "Contrôle",
+    .default = "Besoin"
+  )) |> 
+  relocate(Type) |> 
+  arrange(match(Type, c("Constante", "Besoin", "Contrôle", "Accès", "Mixte"))) |> 
+  knitr::kable(digits = 3, align = "llrlcccr")
+
+rm(p, results_agri, intervals_agri)
+```
+```{=typst}
+#set table(inset: 6pt)
+```
+
+Note : `{r} nobs(model_agriculteur)` communes. R² = `{r} round(summary(model_agriculteur)$r.squared, 3)` ; R² ajusté = `{r} round(summary(model_agriculteur)$adj.r.squared, 3)`. 
+
+Significativité : \*\*\* p < 0,001 ; \*\* p < 0,01 ; \* p < 0,05. Les IC sont calculés à 95%.
+
+\ 
+
+### Modèle dit de la "métropole"
+
+\
+
+```{r}
+results_metropole <- coeftest(model_metropole, vcov = vcovCL, cluster = ~ CODEPCI)
+intervals_metropole <- coefci(model_metropole, vcov = vcovCL, cluster = ~ CODEPCI)
+```
+```{=typst}
+#set table(inset: (x: 5pt, y: 9pt))
+```
+```{r}
+#| label: tbl-model_metropole
+#| tbl-cap: "*Résultats du modèle de régression linéaire en ne gardant que la métropole*"
+#| tbl-colwidths: [14, 17, 15, 5, 16, 10, 10, 13]
+p <- results_metropole[, "Pr(>|t|)"]
+data_frame(
+  "Variable" = rownames(results_metropole),
+  "Coefficient" = results_metropole[, "Estimate"],
+  " " = case_when(p < 0.001 ~ "\\*\\*\\*", 
+                  p < 0.01 ~ "\\*\\*", 
+                  p < 0.05 ~ "\\*", 
+                  .default = ""),
+  "Écart-type" = results_metropole[, "Std. Error"],
+  "IC bas" = intervals_metropole[, 1],
+  "IC haut" = intervals_metropole[, 2],
+  "p-value" = format.pval(round(results_metropole[, "Pr(>|t|)"], 3), eps = 0.001)
+) |> 
+  mutate(Type = case_when(
+    Variable == "(Intercept)" ~ "Constante", 
+    Variable %in% c("immigres", "seuls_75ans", "diplome_sup", "acces_faible", 
+                    "acces_eleve", "rural_EPCI", "structures_sante") ~ "Accès",
+    .default = "Besoin"
+  )) |> 
+  relocate(Type) |> 
+  arrange(match(Type, c("Constante", "Besoin", "Accès"))) |> 
+  knitr::kable(digits = 3, align = "llrlcccr")
+
+rm(p, results_metropole, intervals_metropole)
+```
+```{=typst}
+#set table(inset: 6pt)
+```
+
+Note : `{r} nobs(model_metropole)` communes. R² = `{r} round(summary(model_metropole)$r.squared, 3)` ; R² ajusté = `{r} round(summary(model_metropole)$adj.r.squared, 3)`. 
+
+Significativité : \*\*\* p < 0,001 ; \*\* p < 0,01 ; \* p < 0,05. Les IC sont calculés à 95%.
+
+## Usage de l'IA 
 
 \
 

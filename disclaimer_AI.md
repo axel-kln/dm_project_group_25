@@ -4,7 +4,7 @@ spécifique dans ce document pour ce brouillon.*
 
 --------------------------------------------------------------------------------
 
-## ***Phase 1***
+### Phase 1
 
 #### Tools
 
@@ -27,7 +27,7 @@ détaillée des données ?"
 
 --------------------------------------------------------------------------------
 
-## ***1_convert_xlsx***
+### Script 1
 
 #### Tools
 
@@ -51,7 +51,7 @@ sous-dossier du dossier 'data'"
 
 --------------------------------------------------------------------------------
 
-## ***2_building_data***
+### Script 2
 
 #### Tools
 
@@ -75,7 +75,7 @@ sélectionner que ces communes ?"
 
 --------------------------------------------------------------------------------
 
-## ***3_indicators_table***
+### Script 3
 
 #### Tools
 
@@ -104,7 +104,7 @@ directement une base contenant les détails de chaque variables"
 
 --------------------------------------------------------------------------------
 
-## ***Phase 2***
+### Phase 2
 
 #### Tools
 
@@ -149,7 +149,7 @@ d'écran de mon ordinateur importée dans le chat)
 
 -------------------------------------------------------------------------------
 
-## ***Rapport***
+### Rapport
 
 #### Tools
 
@@ -190,7 +190,11 @@ C'est également l'IA qui m'a aidé pour la mise en page, notamment avec :
 
 - `{{< pagebreak >}}` ; 
 
-- `knitr::kable()`.
+- `{{< include disclaimer_AI.md >}}` ;
+
+- `knitr::kable()` ; 
+
+- la table des matières (`toc` et `toc-title`).
 
 L'en-tête du document a également été codé par l'IA : 
 
