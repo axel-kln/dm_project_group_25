@@ -270,9 +270,7 @@ De plus, un document `README.md` a également été ajouté dans le projet confo
 
 - Une description de quelques variables importantes ainsi qu'un tableau sur les détails de chaque indicateur de l'Observatoire (en annexe de la Phase 2) ; 
 
-- Des corrections sur le tableau contenant le nombre de lignes et de colonnes de toutes les bases de données ; 
-
-- La régression ratée a été supprimée. 
+- Des corrections sur le tableau contenant le nombre de lignes et de colonnes de toutes les bases de données.
 
 \
 
@@ -722,16 +720,17 @@ Note : l'unité de lecture est le pourcentage (%). Sauf pour :
 
 $$
 \begin{aligned}
-P\_C2SNP &= P\_0\_24ans + mortalite + menage\_prive + menage\_HLM + mono\_et\_autres \\
-&\quad +\ immigres + emploi\_precaire + pauvrete + locataires\_65ans + risque \\
-&\quad +\ diplome\_sup + seuls\_75ans + acces\_faible + acces\_eleve \\ 
-&\quad +\ rural\_EPCI + structures\_sante + DROM\_COM + \epsilon
+P\_C2SNP_i &= \beta_0 + \beta_1P\_0\_24ans_i + \beta_2mortalite_i + \beta_3menage\_prive_i + \beta_4menage\_HLM_i \\
+&\quad +\ \beta_5mono\_et\_autres_i + \beta_6immigres_i + \beta_7emploi\_precaire_i + \beta_8pauvrete_i \\
+&\quad +\ \beta_9locataires\_65ans_i + \beta_{10}risque_i + \beta_{11}diplome\_sup_i + \beta_{12}seuls\_75ans_i \\
+&\quad +\ \beta_{13}acces\_faible_i + \beta_{14}acces\_eleve_i + \beta_{15}rural\_EPCI_i \\
+&\quad +\ \beta_{16}structures\_sante_i + \beta_{17}DROM\_COM_i + \epsilon_i
 \end{aligned}
 $$
 
 \
 
-Le modèle doit prendre en compte le fait que les observations ne sont pas indépendantes du fait de variables à l'échelle de l'EPCI (`rural_EPCI` et `structures_sante`). En effet, les communes d'un même EPCI sont identiques pour ces deux variables et utiliser un modèle linéaire en appliquant `summary()` conduirant à être trop optimiste sur les effets des variables. De ce fait, il faut corriger les écarts-types estimés en prenant en compte la dépendance entre certaines observations (grâce à la fonction `coeftest()` qui réunit les communes en "clusters" d'EPCI).
+Le modèle doit prendre en compte le fait que les observations ne sont pas indépendantes du fait de variables à l'échelle de l'EPCI (`rural_EPCI` et `structures_sante`). En effet, les communes d'un même EPCI sont identiques pour ces deux variables et utiliser un modèle linéaire en appliquant `summary()` conduirait à être trop optimiste sur les effets des variables. De ce fait, il faut corriger les écarts-types estimés en prenant en compte la dépendance entre certaines observations (grâce à la fonction `coeftest()` qui réunit les communes en "clusters" d'EPCI).
 
 \
 
@@ -843,6 +842,22 @@ Cependant, les variables qui nous intéressent le plus sont bien les variables d
 
 Parmi elles, il est impossible de dire s'il existe un lien entre la couverture par la C2S-NP et `seuls_75ans` ainsi que `acces_faible`. 
 
+\
+
+```{r}
+#| label: tbl-acces
+#| tbl-cap: "*Nombre de communes selon le type d'accès au sein du modèle*"
+variables_final |> 
+  na.omit() |> 
+  summarise("Nombre de communes avec un accès faible" = sum(acces_faible), 
+            "Nombre de communes avec un accès élevé" = sum(acces_eleve)) |> 
+  knitr::kable(align = "cc")
+```
+
+Il est possible que le coefficient de `acces_faible` soit non-significatif à cause du petit nombre d'observations présentant cette caractéristique dans le modèle.
+
+\
+
 Commençons par les coefficients positifs. À besoins fixés, plus la part de diplômés du supérieur est élevée dans la population, plus la couverture est élevée (`{r} round(coef(model)["diplome_sup"], 2)`). Il s'agit peut-être du fait que, toutes choses égales par ailleurs, des individus plus diplômés ont une meilleure connaissance des institutions et des démarches réalisables. Concernant l'accès aux soins élevé, il est mesuré comparativement à l'accès aux soins moyen. Ainsi, une commune qui a un accès aux soins élevé dispose, toutes choses égales par ailleurs, d'une couverture plus élevée (par rapport à une commune avec un accès aux soins moyen) de `{r} round(coef(model)["acces_eleve"], 2)` points de pourcentage. 
 
 À présent, nous pouvons nous concentrer sur les coefficients négatifs. C'est le cas pour les variables `immigres`, `rural_EPCI` et `structures_sante`. Pour ce qui est des deux premières, c'est un résultat logique. En effet, nous pouvons penser que les personnes immigrées (`{r} round(coef(model)["immigres"], 2)`) disposent de moins de connaissances sur les aides et démarches possibles. Concernant la ruralité, il est plausible que le fait de vivre dans un espace rural (`{r} round(coef(model)["rural_EPCI"], 2)`) conduise également à un éloignement institutionnel et à moins d'accès aux aides comme la C2S-NP. Enfin, le signe de `structures_sante` est aussi étonnant. Il impliquerait que la présence de structures de soins, à besoins fixés, conduise à une couverture plus faible (`{r} round(coef(model)["structures_sante"], 2)`). 
@@ -942,11 +957,11 @@ Le dernier modèle contrôle la validité des conclusions en ne prenant en compt
 
 \
 
-Le résultat le plus solide de ce travail de recherche est donné par le coefficient de la variable `rural_EPCI`. En effet, à besoins fixés, les communes se trouvant dans un EPCI rural ont en moyenne un taux de couverture par la C2S-NP inférieur de `{r} round(abs(coef(model_chomage)["rural_EPCI"]), 3)` à `{r} round(abs(coef(model_metropole)["rural_EPCI"]), 3)` point de pourcentage. Ce résultat est significatif dans le modèle principal mais aussi dans les trois modèles de contrôle. 
+Le résultat le plus solide de ce travail de recherche est donné par le coefficient de la variable `rural_EPCI`. En effet, à besoins fixés, les communes se trouvant dans un EPCI rural ont en moyenne un taux de couverture par la C2S-NP inférieur de `{r} round(abs(coef(model_chomage)["rural_EPCI"]), 3)` à `{r} round(abs(coef(model_metropole)["rural_EPCI"]), 3)` point de pourcentage. Ce résultat est significatif dans le modèle principal mais aussi dans les trois modèles de contrôle. Cependant, le fait que le coefficient de `rural_EPCI` soit le plus faible (en valeur absolue) au sein du modèle de contrôle avec la part d'agriculteurs laisse penser que l'intuition concernant un effet surestimé de `rural_EPCI` était vraie. 
 
 D'un autre côté, je suis moins catégorique en ce qui concerne `immigres`, `diplome_sup`, `acces_eleve` et `structures_sante`. Ces quatre variables sont significatives dans le modèle original ainsi que dans les modèles de contrôle "Agriculteurs" et "Métropole" et leur signe reste le même. Cependant, dans le modèle de contrôle "Chômage", trois de ces quatre variables ne sont plus significatives (`structures_sante` étant l'exception) et le signe de `structures_sante` va jusqu'à changer. 
 
-Le point sur lequel nous pouvons être plus affirmatifs repose donc sur `rural_EPCI`. Il semble qu'il existe bien une différence de couverture (à besoins fixés) par la Complémentaire Santé Solidaire entre les communes rurales et urbaines. 
+Le point sur lequel nous pouvons être plus affirmatifs repose donc sur `rural_EPCI`. Il semble qu'il existe bien une différence de couverture (à besoins fixés) par la Complémentaire Santé Solidaire entre les communes ayant un EPCI rural et celles ayant un EPCI urbain. 
 
 \
 
@@ -1031,7 +1046,7 @@ Significativité : \*\*\* p < 0,001 ; \*\* p < 0,01 ; \* p < 0,05. Les IC sont c
 
 \
 
-### Modèle dit des "agricultureurs"
+### Modèle dit des "agriculteurs"
 
 \
 

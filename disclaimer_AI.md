@@ -188,7 +188,7 @@ C'est également l'IA qui m'a aidé pour la mise en page, notamment avec :
 
 - `#| label: fig-...` et `#| fig-cap: ...` ; 
 
-- `{{< pagebreak >}}` ; 
+- `{{{< pagebreak >}}}` ; 
 
 - `{{< include disclaimer_AI.md >}}` ;
 
