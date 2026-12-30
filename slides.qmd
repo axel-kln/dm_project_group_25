@@ -1,0 +1,53 @@
+---
+title: "La Complémentaire Santé Solidaire gratuite"
+subtitle: "DM Project Group 25 – [*GitHub repository link*](https://github.com/axel-kln/dm_project_group_25)"
+author: "Axel Klenne"
+format: 
+  revealjs: 
+    embed-resources: true
+    slide-number: true
+execute:
+  echo: false
+df-print: kable
+lang: fr
+---
+
+```{r}
+#| message: false
+library(dplyr)
+library(vroom)
+library(here)
+data <- vroom(here("data", "derived", "communes_c2s.csv"))
+```
+
+
+## Question and data
+
+Comment expliquer les différences de couverture par la C2S-NP entre des communes présentant des besoins similaires ?
+
+::: {style="font-size: 0.7em;"}
+```{r}
+data_frame(
+  "Variable expliquée" = c("P_C2SNP (CNAM)", "", "", "", ""),
+  "Variables de besoins" = c("P_0_24ans (CNAM)", "mortalite (Insee)", "pauvrete (Filosofi)", "risque (Gaspar - DDRM)", ""), 
+  "Variables d'accès" = c("immigres (Insee)", "seuls_75ans (Insee)", "acces_faible (IRDES - EHESP)", "structures_sante (Insee - BPE)", "rural_EPCI (Insee)")
+)
+```
+
+Unités d'analyse : communes irisées (majorité des communes de 10 000 et + habitants) et EPCI (`structures_sante` et `rural_EPCI`)
+
+Taille de la base finale : `{r} nrow(data)` observations
+
+:::
+
+## Matching 
+
+
+
+## Main result
+
+
+
+## Evidence and limits 
+
+

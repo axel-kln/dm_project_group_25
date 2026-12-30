@@ -256,3 +256,32 @@ aussi dans le redering ?" ;
 étoiles des variables d'accès pour les contrôles que j'avais énoncé (mettre 
 chômage au lieu de pauvreté, mettre la part d'agriculteurs en enfin, pour DROM 
 valant 0) ?".
+
+-------------------------------------------------------------------------------
+
+### Slides
+
+#### Tools
+
+Claude Opus 5.5 Moyen (payant - abonnement Pro)
+
+#### What AI was used for
+
+Pour la mise en page : 
+
+- `embed-resources: true` ;
+
+- `slide-number: true` ; 
+
+- `{style="font-size: 0.7em;"}`.
+
+#### How the results were checked
+
+
+
+#### Representative prompts
+
+Exemples : 
+
+- 
+
