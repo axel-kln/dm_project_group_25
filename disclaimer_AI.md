@@ -112,9 +112,6 @@ Claude Opus 5.5 Moyen (payant - abonnement Pro)
 
 #### What AI was used for
 
-Correction orthographique (pas de modifications, que ce soit ajout ou retrait 
-d'informations par rapport à ce que j'avais écrit conformément aux consignes).
-
 L'IA m'a permis de créer la variable `acces_soins` notamment grâce à 
 `as.numeric` (la variable `Typologie communale de l'accessibilité aux soins de 
 premier recours en France 2021` étant du texte, quand je récupérais le premier 
@@ -130,6 +127,9 @@ Face au problème de la variable des ménages dont la famille principale est
 monoparentale, c'est l'IA qui m'a conseillé d'utiliser les autres variables pour 
 obtenir une approximation (cependant, la vérification sur le site de l'INSEE 
 vient bien de moi).
+
+Corrections orthographiques (pas de modifications, que ce soit ajout ou retrait 
+d'informations par rapport à ce que j'avais écrit conformément aux consignes).
 
 #### How the results were checked
 
@@ -157,15 +157,12 @@ Claude Opus 5.6 Moyen (payant - abonnement Pro)
 
 #### What AI was used for
 
-Dans le tableau `resume_data`, l'IA a codé la colonne "Communes de la CNAM 
-retrouvées" ainsi que `epci_cnam`. 
+\
 
-Je m'en suis servi pour le tableau des coefficients de corrélation : je voulais 
-d'abord supprimer toutes les communes avec des `NA` mais je me suis rendu compte 
-que le tableau ainsi créé ne se basait que sur un petit nombre d'observations et 
-n'était donc pas représentatif. J'ai donc demandé à l'IA comment faire pour ne 
-retirer que les observations avec des `NA` deux à deux. L'IA m'a ainsi fourni : 
-`use = "pairwise.complete.obs"` qui m'a débloqué.
+*Codage :*
+
+Dans le tableau `resume_data`, codage de la colonne "Communes de la CNAM 
+retrouvées" ainsi que `epci_cnam`. 
 
 Par la suite, j'ai utilisé l'IA pour le script de la matrice des coefficients de 
 corrélation (l'IA a réalisé la totalité de ce script). 
@@ -173,10 +170,35 @@ corrélation (l'IA a réalisé la totalité de ce script).
 C'est aussi l'IA qui m'a fourni la partie `nb_na` car `count()` ne fonctionnait 
 pas. 
 
-C'est l'IA qui m'a signalé que mes observations ne sont pas indépendantes du 
-fait de variables d'EPCI (plusieurs communes dans un même EPCI) donc elle/il m'a 
-fourni les fonctions `coeftest` et `coefci` pour pouvoir calculer les 
-écarts-types estimés corrigés.
+C'est également l'IA qui m'a rappelé la fonction `unique()` pour le tableau des 
+DROM.
+
+Enfin, c'est aussi l'IA qui a codé `function(modele)` ainsi que le tableau 
+des contrôles.
+
+Pour le code inline suivant, l'IA m'a aussi renseigné : 
+``{r} round(coef(...)["..."], 3)``
+
+\
+
+*Méthode :*
+
+Je m'en suis servi pour le tableau des coefficients de corrélation : je voulais 
+d'abord supprimer toutes les communes avec des `NA` grâce à `na.omit()` mais je 
+me suis rendu compte que le tableau ainsi créé ne se basait que sur un petit 
+nombre d'observations (notamment à cause des 1 129 observations manquantes de 
+`QPV`) et n'était donc pas représentatif. J'ai donc demandé à l'IA comment faire 
+pour ne retirer que les observations avec des `NA` (deux à deux). L'IA m'a ainsi 
+fourni : `use = "pairwise.complete.obs"` qui m'a débloqué.
+
+C'est l'IA qui m'a signalé que mes observations ne sont pas indépendantes dans 
+le modèle du fait de variables d'EPCI (plusieurs communes dans un même EPCI) 
+donc elle/il m'a fourni les fonctions `coeftest` et `coefci` pour pouvoir 
+calculer les écarts-types estimés corrigés.
+
+\
+
+*Mise en page :*
 
 C'est également l'IA qui m'a aidé pour la mise en page, notamment avec : 
 
@@ -209,17 +231,6 @@ L'en-tête du document a également été codé par l'IA :
 `execute:`
   
   `echo: false`
-
-L'IA m'a aussi aidé pour la mise en page de la sortie du modèle. 
-
-C'est également l'IA qui m'a rappelé la fonction `unique()` pour le tableau des 
-DROM.
-
-Enfin, c'est aussi l'IA qui a codé `function(modele)` ainsi que le tableau 
-des contrôles.
-
-Pour le code inline suivant, l'IA m'a aussi renseigné : 
-``{r} round(coef(...)["..."], 3)``
 
 L'IA a aussi été utilisée pour la correction de l'orthographe.
 

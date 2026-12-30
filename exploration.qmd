@@ -726,31 +726,52 @@ data_model2 |>
        colour = "EPCI")
 ```
 
-
-# TESTS
+# ESSAI 3 - ajout RSA
 
 ```{r}
-data_model_test1 <- data |> 
-  select(P_C2SNP, P_0_24ans, 
+#| warning: false
+correlations_E3 <- data |> 
+  select(P_C2SNP, P_0_24ans, P_60_etplus, 
          mortalite = `Taux de mortalité 2017-2023_COM`, 
          menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
          menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
          mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         ouvriers = `Part des "ouvriers" chez les 15-64 ans 2023 Ensemble_COM`, 
          emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         chomage = `Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM`, 
          pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         aide_logement = `Part de bénéficiaires d'une aide au logement 2024_COM`, 
+         NEET = `Part des jeunes non insérés (ni en emploi, ni scolarisés - NEET) 2023_COM`, 
+         sans_diplome = `Part des non diplomés parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         suroccupation = `Part des logements sur-occupés hors studios d'une seule personne 2021_COM`, 
          locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
          risque, 
          diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
          seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
          acces_faible, 
          acces_eleve, 
+         abstention = `Présidentielles - Taux d'abstention 2022 1er tour_COM`, 
          rural_EPCI, 
          structures_sante, 
          DROM_COM, 
-         CODEPCI)
+         RSA = `Part d'allocataires du RSA (pour 1 000 habitants de 15-64 ans) 2024_COM`) |> 
+  cor(use = "pairwise.complete.obs") |> 
+  round(2)
 ```
 ```{r}
-model <- lm(P_C2SNP ~ . -CODEPCI, data = data_model_test1)
-coeftest(model, vcov = vcovCL, cluster = ~ CODEPCI)
-coefci(model, vcov = vcovCL, cluster = ~ CODEPCI)
+#| warning: false
+#| fig-height: 8
+#| fig-width: 8
+as.data.frame(as.table(correlations_E3)) |> 
+  ggplot(aes(x = Var1, y = Var2, fill = Freq)) +
+  geom_tile() +
+  geom_text(aes(label = Freq), size = 2) +
+  scale_fill_gradient2(low = "blue", mid = "white", high = "red") +
+  scale_y_discrete(limits = rev) +
+  scale_x_discrete(position = "top") +
+  labs(title = "Matrice des coefficients de corrélation", x = NULL, y = NULL, fill = "Corrélation") +
+  theme(axis.text.x.top = element_text(angle = 90, hjust = 0, vjust = 0.5))
+
+rm(correlations_E3)
 ```
