@@ -18,6 +18,9 @@ library(dplyr)
 library(vroom)
 library(here)
 library(ggplot2)
+library(lmtest)
+library(sandwich)
+options(knitr.kable.NA = "")
 data <- vroom(here("data", "derived", "communes_c2s.csv"))
 ```
 
@@ -37,7 +40,7 @@ data_frame(
   knitr::kable()
 ```
 
-Unités d'analyse : communes irisées (majorité des communes de 10 000 et + habitants) et EPCI (`structures_sante` et `rural_EPCI`)
+Unités d'analyse : communes irisées (toutes les communes de 10 000 et + habitants et la majorité de celles ayant entre 5 000 et 10 000 habitants) et EPCI (`structures_sante` et `rural_EPCI`)
 
 Taille de la base finale : `{r} nrow(data)` observations
 
@@ -90,12 +93,13 @@ epci_cnam <- table_communes |>
   pull(EPCI)
 
 data_frame(
-  "Base de données" = c("CNAM", "Filosofi", "Observatoire des Territoires (communes)", "Table des communes", "Observatoire des Territoires (EPCI)", "Base finale"), 
+  "Base de données" = c("CNAM", "Filosofi", "Observatoire des Territoires (COM)", "Table des communes", "Observatoire des Territoires (EPCI)", "Base finale"), 
   "Nombre observations" = c(nrow(taux_c2s), nrow(revenus_communes), nrow(data_1), nrow(table_communes), nrow(data_EPCI), nrow(data)), 
   "Communes retrouvées (par rapport à CNAM)" = c(NA, sum(taux_c2s$CODGEO %in% revenus_communes$`Code géographique`), sum(taux_c2s$CODGEO %in% data_1$Code), sum(taux_c2s$CODGEO %in% table_communes$CODGEO), sum(epci_cnam %in% data_EPCI$Code), sum(taux_c2s$CODGEO %in% data$CODGEO)), 
   "Pertes" = c(NA, nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% revenus_communes$`Code géographique`), nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% data_1$Code), nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% table_communes$CODGEO), nrow(taux_c2s) - sum(epci_cnam %in% data_EPCI$Code), nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% data$CODGEO)),
   "Modalité fusion" = c(NA, "left_join", "inner_join", "inner_join", "inner_join", NA)
-)
+) |> 
+  knitr::kable(align = "lcccr")
 ```
 
 Clé de fusion : code géographique (CODGEO) et code d'EPCI après la table des communes
@@ -160,12 +164,87 @@ data |>
 
 :::
 
-::: {style="font-size: 0.6em;"}
+::: {style="font-size: 0.6em; margin-top: -2.5em;"}
 
-À niveaux de pauvreté similaires, il semble exister un écart de couverture par la C2S-NP entre les communes disposant d'un EPCI rural et celles disposant d'un EPCI non-rural. Attention : dans la catégorie ]25 ; 100], l'écart est trompeur.
+À niveaux de pauvreté similaires, il semble exister un écart de couverture par la C2S-NP entre les communes disposant d'un EPCI rural et celles disposant d'un EPCI non-rural. 
+
+Attention : dans la catégorie ]25 ; 100], l'écart est trompeur.
 
 :::
 
 ## Evidence and limits 
+
+::: {style="font-size: 0.7em;"}
+
+```{r}
+data_model <- data |> 
+  select(P_C2SNP, P_0_24ans, 
+         mortalite = `Taux de mortalité 2017-2023_COM`, 
+         menage_prive = `Taille moyenne des ménages des résidences principales occupées par des locataires du secteur libre 2023_COM`, 
+         menage_HLM = `Taille moyenne des ménages des résidences principales HLM louées vides 2023_COM`, 
+         mono_et_autres, 
+         immigres = `Part des immigrés dans la population 2023_COM`, 
+         emploi_precaire = `Part des salariés de 15-64 ans en emploi précaire 2023 Ensemble_COM`, 
+         pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, 
+         locataires_65ans = `Part des ménages de 65 ans et plus locataires de leur résidence principale 2023_COM`, 
+         risque, 
+         diplome_sup = `Part des diplomés du supérieur parmi les 15 ans et plus non scolarisés 2023 Ensemble_COM`, 
+         seuls_75ans = `Part des personnes de 75 ans et plus vivant seules 2023_COM`, 
+         acces_faible, 
+         acces_eleve, 
+         rural_EPCI, 
+         structures_sante, 
+         DROM_COM, 
+         CODEPCI)
+```
+```{r}
+data_controles <- data_model |> 
+  mutate(chomage = data[['Taux de chômage des 15-64 ans (RP) 2023 Ensemble_COM']], 
+         agriculteur = data[['Part des "agriculteurs exploitants" chez les 15-64 ans 2023 Ensemble_COM']])
+
+data_metropole <- data_model |> 
+  filter(DROM_COM == 0)
+
+model <- lm(P_C2SNP ~ . -CODEPCI, data = data_model)
+model_chomage <- lm(P_C2SNP ~ . -CODEPCI -pauvrete -agriculteur, data = data_controles)
+model_agriculteur <- lm(P_C2SNP ~ . -CODEPCI -chomage, data = data_controles)
+model_metropole <- lm(P_C2SNP ~ . -CODEPCI, data = data_metropole)
+```
+
+Nombre de variables du modèle : `{r} length(coef(model)) - 1`
+
+```{r}
+var_acces <- c("rural_EPCI", "immigres", "diplome_sup", "acces_eleve", 
+               "structures_sante")
+
+colonne <- function(modele) {
+  res <- coeftest(modele, vcov = vcovCL, cluster = ~ CODEPCI)
+  coefs <- res[var_acces, "Estimate"]
+  p <- res[var_acces, "Pr(>|t|)"]
+  etoiles <- case_when(p < 0.001 ~ "\\*\\*\\*", 
+                       p < 0.01 ~ "\\*\\*", 
+                       p < 0.05 ~ "\\*", 
+                       .default = "")
+    c(paste(round(coefs, 3), etoiles), 
+    nobs(modele), 
+    round(summary(modele)$adj.r.squared, 3))
+}
+```
+```{r}
+data_frame(
+  "Variable" = c(var_acces, "Communes", "R² ajusté"),
+  "Principal" = colonne(model), 
+  "Chômage" = colonne(model_chomage), 
+  "Agriculteurs" = colonne(model_agriculteur), 
+  "Métropole" = colonne(model_metropole)
+) |> 
+  knitr::kable(align = "lrrrr")
+```
+
+Limites : absence des "vrais" villages, observation de communes (pas d'individus) et mesure la couverture, pas le non-recours
+
+Conclusion : à besoins constants, le fait d'être dans un EPCI rural conduit à une couverture par la C2S-NP plus faible
+
+:::
 
 
