@@ -273,7 +273,11 @@ Pour la mise en page :
 
 - `slide-number: true` ; 
 
-- `{style="font-size: 0.7em;"}`.
+- `{style="font-size: 0.7em;"}` ; 
+
+- `{margin-top: -2.5em;"}` ; 
+
+- `options(knitr.kable.NA = "")`.
 
 Pour les graphiques (diapo 4) : 
 
@@ -283,13 +287,18 @@ Pour les graphiques (diapo 4) :
 
 - mise en page (`{layout-ncol=2}`, `fig-width`, `fig-height`, `base_size = 16`).
 
+Pour le code : ``{r} length(coef(model)) - 1``.
+
 #### How the results were checked
 
-
+Puisque c'est principalement de la mise en page, il n'y a pas eu de vérification
+à proprement parler.
 
 #### Representative prompts
 
 Exemples : 
 
 - "Les colonnes de mon graphique ne sont pas dans le bon ordre même avec order_by, comment faire ?"
+
+- "Comment mettre des espaces vides dans mon tableau au lieu des NA ?"
 

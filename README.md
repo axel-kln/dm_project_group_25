@@ -1,12 +1,12 @@
-Le sous-dossier ".\data\derived" (contenant les données nettoyées) est 
-fourni dans le repository mais sinon, il est possible de le recréer en lançant 
-les scripts 1 à 3 dans l'ordre (dossier .\scripts). Le dossier `.\scripts` 
-contient les trois scripts à lancer pour transformer et nettoyer les bases de 
-données de XLSX à CSV (script 1), pour reconstruire la base de données de travail 
-(nommée `communes_c2s.csv` dans le répertoire et `data` dans le code) ainsi que 
-la base des communes perdues (script 2), et pour construire la table des 
-indicateurs contenant la source, l'année et d'autres informations sur les 
-variables importées depuis l'Observatoire des Territoires (script 3). 
+Le sous-dossier ".\data\derived" (contenant les données nettoyées) est fourni 
+dans le repository mais sinon, il est possible de le recréer en lançant les 
+scripts 1 à 3 dans l'ordre (dossier .\scripts). Le dossier `.\scripts` contient 
+les trois scripts à lancer pour transformer et nettoyer les bases de données de 
+XLSX à CSV (script 1), pour reconstruire la base de données de travail (nommée 
+`communes_c2s.csv` dans le répertoire et `data` dans le code) ainsi que la base 
+des communes perdues (script 2), et pour construire la table des indicateurs 
+contenant la source, l'année et d'autres informations sur les variables 
+importées depuis l'Observatoire des Territoires (script 3). 
 
 Concernant la reproductibilité de l'export des données de l'Observatoire des 
 Territoires, elle est désormais possible grâce aux fichiers AST dans le 
@@ -25,6 +25,8 @@ modifications réalisées à la suite du feedback.
 du rapport et des slides.
 
 `report.qmd` : rapport final du projet.
+
+`slides.qmd` : slides pour la soutenance orale.
 
 `disclaimer_AI.md` : il s'agit de la déclaration sur l'usage de l'IA (uniquement 
 utilisée pour le code et la correction de la langue) tout au long du projet.
