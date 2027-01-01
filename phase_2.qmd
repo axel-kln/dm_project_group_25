@@ -228,7 +228,7 @@ data <- taux_c2s |>
   inner_join(data_EPCI, by = join_by(CODEPCI), suffix = c("_COM", "_EPCI")) |> 
   inner_join(select(type_EPCI, -LIBEPCI), by = join_by(CODEPCI))
 
-rm(data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8, data_9, data_COM, data_EPCI, revenus_communes, type_COM, type_EPCI)
+rm(data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8, data_9, data_COM, data_EPCI, type_COM, type_EPCI)
 ```
 
 Now, all the data are in a single dataset.
@@ -257,7 +257,7 @@ communes_perdues |>
 ```
 
 ```{r}
-rm(taux_c2s, table_communes)
+rm(table_communes)
 ```
 
 This `anti_join` gives us the proof that most of the missing observations come from the districts of Paris, Lyon and Marseille. But that is not a problem, because the cities themselves are still in the `data` dataset (see the following chunk). For the 4 others : 
@@ -273,6 +273,17 @@ data |>
   filter(CODGEO == "13055" | CODGEO == "69123" | CODGEO == "75056") |> 
   select(CODGEO, LIBGEO, C, C_C2SNP, C_C2SP, LIBEPCI)
 ```
+
+## Explanations of the `left_join`
+
+```{r}
+taux_c2s |> 
+  anti_join(revenus_communes, by = join_by(CODGEO)) |> 
+  select(CODGEO)
+rm(taux_c2s, revenus_communes)
+```
+
+If we had not done the `left_join()`, we would have lost overseas communes : those of Guadeloupe (CODGEO starting with 971) and Guyana (CODGEO starting with 973). We would also have lost Paris, Lyon and Marseille.
 
 # My project
 
