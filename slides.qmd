@@ -243,7 +243,7 @@ data_frame(
 
 Limites : absence des "vrais" villages, observation de communes (pas d'individus) et mesure la couverture, pas le non-recours
 
-Conclusion : à besoins constants, le fait d'être dans un EPCI rural conduit à une couverture par la C2S-NP plus faible
+Conclusion : à besoins constants, le fait d'être dans un EPCI rural est associé à une couverture par la C2S-NP plus faible
 
 :::
 
