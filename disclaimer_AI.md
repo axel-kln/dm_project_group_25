@@ -275,6 +275,14 @@ Pour la mise en page :
 
 - `{style="font-size: 0.7em;"}`.
 
+Pour les graphiques (diapo 4) : 
+
+- fonction `factor(..., levels = )` ; 
+
+- `geom_vline(xintercept = 25, linetype = "dashed")`
+
+- mise en page (`{layout-ncol=2}`, `fig-width`, `fig-height`, `base_size = 16`).
+
 #### How the results were checked
 
 
@@ -283,5 +291,5 @@ Pour la mise en page :
 
 Exemples : 
 
-- 
+- "Les colonnes de mon graphique ne sont pas dans le bon ordre même avec order_by, comment faire ?"
 

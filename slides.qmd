@@ -17,6 +17,7 @@ lang: fr
 library(dplyr)
 library(vroom)
 library(here)
+library(ggplot2)
 data <- vroom(here("data", "derived", "communes_c2s.csv"))
 ```
 
@@ -26,12 +27,14 @@ data <- vroom(here("data", "derived", "communes_c2s.csv"))
 Comment expliquer les différences de couverture par la C2S-NP entre des communes présentant des besoins similaires ?
 
 ::: {style="font-size: 0.7em;"}
+
 ```{r}
 data_frame(
   "Variable expliquée" = c("P_C2SNP (CNAM)", "", "", "", ""),
   "Variables de besoins" = c("P_0_24ans (CNAM)", "mortalite (Insee)", "pauvrete (Filosofi)", "risque (Gaspar - DDRM)", ""), 
   "Variables d'accès" = c("immigres (Insee)", "seuls_75ans (Insee)", "acces_faible (IRDES - EHESP)", "structures_sante (Insee - BPE)", "rural_EPCI (Insee)")
-)
+) |> 
+  knitr::kable()
 ```
 
 Unités d'analyse : communes irisées (majorité des communes de 10 000 et + habitants) et EPCI (`structures_sante` et `rural_EPCI`)
@@ -42,11 +45,126 @@ Taille de la base finale : `{r} nrow(data)` observations
 
 ## Matching 
 
+```{r}
+#| message: false
+taux_c2s <- vroom(here("data", "raw", "beneficiaires_CNAM_01-01-2023_Iris_csv", "data_CNAM2023_COM.csv"))
+revenus_communes <- vroom(here("data", "raw", "revenu-des-francais-a-la-commune-1765372688826.csv")) |> 
+  select(-`[DEC] Rapport interdécile D9/D1`)
+
+data_1 <- vroom(here("data", "derived", "data-1.csv"))
+data_2 <- vroom(here("data", "derived", "data-2.csv"))
+data_3 <- vroom(here("data", "derived", "data-3.csv"))
+data_4 <- vroom(here("data", "derived", "data-4.csv"))
+data_5 <- vroom(here("data", "derived", "data-5.csv"))
+data_6 <- vroom(here("data", "derived", "data-6.csv"))
+data_7 <- vroom(here("data", "derived", "data-7.csv"))
+data_8 <- vroom(here("data", "derived", "data-8.csv"))
+data_9 <- vroom(here("data", "derived", "data-9.csv"))
+type_COM <- vroom(here("data", "raw", "type_com.csv"), skip = 2, col_types = cols(
+  Code = col_character(),
+  Libellé = col_character(),
+  `Typologie diversité des ruralités (Commune)` = col_double(),
+  `Grille communale de densité en 7 niveaux` = col_double()
+))
+
+table_communes <- vroom(here("data", "derived", "table-appartenance-geo-communes-2026.csv"), col_types = cols(.default = col_character()))
+
+data_EPCI <- vroom(here("data", "derived", "data_EPCI.csv"), col_types = cols(Code = col_character()))
+type_EPCI <- vroom(here("data", "raw", "type_epci.csv"), skip = 2, col_types = cols(
+  Code = col_character(),
+  Libellé = col_character(),
+  `Typologie diversité des ruralités (EPCI)` = col_double(),
+  `Grille intercommunale de densité en 3 niveaux` = col_character()
+))
+
+communes_perdues <- vroom(here("data", "derived", "communes_perdues.csv"))
+```
+
+::: {style="font-size: 0.7em;"}
+
+Ordre des fusions : 
+
+```{r}
+epci_cnam <- table_communes |> 
+  filter(CODGEO %in% taux_c2s$CODGEO) |> 
+  pull(EPCI)
+
+data_frame(
+  "Base de données" = c("CNAM", "Filosofi", "Observatoire des Territoires (communes)", "Table des communes", "Observatoire des Territoires (EPCI)", "Base finale"), 
+  "Nombre observations" = c(nrow(taux_c2s), nrow(revenus_communes), nrow(data_1), nrow(table_communes), nrow(data_EPCI), nrow(data)), 
+  "Communes retrouvées (par rapport à CNAM)" = c(NA, sum(taux_c2s$CODGEO %in% revenus_communes$`Code géographique`), sum(taux_c2s$CODGEO %in% data_1$Code), sum(taux_c2s$CODGEO %in% table_communes$CODGEO), sum(epci_cnam %in% data_EPCI$Code), sum(taux_c2s$CODGEO %in% data$CODGEO)), 
+  "Pertes" = c(NA, nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% revenus_communes$`Code géographique`), nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% data_1$Code), nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% table_communes$CODGEO), nrow(taux_c2s) - sum(epci_cnam %in% data_EPCI$Code), nrow(taux_c2s) - sum(taux_c2s$CODGEO %in% data$CODGEO)),
+  "Modalité fusion" = c(NA, "left_join", "inner_join", "inner_join", "inner_join", NA)
+)
+```
+
+Clé de fusion : code géographique (CODGEO) et code d'EPCI après la table des communes
+
+Parmi les communes perdues : `{r} communes_perdues |> filter(arrondissement == TRUE) |> nrow()` sont des arrondissements et `{r} communes_perdues |> filter(arrondissement == FALSE) |> nrow()` sont de "vraies" pertes
+
+:::
+
+```{r}
+rm(data_1, data_2, data_3, data_4, data_5, data_6, data_7, data_8, data_9, data_EPCI, revenus_communes, table_communes, taux_c2s, type_COM, type_EPCI, epci_cnam, communes_perdues)
+```
 
 
 ## Main result
 
+::: {layout-ncol=2}
 
+```{r}
+#| fig-width: 6
+#| fig-height: 5.5
+data |> 
+  select(P_C2SNP, pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, rural_EPCI) |> 
+  filter(!is.na(pauvrete)) |> 
+  mutate(TRANCHE_PAUVRETE = case_when(
+    pauvrete <= 10 ~ "[0 ; 10]", 
+    pauvrete > 10 & pauvrete <= 15 ~ "]10 ; 15]", 
+    pauvrete > 15 & pauvrete <= 20 ~ "]15 ; 20]",
+    pauvrete > 20 & pauvrete <= 25 ~ "]20 ; 25]",
+    pauvrete > 25 ~ "]25 ; 100]"
+  )) |> 
+  mutate(TRANCHE_PAUVRETE = factor(TRANCHE_PAUVRETE, levels = c("[0 ; 10]", "]10 ; 15]", "]15 ; 20]", "]20 ; 25]", "]25 ; 100]"))) |> 
+  mutate(NATURE_EPCI = if_else(rural_EPCI == 1, "Rural", "Non-rural")) |> 
+  summarise(COUVERTURE = mean(P_C2SNP), .by = c(NATURE_EPCI, TRANCHE_PAUVRETE)) |> 
+  ggplot(aes(x = TRANCHE_PAUVRETE, y = COUVERTURE, fill = NATURE_EPCI)) + 
+  geom_col(position = "dodge") + 
+  labs(title = "Niveau moyen de couverture par la C2S-NP \nselon le taux de pauvreté et le type d'EPCI", 
+       x = "Tranches de taux de pauvreté (%)", 
+       y = "Niveau moyen de couverture (%)", 
+       fill = "Nature de l'EPCI :") + 
+  theme_minimal(base_size = 16) + 
+  theme(legend.position = "bottom")
+```
+
+```{r}
+#| message: false
+#| fig-width: 6
+#| fig-height: 5.5
+data |> 
+  select(P_C2SNP, pauvrete = `Taux de pauvreté (seuil à 60% du revenu médian) 2023 2023_COM`, rural_EPCI) |> 
+  filter(!is.na(pauvrete)) |> 
+  mutate(NATURE_EPCI = if_else(rural_EPCI == 1, "Rural", "Non-rural")) |> 
+  ggplot(aes(x = pauvrete, y = P_C2SNP, colour = NATURE_EPCI)) + 
+  geom_point(alpha = 0.2) + 
+  geom_smooth(method = "lm") +
+  geom_vline(xintercept = 25, linetype = "dashed") +
+  labs(x = "Taux de pauvreté (%)", y = "Part de bénéficiaires de la C2S-NP (%)") + 
+  labs(title = "Part de bénéficiaires de la C2S-NP \nselon le taux de pauvreté et le type d'EPCI", 
+       colour = "Nature de l'EPCI :") +
+  theme_minimal(base_size = 16) + 
+  theme(legend.position = "bottom")
+```
+
+:::
+
+::: {style="font-size: 0.6em;"}
+
+À niveaux de pauvreté similaires, il semble exister un écart de couverture par la C2S-NP entre les communes disposant d'un EPCI rural et celles disposant d'un EPCI non-rural. Attention : dans la catégorie ]25 ; 100], l'écart est trompeur.
+
+:::
 
 ## Evidence and limits 
 
